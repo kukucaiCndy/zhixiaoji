@@ -96,8 +96,8 @@ function computeChapterLocks(chapters) {
       var prevChapter = chapters[i - 1];
       var prevLessons = prevChapter.lessons || [];
       if (prevLessons.length === 0) {
-        // 前一章无课程，也解锁
-        chapter.locked = false;
+        // 前一章课程未加载，保持锁定
+        chapter.locked = true;
       } else {
         var lastLessonId = prevLessons[prevLessons.length - 1].id;
         chapter.locked = completedIds.indexOf(lastLessonId) === -1;

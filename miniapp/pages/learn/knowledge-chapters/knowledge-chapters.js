@@ -162,7 +162,8 @@ Page({
       self.setData({
         ['chapters[' + index + '].lessons']: lessonsData,
         ['chapters[' + index + '].lessonsLoading']: false,
-        ['chapters[' + index + '].progressPercent']: progressPercent
+        ['chapters[' + index + '].progressPercent']: progressPercent,
+        ['chapters[' + index + '].lessonCount']: lessonsData.length
       });
 
       // 重新计算所有章节锁定状态
