@@ -32,14 +32,20 @@
 .kc-hc-icon-img { width: 64rpx; height: 64rpx; }
 .kc-hc-emoji { font-size: 64rpx; }
 
+.kc-hc-info {
+  flex: 1; min-width: 0; overflow: hidden;
+}
+
 .kc-hc-name {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 32rpx; font-weight: 600; color: var(--color-text); display: block;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .kc-hc-meta {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 26rpx; color: var(--color-text-secondary); display: block; margin-top: 8rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 /* ===== Breadcrumb ===== */
@@ -74,21 +80,24 @@
   font-size: 26rpx; font-weight: 700; color: var(--color-primary); flex-shrink: 0;
 }
 
-.kc-ch-info { flex: 1; }
+.kc-ch-info { flex: 1; min-width: 0; overflow: hidden; }
 
 .kc-ch-title {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 30rpx; font-weight: 600; color: var(--color-text); display: block;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .kc-ch-meta {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 24rpx; color: var(--color-text-secondary); display: block; margin-top: 4rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .kc-ch-toggle {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 40rpx; color: var(--color-text-secondary); width: 48rpx; text-align: center;
+  flex-shrink: 0;
 }
 
 .kc-chapter--open .kc-ch-header { border-bottom: 2rpx solid var(--color-divider); }
@@ -111,12 +120,13 @@
 }
 
 .kc-l-title {
-  flex: 1;
+  flex: 1; min-width: 0;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 28rpx; font-weight: 500; color: var(--color-text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .kc-l-arrow {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 32rpx; color: var(--color-text-tertiary);
+  font-size: 32rpx; color: var(--color-text-tertiary); flex-shrink: 0;
 }
