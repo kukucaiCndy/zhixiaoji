@@ -31,7 +31,7 @@
             <view class="kc-ch-info">
               <text class="kc-ch-title">{{item.title}}</text>
               <text class="kc-ch-meta" wx:if="{{item.locked}}">完成上一章后解锁</text>
-              <text class="kc-ch-meta" wx:else>{{item.lessonCount || 0}} 节</text>
+              <text class="kc-ch-meta" wx:elif="{{item.lessonCount || item.lessons.length}}">{{item.lessonCount || item.lessons.length}} 节</text>
             </view>
             <text class="kc-ch-toggle">{{item.expanded ? '−' : '+'}}</text>
           </view>
