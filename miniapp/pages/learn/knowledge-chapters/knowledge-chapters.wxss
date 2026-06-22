@@ -26,6 +26,11 @@
   background: rgba(0, 0, 0, 0.25);
 }
 
+/* 暗色模式下 hero 图已有足够对比度，去掉遮罩 */
+[data-theme="dark"] .kc-hc-overlay {
+  display: none;
+}
+
 .kc-hc-inner {
   position: relative; z-index: 1;
   display: flex; align-items: center; padding: 32rpx; gap: 24rpx;
@@ -54,6 +59,14 @@
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 26rpx; color: rgba(255, 255, 255, 0.8); display: block; margin-top: 8rpx;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 暗色模式：去掉遮罩后，用主题文本色即可 */
+[data-theme="dark"] .kc-hc-name {
+  color: var(--color-text); text-shadow: none;
+}
+[data-theme="dark"] .kc-hc-meta {
+  color: var(--color-text-secondary);
 }
 
 /* ===== Chapters ===== */
