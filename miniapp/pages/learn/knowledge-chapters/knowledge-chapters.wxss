@@ -16,7 +16,7 @@
 
 /* ===== Header Card ===== */
 .kc-header-card {
-  position: relative; margin-top: 24rpx;
+  position: relative; margin-top: 24rpx; margin-bottom: 40rpx;
   border-radius: 32rpx; overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
