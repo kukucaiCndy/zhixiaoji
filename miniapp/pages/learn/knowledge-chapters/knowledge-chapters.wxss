@@ -50,20 +50,6 @@
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
-/* ===== Breadcrumb ===== */
-.kc-breadcrumb {
-  display: flex; align-items: center; gap: 8rpx; margin: 24rpx 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx; color: var(--color-text-secondary);
-  overflow: hidden;
-}
-
-.kc-breadcrumb text {
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-
-.kc-bc-icon { width: 28rpx; height: 28rpx; }
-
 /* ===== Chapters ===== */
 .kc-chapters { display: flex; flex-direction: column; gap: 24rpx; }
 

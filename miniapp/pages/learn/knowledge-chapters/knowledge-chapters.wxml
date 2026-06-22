@@ -15,15 +15,9 @@
         </view>
         <view class="kc-hc-info">
           <text class="kc-hc-name">{{subjectTitle}}</text>
-          <text class="kc-hc-meta">{{chapterCount}}章节 · {{categoryName}}分类</text>
+          <text class="kc-hc-meta">{{chapterCount}}章节</text>
         </view>
       </view>
-    </view>
-
-    <!-- Breadcrumb -->
-    <view class="kc-breadcrumb">
-      <image class="kc-bc-icon" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
-      <text>{{categoryName}}  >  {{subjectTitle}}</text>
     </view>
 
     <!-- Chapters -->
@@ -43,7 +37,7 @@
 
           <!-- Lessons -->
           <view class="kc-lessons" wx:if="{{item.expanded}}">
-            <view class="kc-lesson {{lesson.completed ? 'kc-lesson--done' : ''}} {{lesson.locked ? 'kc-lesson--locked' : ''}}" wx:for="{{item.lessons}}" wx:for-item="lesson" wx:key="id" bindtap="onLessonTap" data-chapter-index="{{index}}" data-lesson-id="{{lesson.id}}">
+            <view class="kc-lesson {{lesson.completed ? 'kc-lesson--done' : ''}} {{lesson.locked ? 'kc-lesson--locked' : ''}}" wx:for="{{item.lessons}}" wx:for-item="lesson" wx:for-index="lessonIdx" wx:key="id" bindtap="onLessonTap" data-chapter-index="{{index}}" data-lesson-id="{{lesson.id}}">
               <view class="kc-l-num kc-l-num--{{lesson.completed ? 'done' : (lesson.locked ? 'locked' : 'default')}}">
                 <text wx:if="{{lesson.completed}}">✓</text>
                 <text wx:else>{{lesson.number || (lessonIdx + 1)}}</text>
