@@ -62,9 +62,13 @@ Page({
       var ch = chapters[i];
       if (ch.lessons && ch.lessons.length > 0 && !ch.lessonsLoading) {
         ch.lessons = progressStore.computeLessonLocks(ch.lessons);
-        var completedCount = 0;
+        // 标记已完成
         for (var j = 0; j < ch.lessons.length; j++) {
-          if (progressStore.isLessonCompleted(ch.lessons[j].id)) completedCount++;
+          ch.lessons[j].completed = progressStore.isLessonCompleted(ch.lessons[j].id);
+        }
+        var completedCount = 0;
+        for (var k = 0; k < ch.lessons.length; k++) {
+          if (ch.lessons[k].completed) completedCount++;
         }
         ch.progressPercent = Math.round(completedCount / ch.lessons.length * 100);
       }
@@ -117,7 +121,7 @@ Page({
         subjectIconType: subjectIconType,
         subjectIconBg: CHAPTER_ICON_BG_COLORS[(data.sortOrder || 0) % CHAPTER_ICON_BG_COLORS.length],
         subjectDesc: data.description || '',
-        categoryName: self.data.categoryName || data.categoryId || '',
+        categoryName: self.data.categoryName || data.categoryName || '',
         chapterCount: data.chapters ? data.chapters.length : chapters.length,
         chapters: chapters,
         lastStudiedChapterId: lastStudiedChapterId,
@@ -164,10 +168,15 @@ Page({
       // 计算课程锁定状态
       lessonsData = progressStore.computeLessonLocks(lessonsData);
 
+      // 标记已完成的课程
+      for (var i = 0; i < lessonsData.length; i++) {
+        lessonsData[i].completed = progressStore.isLessonCompleted(lessonsData[i].id);
+      }
+
       // 计算章节进度（完成课程数 / 总课程数）
       var completedCount = 0;
-      for (var i = 0; i < lessonsData.length; i++) {
-        if (progressStore.isLessonCompleted(lessonsData[i].id)) {
+      for (var i2 = 0; i2 < lessonsData.length; i2++) {
+        if (lessonsData[i2].completed) {
           completedCount++;
         }
       }
@@ -222,24 +231,34 @@ Page({
   },
 
   onLessonTap: function (e) {
-    var chapterId = e.currentTarget.dataset.chapterId;
-    var lessonIndex = e.currentTarget.dataset.lessonIndex;
     var chapterIndex = e.currentTarget.dataset.chapterIndex;
-    if (!chapterId) return;
+    var lessonId = e.currentTarget.dataset.lessonId;
+    if (chapterIndex === undefined || !lessonId) return;
 
     var chapters = this.data.chapters;
     var chapter = chapters[chapterIndex];
-    if (!chapter || !chapter.lessons || !chapter.lessons[lessonIndex]) return;
+    if (!chapter || !chapter.lessons || chapter.lessons.length === 0) return;
 
-    var lesson = chapter.lessons[lessonIndex];
+    // 在章节课程列表中查找该课程的索引
+    var lessonIndex = -1;
+    var lesson = null;
+    for (var i = 0; i < chapter.lessons.length; i++) {
+      if (chapter.lessons[i].id === lessonId) {
+        lessonIndex = i;
+        lesson = chapter.lessons[i];
+        break;
+      }
+    }
+    if (!lesson) return;
+
     if (lesson.locked) {
       wx.showToast({ title: '请先完成前一节', icon: 'none' });
       return;
     }
 
     wx.navigateTo({
-      url: '/pages/knowledge-card/knowledge-card?chapterId=' + chapterId
-        + '&currentLesson=' + (typeof lessonIndex === 'number' ? lessonIndex : 0)
+      url: '/pages/knowledge-card/knowledge-card?chapterId=' + chapter.id
+        + '&currentLesson=' + lessonIndex
     });
   },
 

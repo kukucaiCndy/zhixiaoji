@@ -43,10 +43,17 @@
 
           <!-- Lessons -->
           <view class="kc-lessons" wx:if="{{item.expanded}}">
-            <view class="kc-lesson {{lesson.locked ? 'kc-lesson--locked' : ''}}" wx:for="{{item.lessons}}" wx:for-item="lesson" wx:key="id" bindtap="onLessonTap" data-chapter-index="{{index}}" data-lesson-id="{{lesson.id}}">
-              <text class="kc-l-num">{{lesson.number || (lessonIdx + 1)}}</text>
+            <view class="kc-lesson {{lesson.completed ? 'kc-lesson--done' : ''}} {{lesson.locked ? 'kc-lesson--locked' : ''}}" wx:for="{{item.lessons}}" wx:for-item="lesson" wx:key="id" bindtap="onLessonTap" data-chapter-index="{{index}}" data-lesson-id="{{lesson.id}}">
+              <view class="kc-l-num kc-l-num--{{lesson.completed ? 'done' : (lesson.locked ? 'locked' : 'default')}}">
+                <text wx:if="{{lesson.completed}}">✓</text>
+                <text wx:else>{{lesson.number || (lessonIdx + 1)}}</text>
+              </view>
               <text class="kc-l-title">{{lesson.title}}</text>
-              <text class="kc-l-arrow">›</text>
+              <text class="kc-l-status">
+                <text wx:if="{{lesson.completed}}" class="kc-l-check">✓</text>
+                <text wx:elif="{{lesson.locked}}" class="kc-l-lock">🔒</text>
+                <text wx:else class="kc-l-arrow">›</text>
+              </text>
             </view>
           </view>
         </view>
