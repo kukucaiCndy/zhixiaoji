@@ -26,7 +26,7 @@ function normalizeAvatarUrl(url) {
  */
 async function miniappLogin(code) {
   try {
-    const result = await auth.miniappLogin({ code });
+    const result = await auth.miniappLogin(code);
     
     if (result.code === 0 && result.data) {
       const { accessToken, refreshToken, user } = result.data;
@@ -72,7 +72,7 @@ async function refreshToken() {
       return { success: false, message: '无刷新令牌' };
     }
     
-    const result = await auth.refreshToken({ refreshToken: refreshTokenVal });
+    const result = await auth.refreshToken(refreshTokenVal);
     
     if (result.code === 0 && result.data) {
       const { accessToken, refreshToken: newRefreshToken } = result.data;
@@ -113,14 +113,23 @@ async function getCurrentUser() {
  */
 async function updateUser(userId, data) {
   try {
-    const result = await auth.updateProfile(userId, data);
-    
+    // SDK 0.14.0+ updateProfile 改为展开参数
+    const result = await auth.updateProfile(
+      userId,
+      data.nickname,
+      data.email,
+      data.address,
+      data.bio,
+      data.gender,
+      data.birthday
+    );
+
     if (result.code === 0) {
       result.data.avatarUrl = normalizeAvatarUrl(result.data.avatarUrl);
       storage.setSync(STORAGE_KEYS.USER_INFO, result.data);
       return { success: true, data: result.data, message: '更新成功' };
     }
-    
+
     return { success: false, message: result.message || '更新失败' };
   } catch (error) {
     console.error('更新用户信息失败:', error);
@@ -164,35 +173,37 @@ async function checkLoginStatus() {
 /**
  * 上传头像
  * @param {string} filePath - 图片临时路径
+ * @param {string} userId - 用户 ID
  */
 async function uploadAvatar(filePath, userId) {
   try {
     console.log('[Upload Avatar] 开始上传:', filePath);
-    const result = await auth.uploadFile(filePath, userId, 'avatar');
+    // SDK 0.14.0+ 提供 uploadAvatar 便捷方法，返回 UploadResponse { fileUrl }
+    const result = await auth.uploadAvatar(filePath, userId);
     console.log('[Upload Avatar] 上传响应:', result);
-    
+
     if (result.code === 0 && result.data) {
       var userInfo = storage.getSync(STORAGE_KEYS.USER_INFO);
       if (userInfo) {
-        userInfo.avatarUrl = normalizeAvatarUrl(result.data.url);
+        userInfo.avatarUrl = normalizeAvatarUrl(result.data.fileUrl);
         storage.setSync(STORAGE_KEYS.USER_INFO, userInfo);
       }
-      return { 
-        success: true, 
+      return {
+        success: true,
         data: result.data,
-        message: '上传成功' 
+        message: '上传成功'
       };
     }
-    
-    return { 
-      success: false, 
-      message: result.message || '上传失败' 
+
+    return {
+      success: false,
+      message: result.message || '上传失败'
     };
   } catch (error) {
     console.error('[Upload Avatar] 上传失败:', error);
-    return { 
-      success: false, 
-      message: error.message || '网络错误' 
+    return {
+      success: false,
+      message: error.message || '网络错误'
     };
   }
 }
