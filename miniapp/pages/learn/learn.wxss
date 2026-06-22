@@ -85,19 +85,22 @@
   box-sizing: border-box;
 }
 
-/* 卡片标题 "我的学习进度" Patrick Hand 12px, #8D6E63 */
+/* 卡片标题 "我的学习进度" Patrick Hand 12px, h=17px, #8D6E63 */
 .prog-title {
   font-size: 24rpx;
+  height: 34rpx;
+  line-height: 34rpx;
   font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
   color: #8D6E63;
 }
 
-/* 进度行 gap:24, 横向排列 */
+/* 进度行 gap:24, 横向排列 (设计稿默认 start 对齐) */
 .prog-row {
   display: flex;
   flex-direction: row;
   gap: 48rpx;
-  align-items: center;
+  align-items: flex-start;
+  height: 122rpx;
 }
 
 .prog-left, .prog-right {
@@ -106,42 +109,51 @@
   gap: 4rpx;
 }
 
-/* "68%" Kalam Bold 28px, #B5443A */
+/* "68%" Kalam Bold 28px, h=45px, #B5443A */
 .prog-pct {
   font-size: 56rpx;
   font-weight: 700;
+  height: 90rpx;
+  line-height: 90rpx;
   font-family: 'Kalam', Georgia, serif;
   color: #B5443A;
 }
 
-/* "总体完成率" Patrick Hand 10px, #8D6E63 */
+/* "总体完成率" Patrick Hand 10px, h=14px, #8D6E63 */
 .prog-pct-label {
   font-size: 20rpx;
+  height: 28rpx;
+  line-height: 28rpx;
   font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
   color: #8D6E63;
 }
 
-/* "12 天" Kalam Bold 24px, #E6B566 */
+/* "12 天" Kalam Bold 24px, h=41px, #E6B566 */
 .streak-val {
   font-size: 48rpx;
   font-weight: 700;
+  height: 82rpx;
+  line-height: 82rpx;
   font-family: 'Kalam', Georgia, serif;
   color: #E6B566;
 }
 
-/* "连续学习" Patrick Hand 10px, #8D6E63 */
+/* "连续学习" Patrick Hand 10px, h=14px, #8D6E63 */
 .streak-label {
   font-size: 20rpx;
+  height: 28rpx;
+  line-height: 28rpx;
   font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
   color: #8D6E63;
 }
 
-/* 统计行 gap:16, fill_container */
+/* 统计行 gap:16, h=42px, fill_container */
 .stats-row {
   display: flex;
   flex-direction: row;
   gap: 32rpx;
   width: 100%;
+  height: 84rpx;
 }
 
 .stat-item {
@@ -152,17 +164,21 @@
   width: 180rpx;
 }
 
-/* 统计值 Kalam Bold 16px, #2D2D2D */
+/* 统计值 Kalam Bold 16px, h=26px, #2D2D2D */
 .stat-val {
   font-size: 32rpx;
   font-weight: 700;
+  height: 52rpx;
+  line-height: 52rpx;
   font-family: 'Kalam', Georgia, serif;
   color: #2D2D2D;
 }
 
-/* 统计标签 Patrick Hand 10px, #8D6E63 */
+/* 统计标签 Patrick Hand 10px, h=14px, #8D6E63 */
 .stat-label {
   font-size: 20rpx;
+  height: 28rpx;
+  line-height: 28rpx;
   font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
   color: #8D6E63;
 }
