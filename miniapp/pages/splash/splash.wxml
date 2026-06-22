@@ -10,7 +10,7 @@
   </view>
 
   <!-- 标题 -->
-  <text class="title">知小记</text>
+  <text class="title">知晓记</text>
   <text class="tagline">让知识学习更轻松</text>
 
   <!-- 加载进度条 -->

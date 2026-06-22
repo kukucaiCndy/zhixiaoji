@@ -24,7 +24,7 @@
         "top": 44, "left": 0,
         "bg": "#4F46E5",
         "padding": "8px 16px 16px",
-        "contains": ["标题 知小记 (fontSize:18px, bold, white)", "搜索按钮 (borderRadius:20px, bg:rgba(255,255,255,0.15), 🔍 搜索知识点)"]
+        "contains": ["标题 知晓记 (fontSize:18px, bold, white)", "搜索按钮 (borderRadius:20px, bg:rgba(255,255,255,0.15), 🔍 搜索知识点)"]
       },
       {
         "name": "User Section",

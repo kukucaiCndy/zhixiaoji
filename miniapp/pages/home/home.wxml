@@ -6,7 +6,7 @@
   <view class="header">
     <image class="header-bg" src="/assets/images/{{theme}}/bg/bg_navbar.png" mode="aspectFill" />
     <view class="header-content">
-      <text class="title">知小记</text>
+      <text class="title">知晓记</text>
       <text class="subtitle">准备好继续学习了吗？</text>
     </view>
   </view>

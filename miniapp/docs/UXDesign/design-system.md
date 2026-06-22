@@ -1,4 +1,4 @@
-# 知小记 · 设计系统 V2.1
+# 知晓记 · 设计系统 V2.1
 
 > **版本**：V2.1  
 > **日期**：2026-06-18  
@@ -122,7 +122,7 @@ Dark : linear-gradient(180deg, #1F1B16 0%, #2A241D 100%)
 
 | 角色 | 字体 | 备选 | 用途 |
 |------|------|------|------|
-| **Display** | Playfair Display | Georgia, serif | 页面大标题、品牌名（知小记） |
+| **Display** | Playfair Display | Georgia, serif | 页面大标题、品牌名（知晓记） |
 | **Body** | Inter | -apple-system, PingFang SC, sans-serif | 正文、按钮、标签、描述 |
 | **Mono** | JetBrains Mono | Menlo, monospace | 代码片段、技术标签 |
 

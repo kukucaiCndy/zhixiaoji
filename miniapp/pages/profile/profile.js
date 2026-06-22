@@ -65,7 +65,7 @@ Page({
     if (action === 'settings') {
       wx.navigateTo({ url: '/pages/profile/settings/settings' });
     } else if (action === 'about') {
-      wx.showToast({ title: '知小记 v1.2.0', icon: 'none' });
+      wx.showToast({ title: '知晓记 v1.2.0', icon: 'none' });
     } else if (action === 'preferences') {
       wx.showToast({ title: '学习偏好设置', icon: 'none' });
     }

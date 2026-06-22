@@ -7,7 +7,7 @@
     <image class="bg-hero" src="/assets/images/{{theme}}/bg/bg_hero_card.png" mode="aspectFill" />
     <view class="hero-content">
       <image class="hero-logo" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-      <text class="hero-title">知小记</text>
+      <text class="hero-title">知晓记</text>
       <text class="hero-subtitle">知识学习伴侣</text>
     </view>
   </view>

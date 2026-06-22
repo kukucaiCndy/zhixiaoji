@@ -15,7 +15,7 @@
     "pages/knowledge-card/knowledge-card"
   ],
   "window": {
-    "navigationBarTitleText": "智小记",
+    "navigationBarTitleText": "知晓记",
     "navigationBarTextStyle": "black",
     "navigationBarBackgroundColor": "#fff"
   },

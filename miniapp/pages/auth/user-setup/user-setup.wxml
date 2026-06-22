@@ -14,7 +14,7 @@
 
   <!-- 标题区 -->
   <view class="title-area">
-    <text class="title">欢迎来到知小记</text>
+    <text class="title">欢迎来到知晓记</text>
     <text class="subtitle">选择你感兴趣的方向，\n我们为你定制学习路径</text>
   </view>
 

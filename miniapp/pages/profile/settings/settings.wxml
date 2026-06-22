@@ -53,7 +53,7 @@
         <view class="menu-icon menu-icon-2">
           <image src="/assets/images/{{theme}}/deco/deco_sparkle.png" mode="aspectFit" />
         </view>
-        <text class="menu-label">关于知小记</text>
+        <text class="menu-label">关于知晓记</text>
         <text class="menu-arrow">›</text>
       </view>
     </view>
