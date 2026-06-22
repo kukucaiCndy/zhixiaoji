@@ -4,7 +4,7 @@ var progressStore = require('../../utils/progress-store');
 var theme = require('../../utils/theme');
 var HTML_BASE = 'http://192.168.16.129:12302';
 
-var STUDY_THRESHOLD_SECONDS = 90; // 学习完成阈值（秒）
+var STUDY_THRESHOLD_SECONDS = 300; // 学习完成阈值：5分钟
 
 Page({
   data: {
