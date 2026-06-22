@@ -7,7 +7,7 @@
   <scroll-view class="kc-scroll" scroll-y enhanced show-scrollbar="{{false}}">
     <!-- Header Card -->
     <view class="kc-header-card">
-      <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
+      <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_hero_card.png" mode="aspectFill" />
       <view class="kc-hc-inner">
         <view class="kc-hc-icon" style="background-color: {{subjectIconBg}};">
           <image wx:if="{{subjectIconType === 'image'}}" class="kc-hc-icon-img" src="{{subjectIcon}}" mode="aspectFit" />
@@ -23,7 +23,7 @@
     <!-- Chapters -->
     <view class="kc-chapters">
       <view class="kc-chapter {{item.expanded ? 'kc-chapter--open' : ''}} {{item.locked ? 'kc-chapter--locked' : ''}}" wx:for="{{chapters}}" wx:key="id">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
+        <image class="card-bg" src="/assets/images/{{theme}}/bg/{{item.expanded ? 'bg_progress_card' : 'bg_rec_card'}}.png" mode="aspectFill" />
         <view class="kc-ch-inner">
           <view class="kc-ch-header" bindtap="onChapterTap" data-index="{{index}}">
             <view class="kc-ch-num">{{index + 1}}</view>
