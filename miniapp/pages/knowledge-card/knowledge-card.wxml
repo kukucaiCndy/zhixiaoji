@@ -1,44 +1,35 @@
 <view class="card-page" data-theme="{{theme}}">
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
-
   <!-- Nav -->
-  <nav-bar title="{{cardTitle || '变量与数据类型'}}"></nav-bar>
+  <nav-bar title="知识学习"></nav-bar>
 
-  <scroll-view class="card-scroll" scroll-y enhanced show-scrollbar="{{false}}">
-    <!-- Progress -->
-    <view class="card-progress">
-      <text class="cp-text">{{currentIndex || 3}} / {{totalCount || 12}}</text>
-      <view class="cp-bar">
-        <view class="cp-bar-fill" style="width: {{(currentIndex / totalCount * 100) || 25}}%;"></view>
-      </view>
+  <!-- Progress dots -->
+  <view class="card-dots" wx:if="{{url}}">
+    <view class="card-dot {{idx === currentLesson ? 'card-dot--active' : ''}} {{idx < currentLesson ? 'card-dot--done' : ''}}" wx:for="{{lessonDots}}" wx:key="*this" wx:for-index="idx"></view>
+  </view>
+
+  <!-- WebView area -->
+  <view class="card-webview-wrap">
+    <web-view wx:if="{{url}}" src="{{url}}" bindmessage="onMessage"></web-view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:else class="card-loading">
+    <text class="card-loading-text">加载课程内容...</text>
+  </view>
+
+  <!-- Bottom controls -->
+  <view class="card-bottom" wx:if="{{url}}">
+    <view class="cb-btn cb-btn--prev {{currentLesson <= 0 ? 'cb-btn--disabled' : ''}}" bindtap="onPrevLesson">
+      <text>‹ 上一节</text>
     </view>
-
-    <!-- Card -->
-    <view class="card-main">
-      <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-      <view class="card-inner">
-        <view class="card-tag">
-          <text>{{cardTag || '核心概念'}}</text>
-        </view>
-        <text class="card-title">{{cardQuestion || 'let 与 const 的区别'}}</text>
-        <text class="card-desc">{{cardDescription || '在 JavaScript 中，let 和 const 都是 ES6 引入的块级作用域变量声明方式。let 允许重新赋值，而 const 声明的变量不能重新赋值（但如果是对象或数组，其内容可以修改）。'}}</text>
-        <view class="card-code">
-          <text>{{cardCode || 'let count = 0;\ncount = 1; // OK\n\nconst PI = 3.14;\nPI = 3.15; // Error!'}}</text>
-        </view>
-        <text class="card-hint">👈 向左滑动查看详细解析</text>
-      </view>
+    <view class="cb-btn cb-btn--understood" bindtap="onUnderstood">
+      <text>✓ 理解了</text>
     </view>
-
-    <view class="bottom-placeholder"></view>
-  </scroll-view>
-
-  <!-- Bottom Navigation -->
-  <view class="card-bottom">
-    <view class="cb-btn cb-btn--prev" bindtap="onPrevCard">
-      <image src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
+    <view class="cb-btn cb-btn--hard" bindtap="onHard">
+      <text>有点难</text>
     </view>
-    <view class="cb-btn cb-btn--next" bindtap="onNextCard">
-      <text>下一个知识点</text>
+    <view class="cb-btn cb-btn--next {{currentLesson >= totalLessons - 1 ? 'cb-btn--disabled' : ''}}" bindtap="onNextLesson">
+      <text>下一节 ›</text>
     </view>
   </view>
 </view>

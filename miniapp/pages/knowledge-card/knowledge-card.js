@@ -45,6 +45,10 @@ Page({
 
   onShow() {
     this.setData({ theme: theme.getEffectiveTheme() });
+    // 如果已经在学习且计时器已停止但未完成，恢复计时
+    if (this.data.currentLessonId && !this._studyTimer && !this.data.lessonLearned) {
+      this.startStudyTimer();
+    }
   },
 
   onThemeChange(effective) {
@@ -61,13 +65,6 @@ Page({
 
   onHide() {
     this.stopStudyTimer();
-  },
-
-  onShow() {
-    // 如果已经在学习且计时器已停止但未完成，恢复计时
-    if (this.data.currentLessonId && !this._studyTimer && !this.data.lessonLearned) {
-      this.startStudyTimer();
-    }
   },
 
   loadLessons(chapterId, currentLesson) {
