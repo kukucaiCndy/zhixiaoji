@@ -1,0 +1,7 @@
+<view class="practice-page">
+  <view class="status-bar" style="height: {{safeTop}}rpx;"></view>
+  <view class="practice-content" style="margin-top: {{safeTop}}rpx;">
+    <text class="placeholder-text">练习页面 · 即将上线</text>
+  </view>
+  <tab-bar activeIndex="2" bind:change="onTabChange"></tab-bar>
+</view>

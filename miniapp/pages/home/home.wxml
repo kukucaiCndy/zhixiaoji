@@ -1,115 +1,119 @@
-<view class="home-page" data-theme="{{theme}}">
-  <!-- 页面背景 -->
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
+<view class="home-page">
+  <!-- ===== StatusBar: 固定在顶部，高度动态覆盖顶部安全区 ===== -->
+  <view class="status-bar" style="height: {{safeTop}}rpx;"></view>
 
-  <!-- Header -->
-  <view class="header">
-    <image class="header-bg" src="/assets/images/{{theme}}/bg/bg_navbar.png" mode="aspectFill" />
-    <view class="header-content">
-      <text class="title">知晓记</text>
-      <text class="subtitle">准备好继续学习了吗？</text>
+  <!-- ===== 内容区: margin-top 避开安全区，position:relative 作绝对定位容器 ===== -->
+  <view class="home-content" style="margin-top: {{safeTop}}rpx;">
+
+  <!-- ===== 用户信息行 y=51~94 ===== -->
+  <view class="avatar">
+    <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+  </view>
+  <text class="user-name">{{username || '小明'}} · Lv.3</text>
+  <text class="user-title">{{userTitle || '逻辑思考者'}} · 连续{{loginDays || 12}}天</text>
+  <view class="pts-pill">
+    <text class="pts-text">{{points || 1280}}</text>
+  </view>
+
+  <!-- ===== 虚线分隔 y=108 ===== -->
+  <view class="dash-line">
+    <view class="dash" wx:for="{{[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}}" wx:key="*this"></view>
+  </view>
+
+  <!-- ===== 续学卡片 y=130, w=335, h=108, r=[15,25,20,10] ===== -->
+  <view class="resume-card" bindtap="onContinueLearn">
+    <text class="resume-label">今日续学</text>
+    <text class="resume-title">{{continueTitle || 'HTML基础'}}</text>
+    <text class="resume-progress" wx:if="{{continueDesc}}">{{continueDesc}}</text>
+    <view class="resume-btn">
+      <text class="resume-btn-text">继续学习</text>
     </view>
   </view>
 
-  <!-- Loading -->
-  <view wx:if="{{loading}}" class="home-loading">
-    <text class="home-loading-text">加载中...</text>
+  <!-- ===== 积分区 y=266~324 ===== -->
+  <text class="pts-section-title">今日可获积分</text>
+  <text class="pts-max">最高 +{{maxPoints || 170}}</text>
+  <view class="prog-bg">
+    <view class="prog-fill" style="width: {{overallPercent || 20}}%;"></view>
+  </view>
+  <text class="prog-text">已获 {{earnedPts || 35}} / {{maxPoints || 170}} ({{overallPercent || 20}}%)</text>
+
+  <!-- ===== 任务卡片行 y=336, 3列 w=113, h=76, r=[10,15,12,8] ===== -->
+  <view class="task-card task-card-1" bindtap="onChallenge">
+    <text class="t-label">签到打卡</text>
+    <text class="t-val t-val-done">+15</text>
+    <text class="t-status t-status-done">已领取</text>
+  </view>
+  <view class="task-card task-card-2" bindtap="onChallenge">
+    <text class="t-label">每日挑战</text>
+    <text class="t-val t-val-challenge">+5</text>
+    <text class="t-status">去挑战</text>
+  </view>
+  <view class="task-card task-card-3" bindtap="onStartAd">
+    <text class="t-label">看广告</text>
+    <text class="t-val t-val-aux">+30x5</text>
+    <text class="t-status">看广告</text>
   </view>
 
-  <scroll-view wx:else class="scroll-content" scroll-y enhanced show-scrollbar="{{false}}">
-    <view class="scroll-inner">
-
-      <!-- Hero Card -->
-      <view class="hero-card" bindtap="onContinueLearn">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_hero_card.png" mode="aspectFill" />
-        <view class="hero-inner">
-          <view class="hero-tag">
-            <text>今日续学</text>
-          </view>
-          <text class="hero-title">{{continueTitle || '开始学习'}}</text>
-          <text class="hero-progress" wx:if="{{continueDesc}}">{{continueDesc}}</text>
-          <view class="hero-btn">
-            <text>继续学习</text>
-          </view>
-        </view>
-        <view class="hero-score">
-          <text class="hero-score-text">{{points || 0}}</text>
-        </view>
-      </view>
-
-      <!-- Quick Actions -->
-      <view class="quick-actions">
-        <view class="action-item" bindtap="onChallenge">
-          <image class="action-icon" src="/assets/images/icons/qa_trophy.png" mode="aspectFit" />
-          <text class="action-label">挑战</text>
-        </view>
-        <view class="action-item" bindtap="onStartReview">
-          <image class="action-icon" src="/assets/images/icons/qa_review.png" mode="aspectFit" />
-          <text class="action-label">复习</text>
-        </view>
-        <view class="action-item" bindtap="onRankTap">
-          <image class="action-icon" src="/assets/images/icons/qa_rank.png" mode="aspectFit" />
-          <text class="action-label">排行</text>
-        </view>
-        <view class="action-item" bindtap="onAchievementTap">
-          <image class="action-icon" src="/assets/images/icons/qa_achievement.png" mode="aspectFit" />
-          <text class="action-label">成就</text>
-        </view>
-      </view>
-
-      <!-- Progress Section -->
-      <view class="progress-section">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-        <view class="prog-inner">
-          <view class="prog-header">
-            <text class="prog-title">我的学习进度</text>
-            <text class="prog-detail" bindtap="onViewDetail">详情 ›</text>
-          </view>
-          <view class="prog-bar">
-            <view class="prog-bar-fill" style="width: {{overallPercent || 0}}%"></view>
-          </view>
-          <text class="prog-label">已完成 {{overallPercent || 0}}%</text>
-          <view class="stats-row">
-            <view class="stat-item">
-              <text class="stat-val">{{stats.toLearn || 0}}</text>
-              <text class="stat-lab">待学习</text>
-            </view>
-            <view class="stat-item">
-              <text class="stat-val">{{stats.mastered || 0}}</text>
-              <text class="stat-lab">已掌握</text>
-            </view>
-            <view class="stat-item">
-              <text class="stat-val">{{stats.accuracy || 0}}%</text>
-              <text class="stat-lab">正确率</text>
-            </view>
-          </view>
-        </view>
-      </view>
-
-      <!-- Recommend Section -->
-      <view class="recommend-section">
-        <view class="rec-header">
-          <text class="rec-title">为你推荐</text>
-          <text class="rec-more" bindtap="onMore">更多 ›</text>
-        </view>
-        <view class="rec-cards">
-          <view wx:for="{{recommendations}}" wx:key="id" class="rec-card" bindtap="onRecommendTap" data-item="{{item}}">
-            <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-            <view class="rec-inner">
-              <view class="rec-thumb">
-                <image wx:if="{{item.iconType === 'image'}}" class="rec-thumb-img" src="{{item.icon}}" mode="aspectFit" />
-                <text wx:else class="rec-thumb-emoji">{{item.icon || '📘'}}</text>
-              </view>
-              <text class="rec-card-title">{{item.title}}</text>
-              <text class="rec-card-desc">{{item.desc}}</text>
-            </view>
-          </view>
-        </view>
-      </view>
-
-      <view class="bottom-placeholder"></view>
+  <!-- ===== 复习条 y=432, w=335, h=56, r=[10,15,12,8] ===== -->
+  <view class="review-bar" bindtap="onStartReview">
+    <view class="bell-cont">
+      <image class="bell-icon" src="/assets/icons/icon-bell.png" mode="aspectFit" />
     </view>
-  </scroll-view>
+    <view class="review-text">
+      <text class="review-main">今日待复习 {{reviewCount || 3}} 个章节</text>
+      <text class="review-sub">完成复习提高文具掉落概率</text>
+    </view>
+    <image class="review-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+  </view>
+
+  <!-- ===== 快捷入口 y=510~622, 4列 w=80, h=80 ===== -->
+  <text class="section-label section-label-q">快捷入口</text>
+  <view class="q-card q-card-1" bindtap="onRankTap">
+    <view class="q-icon-cont q-icon-red">
+      <image class="q-icon" src="/assets/icons/icon-trophy.png" mode="aspectFit" />
+    </view>
+    <text class="q-label">排行</text>
+  </view>
+  <view class="q-card q-card-2" bindtap="onDeskTap">
+    <view class="q-icon-cont q-icon-green">
+      <image class="q-icon" src="/assets/icons/icon-book-open.png" mode="aspectFit" />
+    </view>
+    <text class="q-label">书桌</text>
+  </view>
+  <view class="q-card q-card-3" bindtap="onAchievementTap">
+    <view class="q-icon-cont q-icon-yellow">
+      <image class="q-icon" src="/assets/icons/icon-star.png" mode="aspectFit" />
+    </view>
+    <text class="q-label">成就</text>
+  </view>
+  <view class="q-card q-card-4" bindtap="onInviteTap">
+    <view class="q-icon-cont q-icon-blue">
+      <image class="q-icon" src="/assets/icons/icon-gift.png" mode="aspectFit" />
+    </view>
+    <text class="q-label">邀请</text>
+  </view>
+
+  <!-- ===== 推荐列表 y=640, w=335, h=64 ===== -->
+  <text class="section-label section-label-r">为你推荐</text>
+  <view class="rec-list">
+    <block wx:for="{{recommendations}}" wx:key="id">
+      <view class="rec-card" bindtap="onRecommendTap" data-item="{{item}}">
+        <view class="rec-icon-cont">
+          <image class="rec-icon" src="/assets/icons/icon-rec-book.png" mode="aspectFit" />
+        </view>
+        <view class="rec-text">
+          <text class="rec-title">{{item.title}}</text>
+          <text class="rec-desc">{{item.desc}}</text>
+        </view>
+        <image class="rec-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部占位: 留出 tabbar 高度 ===== -->
+  <view class="page-spacer" style="height: {{spacerHeight}}rpx;"></view>
+  </view>
 
   <tab-bar activeIndex="0" bind:change="onTabChange"></tab-bar>
 </view>

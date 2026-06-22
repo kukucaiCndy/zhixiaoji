@@ -1,444 +1,385 @@
 /* ============================================
-   知晓记 · 主页 — Pencil RweGQ 1:1 像素级复刻
-   设计稿 375px → 小程序 750rpx (×2)
-   阴影: offset×2, blur×2, 颜色不变
-   颜色: 全部走 CSS 变量，支持 light/dark 切换
+   Home-L1 · V2.0 暖纸素描手绘风 — 1:1 精确复刻
+   设计稿：design.pen / Home-L1 (kb3Xu)
+   布局模式：layout:none 绝对定位
+   换算规则：1px = 2rpx
+   阴影方案：box-shadow 替代独立 DOM 阴影元素
+   字体方案：系统 serif/cursive 回退栈
    ============================================ */
 
 .home-page {
-  position: relative;
   width: 100vw;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  background-color: #FDFBF7;
+  overflow-x: hidden;
+}
+
+/* ===== 内容容器: position:relative 作绝对定位 children 的容器 ===== */
+.home-content {
+  position: relative;
+  width: 100%;
+  /* margin-top 由 JS 动态设置避开顶部安全区 */
+}
+
+/* ===== StatusBar: fixed 固定在视口顶部，覆盖安全区 ===== */
+.status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 88rpx; /* 设计稿基准，实际高度由 JS 动态设置 */
+  background-color: #FDFBF7;
+  z-index: 200;
+}
+
+/* ===== 用户信息行 ===== */
+/* Avatar: ellipse, x=16,y=54, w=40,h=40, #E8C9A0 */
+.avatar {
+  position: absolute;
+  left: 32rpx;
+  top: 108rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #E8C9A0;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 50%;
   overflow: hidden;
 }
+.avatar-img { width: 100%; height: 100%; border-radius: 50%; }
 
-.bg-page {
+/* UserName: x=64,y=58, Kalam 15px/30rpx 700 #2D2D2D */
+.user-name {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.card-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* ===== Scroll ===== */
-.scroll-content {
-  flex: 1;
-  position: relative;
-  z-index: 1;
-  box-sizing: border-box;
-}
-
-.scroll-inner {
-  position: relative;
-}
-
-.bottom-placeholder {
-  height: 168rpx;
-}
-
-/* ============================================
-   Header — 375×96 → 750×192rpx
-   ============================================ */
-.header {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 192rpx;
-  overflow: hidden;
-}
-
-.header-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.header-content {
-  position: relative;
-  z-index: 1;
-  padding: 54rpx 48rpx 0;
-  box-sizing: border-box;
-}
-
-/* Title: Playfair Display, 24px→48rpx, 700 */
-.title {
-  font-family: 'Times New Roman', Georgia, serif;
-  font-size: 48rpx;
+  left: 128rpx;
+  top: 116rpx;
+  font-size: 30rpx;
   font-weight: 700;
-  color: var(--color-text);
-  line-height: 1.25;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #2D2D2D;
+  line-height: 1.3;
 }
 
-/* Subtitle: Inter, 13px→26rpx */
-.subtitle {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: normal;
-  color: var(--color-text-secondary);
-  margin-top: 0;
-}
-
-/* ===== Loading ===== */
-.home-loading {
-  flex: 1; display: flex; align-items: center; justify-content: center;
-}
-.home-loading-text {
-  font-size: 28rpx; color: var(--color-text-secondary);
-}
-
-/* ============================================
-   HeroCard — 327×160→654×320rpx
-   fill: bg_hero_card.png (深蓝渐变背景图)
-   文字保持白色（双主题一致，因 hero 背景始终深蓝）
-   ============================================ */
-.hero-card {
-  position: relative;
-  width: 654rpx;
-  height: 320rpx;
-  margin: 8rpx 48rpx 0;
-  border-radius: 32rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-}
-
-/* inner padding: 20→40rpx */
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  padding: 40rpx;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Tag: 88×24→176×48rpx, cornerRadius 12→24rpx, #FFFFFF20 */
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 176rpx;
-  height: 48rpx;
-  border-radius: 24rpx;
-  background: rgba(255, 255, 255, 0.125);
-  align-self: flex-start;
-}
-
-/* TagText: Inter, 11px→22rpx, 500, #FFFFFF */
-.hero-tag text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 22rpx;
-  font-weight: 500;
-  color: #FFFFFF;
-}
-
-/* HeroTitle: Inter, 20px→40rpx, 600, #FFFFFF */
-.hero-title {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 40rpx;
-  font-weight: 600;
-  color: #FFFFFF;
-  line-height: 1.25;
-  margin-top: 20rpx;
-}
-
-/* HeroProgress: Inter, 13px→26rpx, #FFFFFF90 */
-.hero-progress {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: normal;
-  color: rgba(255, 255, 255, 0.56);
-  margin-top: 16rpx;
-}
-
-/* HeroBtn: 120×36→240×72rpx, cornerRadius 18→36rpx, accent */
-.hero-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 240rpx;
-  height: 72rpx;
-  border-radius: 36rpx;
-  background: var(--color-accent);
-  margin-top: 16rpx;
-  align-self: flex-start;
-}
-
-/* HeroBtnText: Inter, 13px→26rpx, 600, #1A1A1A（深蓝底配深字） */
-.hero-btn text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-/* ScoreBadge: 68×24→136×48rpx, cornerRadius 15→30rpx, #FFFFFF */
-.hero-score {
+/* UserTitle: x=64,y=78, 12px/24rpx #8D6E63 */
+.user-title {
   position: absolute;
-  right: 46rpx;
-  top: 40rpx;
-  width: 136rpx;
-  height: 48rpx;
-  border-radius: 30rpx;
-  background: #FFFFFF;
+  left: 128rpx;
+  top: 156rpx;
+  font-size: 24rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Script', cursive;
+  color: #8D6E63;
+}
+
+/* PtsPill: x=295,y=51, w=64,h=28, r:[8,4,8,4], #FFF9C4 */
+.pts-pill {
+  position: absolute;
+  right: 32rpx;
+  top: 102rpx;
+  width: 128rpx;
+  height: 56rpx;
+  background-color: #FFF9C4;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 16rpx 8rpx 16rpx 8rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: -4rpx 4rpx 0 0 #2D2D2D;
 }
-
-.hero-score-text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.pts-text {
   font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-text);
+  font-weight: 700;
+  font-family: Georgia, serif;
+  color: #B5443A;
 }
 
-/* ============================================
-   QuickActions — 375×82→750×164rpx
-   ============================================ */
-.quick-actions {
+/* ===== 虚线分隔 y=108 ===== */
+.dash-line {
+  position: absolute;
+  left: 32rpx;
+  top: 216rpx;
   display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  width: 100%;
-  padding: 24rpx 40rpx;
-  margin-top: 28rpx;
-  background: var(--color-bg);
-  box-sizing: border-box;
+  gap: 16rpx;
+}
+.dash {
+  width: 20rpx;
+  height: 4rpx;
+  background-color: #2D2D2D;
+  flex-shrink: 0;
 }
 
-/* Each QA item: vertical layout, gap:6→12rpx, alignItems center */
-.action-item {
+/* ===== 续学卡片 y=130, w=335, h=108, r:[15,25,20,10] ===== */
+.resume-card {
+  position: absolute;
+  left: 32rpx;
+  top: 260rpx;
+  width: 670rpx;
+  height: 216rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 32rpx;
+  box-sizing: border-box;
+  box-shadow: 8rpx 8rpx 0 0 #2D2D2D;
+}
+.resume-label {
+  font-size: 22rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}
+.resume-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #2D2D2D;
+}
+.resume-progress {
+  font-size: 26rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #5D4037;
+}
+/* 按钮在卡片底部外溢出 20px=40rpx */
+.resume-btn {
+  position: absolute;
+  left: 32rpx;
+  bottom: -40rpx;
+  width: 200rpx;
+  height: 60rpx;
+  background-color: #B5443A;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 6rpx 6rpx 0 0 #2D2D2D;
+}
+.resume-btn-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  color: #FFFFFF;
+}
+
+/* ===== 积分区 ===== */
+.pts-section-title {
+  position: absolute;
+  left: 32rpx;
+  top: 532rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  color: #2D2D2D;
+}
+.pts-max {
+  position: absolute;
+  right: 32rpx;
+  top: 536rpx;
+  font-size: 22rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}
+.prog-bg {
+  position: absolute;
+  left: 32rpx;
+  top: 588rpx;
+  width: 686rpx;
+  height: 16rpx;
+  background-color: #F0E6D8;
+  border-radius: 8rpx;
+}
+.prog-fill {
+  height: 100%;
+  background-color: #B5443A;
+  border-radius: 8rpx;
+}
+.prog-text {
+  position: absolute;
+  left: 32rpx;
+  top: 616rpx;
+  font-size: 22rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}
+
+/* ===== 任务卡片行 y=336, 3列 w=113, h=76 ===== */
+.task-card {
+  position: absolute;
+  top: 672rpx;
+  width: 226rpx;
+  height: 152rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  box-shadow: 6rpx 6rpx 0 0 #2D2D2D;
+}
+.task-card-1 { left: 32rpx; }
+.task-card-2 { left: 262rpx; }
+.task-card-3 { left: 492rpx; }
+
+.t-label {
+  font-size: 22rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #5D4037;
+}
+.t-val {
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: Georgia, serif;
+}
+.t-val-done { color: #9BB89C; }
+.t-val-challenge { color: #E6B566; }
+.t-val-aux { color: #A8C4D8; }
+.t-status {
+  font-size: 20rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}
+.t-status-done { color: #9BB89C; }
+
+/* ===== 复习条 y=432, w=335, h=56, r:[10,15,12,8] ===== */
+.review-bar {
+  position: absolute;
+  left: 32rpx;
+  top: 864rpx;
+  width: 670rpx;
+  height: 112rpx;
+  background-color: #FFF3D6;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+  box-shadow: 6rpx 6rpx 0 0 #2D2D2D;
+}
+.bell-cont {
+  width: 64rpx;
+  height: 64rpx;
+  background-color: #B5443A;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bell-icon { width: 36rpx; height: 36rpx; }
+.review-text { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.review-main {
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  color: #2D2D2D;
+}
+.review-sub {
+  font-size: 22rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}
+.review-arrow { width: 36rpx; height: 36rpx; flex-shrink: 0; }
+
+/* ===== 快捷入口 ===== */
+.section-label {
+  position: absolute;
+  left: 32rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  color: #2D2D2D;
+}
+.section-label-q { top: 1020rpx; }
+.section-label-r { top: 1284rpx; }
+
+.q-card {
+  position: absolute;
+  top: 1084rpx;
+  width: 160rpx;
+  height: 160rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 12rpx;
 }
+.q-card-1 { left: 32rpx; }
+.q-card-2 { left: 206rpx; }
+.q-card-3 { left: 380rpx; }
+.q-card-4 { left: 554rpx; }
 
-/* IconBg: 48×48→96×96rpx — 已从设计稿导出为 PNG（含圆角+背景）*/
-.action-icon {
-  width: 96rpx;
-  height: 96rpx;
-}
-
-/* Label: Inter, 12px→24rpx, textAlign center */
-.action-label {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  font-weight: normal;
-  color: var(--color-text-secondary);
-}
-
-/* ============================================
-   ProgressSection — 375×152→750×304rpx
-   ============================================ */
-.progress-section {
-  position: relative;
-  width: 100%;
-  margin-top: 20rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-/* inner: x:24→48rpx */
-.prog-inner {
-  position: relative;
-  z-index: 1;
-  padding: 32rpx 48rpx;
-  box-sizing: border-box;
-}
-
-/* ProgHeader: 327×24→654×48rpx */
-.prog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24rpx;
-}
-
-/* ProgTitle: Inter, 15px→30rpx, 600 */
-.prog-title {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-/* ProgDetail: Inter, 12px→24rpx, textAlign right */
-.prog-detail {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-secondary);
-}
-
-/* ProgBar: 327×10→654×20rpx, cornerRadius 5→10rpx */
-.prog-bar {
-  width: 100%;
-  height: 20rpx;
-  border-radius: 10rpx;
-  background: var(--color-divider);
-  overflow: hidden;
-  margin-bottom: 20rpx;
-}
-
-/* ProgBarFill: gradient primary→primary-light */
-.prog-bar-fill {
-  height: 100%;
-  border-radius: 10rpx;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-}
-
-/* ProgLabel: Inter, 13px→26rpx */
-.prog-label {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  color: var(--color-text-secondary);
-  margin-bottom: 24rpx;
-}
-
-/* StatsRow: 327×36→654×72rpx, justifyContent space_between */
-.stats-row {
-  display: flex;
-  justify-content: space-between;
-}
-
-/* Each Stat: 90×36→180×72rpx */
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4rpx;
-  width: 180rpx;
-}
-
-/* StatVal: Inter, 18px→36rpx, 600 */
-.stat-val {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 36rpx;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-/* StatLab: Inter, 11px→22rpx */
-.stat-lab {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 22rpx;
-  color: var(--color-text-secondary);
-}
-
-/* ============================================
-   RecommendSection — 375×182→750×364rpx
-   ============================================ */
-.recommend-section {
-  width: 100%;
-  margin-top: 12rpx;
-  padding: 32rpx 48rpx;
-  background: var(--color-bg);
-  box-sizing: border-box;
-}
-
-/* RecHeader: 327×24→654×48rpx */
-.rec-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24rpx;
-}
-
-/* RecTitle: Inter, 15px→30rpx, 600 */
-.rec-title {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-/* RecMore: Inter, 12px→24rpx, textAlign right */
-.rec-more {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-secondary);
-}
-
-/* RecCards: gap 13→26rpx, height 130→260rpx */
-.rec-cards {
-  display: flex;
-  gap: 26rpx;
-}
-
-/* RecCard: 157×130→314×260rpx, cornerRadius 14→28rpx, fill bg_rec_card.png */
-.rec-card {
-  position: relative;
-  width: 314rpx;
-  min-width: 314rpx;
-  height: 260rpx;
-  border-radius: 28rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-/* inner: padding 10→20rpx */
-.rec-inner {
-  position: relative;
-  z-index: 1;
-  padding: 20rpx;
-}
-
-/* RecThumb: 137×70→274×140rpx, cornerRadius 10→20rpx, fill surface */
-.rec-thumb {
-  width: 274rpx;
-  height: 140rpx;
+.q-icon-cont {
+  width: 72rpx;
+  height: 72rpx;
   border-radius: 20rpx;
-  background: var(--color-surface);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-
-/* RecImg: 30×30→60×60rpx */
-.rec-thumb-img {
-  width: 60rpx;
-  height: 60rpx;
-}
-
-.rec-thumb-emoji {
-  font-size: 60rpx;
-  opacity: 0.4;
-}
-
-/* RecCardTitle: Inter, 13px→26rpx, 600 */
-.rec-card-title {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-top: 16rpx;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-
-/* RecDesc: Inter, 11px→22rpx */
-.rec-card-desc {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.q-icon-red { background-color: #B5443A; }
+.q-icon-green { background-color: #9BB89C; }
+.q-icon-yellow { background-color: #E6B566; }
+.q-icon-blue { background-color: #A8C4D8; }
+.q-icon { width: 40rpx; height: 40rpx; }
+.q-label {
   font-size: 22rpx;
-  color: var(--color-text-secondary);
-  margin-top: 8rpx;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #5D4037;
 }
+
+/* ===== 推荐列表 y=640, w=335, h=64 ===== */
+.rec-list {
+  position: absolute;
+  top: 1280rpx;
+  left: 32rpx;
+  width: 670rpx;
+}
+.rec-card {
+  width: 670rpx;
+  height: 128rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+  box-shadow: 6rpx 8rpx 0 0 #2D2D2D;
+}
+.rec-icon-cont {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #A8C4D8;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rec-icon { width: 44rpx; height: 44rpx; }
+.rec-text { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.rec-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  color: #2D2D2D;
+}
+.rec-desc {
+  font-size: 22rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}
+.rec-arrow { width: 36rpx; height: 36rpx; flex-shrink: 0; }
+
+/* ===== 底部占位: 正常流撑开滚动，预留 tabbar 高度 ===== */
+.page-spacer { width: 100%; flex-shrink: 0; }

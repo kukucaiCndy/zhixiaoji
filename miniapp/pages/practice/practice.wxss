@@ -1,0 +1,29 @@
+.practice-page {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #FDFBF7;
+  overflow-x: hidden;
+}
+
+.status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 88rpx;
+  background-color: #FDFBF7;
+  z-index: 200;
+}
+
+.practice-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600rpx;
+}
+
+.placeholder-text {
+  font-size: 30rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+  color: #8D6E63;
+}

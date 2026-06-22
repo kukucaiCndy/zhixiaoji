@@ -79,5 +79,5 @@
     </view>
   </scroll-view>
 
-  <tab-bar activeIndex="2" bind:change="onTabChange"></tab-bar>
+  <tab-bar activeIndex="3" bind:change="onTabChange"></tab-bar>
 </view>

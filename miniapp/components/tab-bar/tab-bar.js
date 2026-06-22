@@ -10,6 +10,7 @@ Component({
     tabRoutes: [
       '/pages/home/home',
       '/pages/learn/learn',
+      '/pages/practice/practice',
       '/pages/profile/profile'
     ]
   },
