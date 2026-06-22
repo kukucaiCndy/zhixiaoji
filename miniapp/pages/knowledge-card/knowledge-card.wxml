@@ -13,7 +13,7 @@
   </view>
 
   <!-- Loading -->
-  <view wx:else class="card-loading">
+  <view wx:if="{{!url}}" class="card-loading">
     <text class="card-loading-text">加载课程内容...</text>
   </view>
 
