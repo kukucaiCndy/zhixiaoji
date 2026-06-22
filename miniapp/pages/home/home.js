@@ -1,4 +1,5 @@
 var knowledgeApi = require('../../services/knowledge-api');
+var learningApi = require('../../services/learning-api');
 var theme = require('../../utils/theme');
 
 Page({
@@ -13,6 +14,8 @@ Page({
     recommendations: [],
     continueTitle: '',
     continueDesc: '',
+    continueSubjectId: '',
+    continueChapterId: '',
     loading: true
   },
 
@@ -57,32 +60,41 @@ Page({
 
     knowledgeApi.getStudyProgress().then(function (progress) {
       var overallPercent = 0;
-      var continueTitle = '';
-      var continueDesc = '';
       if (progress && progress.length > 0) {
         var totalPercent = 0;
         for (var i = 0; i < progress.length; i++) {
           totalPercent += (progress[i].percent || 0);
         }
         overallPercent = Math.round(totalPercent / progress.length);
-        var active = progress.filter(function (p) { return p.percent > 0 && p.percent < 100; });
-        if (active.length > 0) {
-          active.sort(function (a, b) { return b.percent - a.percent; });
-          continueTitle = active[0].name;
-          continueDesc = '已完成 ' + active[0].percent + '%，继续加油';
-        } else if (progress[0]) {
-          continueTitle = progress[0].name;
-          continueDesc = progress[0].percent === 100 ? '已完成，探索新内容吧' : '开始你的第一节课';
-        }
       }
-      self.setData({
-        progress: progress,
-        overallPercent: overallPercent,
-        continueTitle: continueTitle,
-        continueDesc: continueDesc
-      });
+      self.setData({ progress: progress, overallPercent: overallPercent });
     }).catch(function (err) {
       console.error('[Home] Failed to load progress:', err);
+    });
+
+    // 继续学习 — 使用 learning.getContinueLearning()
+    learningApi.getContinueLearning().then(function (data) {
+      var continueTitle = '';
+      var continueDesc = '';
+      var continueSubjectId = '';
+      var continueChapterId = '';
+      if (data) {
+        // ContinueLearning: { subjectId, subjectName, chapterTitle, lessonTitle, progress, ... }
+        continueSubjectId = data.subjectId || '';
+        continueChapterId = data.chapterId || '';
+        continueTitle = data.subjectName || data.chapterTitle || '继续学习';
+        continueDesc = data.lessonTitle
+          ? (data.progress !== undefined ? '已完成 ' + data.progress + '%，' : '') + data.lessonTitle
+          : (data.progress !== undefined ? '已完成 ' + data.progress + '%' : '');
+      }
+      self.setData({
+        continueTitle: continueTitle,
+        continueDesc: continueDesc,
+        continueSubjectId: continueSubjectId,
+        continueChapterId: continueChapterId
+      });
+    }).catch(function (err) {
+      console.error('[Home] Failed to load continue learning:', err);
     });
 
     knowledgeApi.getRecommendations().then(function (recs) {
@@ -117,7 +129,15 @@ Page({
   },
 
   onContinueLearn() {
-    wx.switchTab({ url: '/pages/learn/learn' });
+    var subjectId = this.data.continueSubjectId;
+    if (subjectId) {
+      wx.navigateTo({
+        url: '/pages/learn/knowledge-chapters/knowledge-chapters?id=' + subjectId
+          + '&title=' + encodeURIComponent(this.data.continueTitle)
+      });
+    } else {
+      wx.switchTab({ url: '/pages/learn/learn' });
+    }
   },
 
   onChallenge() {
