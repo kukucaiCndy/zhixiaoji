@@ -18,23 +18,38 @@
     <text class="subtitle">选择你感兴趣的方向，\n我们为你定制学习路径</text>
   </view>
 
-  <!-- 标签云 -->
+  <!-- 标签云（球体环绕） -->
   <view class="tag-cloud">
+    <!-- 静态轨道 -->
     <view class="cloud-orbit"></view>
-    <view
-      wx:for="{{tags}}"
-      wx:key="name"
-      class="tag tag-{{item.color}} {{item.selected ? 'tag-active' : ''}}"
-      style="left:{{item.x}}rpx;top:{{item.y}}rpx;"
-      data-index="{{index}}"
-      bindtap="onTagTap"
-    >
-      <image class="tag-icon" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
-      <text>{{item.name}}</text>
+    <view class="cloud-orbit cloud-orbit-2"></view>
+
+    <!-- 旋转层：容器顺时针旋转，带动标签环绕 -->
+    <view class="orbit-inner">
+      <view
+        wx:for="{{tags}}"
+        wx:key="name"
+        class="tag-pos"
+        style="left:{{item.x}}rpx;top:{{item.y}}rpx;"
+      >
+        <!-- 反向旋转层：抵消容器旋转，保持文字正向 -->
+        <view class="tag-rot">
+          <view
+            class="tag tag-{{item.color}} {{item.selected ? 'tag-active' : ''}}"
+            data-index="{{index}}"
+            bindtap="onTagTap"
+          >
+            <image class="tag-icon" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 轨道装饰点（跟随旋转） -->
+      <view class="orbit-dot dot-1"></view>
+      <view class="orbit-dot dot-2"></view>
+      <view class="orbit-dot dot-3"></view>
     </view>
-    <view class="orbit-dot dot-1"></view>
-    <view class="orbit-dot dot-2"></view>
-    <view class="orbit-dot dot-3"></view>
   </view>
 
   <!-- 选中提示 -->

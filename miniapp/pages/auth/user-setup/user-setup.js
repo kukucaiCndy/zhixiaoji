@@ -29,29 +29,26 @@ var TAG_DATA = [
   { name: '网络安全', color: 'warm' }
 ];
 
-// 预计算标签位置（椭圆形分布）
+// 预计算标签位置（规整椭圆环形分布，固定不随机）
 function buildTagPositions() {
   var cx = 327;  // cloud center x (rpx)
   var cy = 340;  // cloud center y (rpx)
-  var rx = 280;  // ellipse radius x
-  var ry = 260;  // ellipse radius y
+  var rx = 245;  // ellipse radius x
+  var ry = 220;  // ellipse radius y
+  var n = TAG_DATA.length;
 
   var tags = [];
-  for (var i = 0; i < TAG_DATA.length; i++) {
-    var angle = (i / TAG_DATA.length) * Math.PI * 2 - Math.PI / 2;
-    // 添加一些随机偏移
-    var jitter = (Math.random() - 0.5) * 60;
-    var x = cx + Math.cos(angle) * rx + jitter;
-    var y = cy + Math.sin(angle) * ry + (Math.random() - 0.5) * 40;
-    // 将标签中心对齐
-    x = Math.round(x - 60);
-    y = Math.round(y - 30);
+  for (var i = 0; i < n; i++) {
+    // 均匀分布角度，从顶部开始
+    var angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+    var x = cx + Math.cos(angle) * rx;
+    var y = cy + Math.sin(angle) * ry;
 
     tags.push({
       name: TAG_DATA[i].name,
       color: TAG_DATA[i].color,
-      x: Math.max(0, Math.min(x, 550)),
-      y: Math.max(0, Math.min(y, 680)),
+      x: Math.round(x),
+      y: Math.round(y),
       selected: false
     });
   }
