@@ -28,10 +28,14 @@
 /* ===== 跳过 ===== */
 .skip-btn {
   position: absolute;
-  top: 104rpx;
-  right: 48rpx;
+  left: 48rpx;
+  top: 1220rpx;
+  width: 654rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 10;
-  padding: 8rpx 16rpx;
 }
 
 .skip-btn text {
@@ -67,79 +71,40 @@
   line-height: 1.45;
 }
 
-/* ===== 标签云（球体环绕） ===== */
-.tag-cloud {
+/* ===== 3D 球形标签云 ===== */
+.sphere-stage {
   position: absolute;
   top: 400rpx;
   left: 48rpx;
   width: 654rpx;
-  height: 760rpx;
+  height: 620rpx;
   z-index: 5;
+  /* 3D 透视 */
+  perspective: 900rpx;
+  perspective-origin: 50% 50%;
 }
 
-/* 静态轨道环 */
-.cloud-orbit {
+.sphere-inner {
   position: absolute;
-  top: 40rpx;
-  left: 20rpx;
-  width: 614rpx;
-  height: 600rpx;
-  border-radius: 50%;
-  border: 2rpx solid var(--color-divider);
-  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
 }
 
-.cloud-orbit-2 {
-  top: 80rpx;
-  left: 60rpx;
-  width: 534rpx;
-  height: 520rpx;
-  border: 2rpx dashed var(--color-divider);
-  opacity: 0.5;
-}
-
-/* 旋转层：容器顺时针缓慢旋转 */
-.orbit-inner {
+.tag-3d {
   position: absolute;
-  top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  animation: orbit-rotate 80s linear infinite;
-  will-change: transform;
-}
-
-@keyframes orbit-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* 标签定位层（中心对齐到坐标点） */
-.tag-pos {
-  position: absolute;
-  transform: translate(-50%, -50%);
-}
-
-/* 反向旋转层：抵消容器旋转，文字保持正向 */
-.tag-rot {
-  animation: orbit-rotate-reverse 80s linear infinite;
-  will-change: transform;
-}
-
-@keyframes orbit-rotate-reverse {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
-
-/* 标签 */
-.tag {
+  top: 0;
+  transform-origin: center center;
   display: flex;
   align-items: center;
   gap: 12rpx;
   border-radius: 999rpx;
   padding: 16rpx 32rpx;
   white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
+  will-change: transform, opacity;
 }
 
 .tag-icon {
@@ -147,7 +112,7 @@
   height: 32rpx;
 }
 
-.tag text {
+.tag-3d text {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 30rpx;
   font-weight: 600;
@@ -176,27 +141,29 @@
 .tag-active.tag-green  { background: #16A34A; }
 .tag-active.tag-green text  { color: #FFFFFF; }
 
-.tag:active {
+.tag-3d:active {
   opacity: 0.85;
 }
 
-/* 轨道装饰点（跟随旋转，增强环绕感） */
-.orbit-dot {
+.drag-hint {
   position: absolute;
-  border-radius: 50%;
-  background: var(--color-accent);
+  bottom: 24rpx;
+  left: 50%;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-.dot-1 { top: 330rpx; left: 28rpx; width: 8rpx; height: 8rpx; }
-.dot-2 { top: 360rpx; right: 52rpx; width: 6rpx; height: 6rpx; }
-.dot-3 { top: 636rpx; left: 310rpx; width: 8rpx; height: 8rpx; }
+.drag-hint text {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
 
 /* ===== 选中提示 ===== */
 .selected-hint {
   position: absolute;
   left: 48rpx;
-  top: 1180rpx;
+  top: 1040rpx;
   z-index: 10;
 }
 
@@ -213,7 +180,7 @@
 .start-btn {
   position: absolute;
   left: 48rpx;
-  top: 1240rpx;
+  top: 1100rpx;
   width: 654rpx;
   height: 104rpx;
   background: #CBD5E1;
@@ -244,7 +211,7 @@
 .hint-text {
   position: absolute;
   left: 48rpx;
-  top: 1370rpx;
+  top: 1300rpx;
   width: 654rpx;
   text-align: center;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

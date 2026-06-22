@@ -47,10 +47,10 @@
   </view>
 
   <!-- 微信登录按钮 -->
-  <button class="login-btn {{logging ? 'login-btn--loading' : ''}}" bindtap="onWxLogin">
+  <view class="login-btn {{logging ? 'login-btn--loading' : ''}}" hover-class="login-btn--hover" hover-stay-time="100" bindtap="onWxLogin">
     <text wx:if="{{!logging}}">微信一键登录</text>
     <text wx:else>登录中...</text>
-  </button>
+  </view>
 
   <!-- 游客模式 -->
   <view class="guest-btn" bindtap="onGuestLogin">

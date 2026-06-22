@@ -7,48 +7,35 @@
   <image class="deco deco-star" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
   <image class="deco deco-dot" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
 
-  <!-- 跳过按钮 -->
-  <view class="skip-btn" bindtap="onSkip">
-    <text>跳过 ›</text>
-  </view>
-
   <!-- 标题区 -->
   <view class="title-area">
     <text class="title">欢迎来到知晓记</text>
     <text class="subtitle">选择你感兴趣的方向，\n我们为你定制学习路径</text>
   </view>
 
-  <!-- 标签云（球体环绕） -->
-  <view class="tag-cloud">
-    <!-- 静态轨道 -->
-    <view class="cloud-orbit"></view>
-    <view class="cloud-orbit cloud-orbit-2"></view>
-
-    <!-- 旋转层：容器顺时针旋转，带动标签环绕 -->
-    <view class="orbit-inner">
+  <!-- 3D 球形标签云 -->
+  <view
+    class="sphere-stage"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <view class="sphere-inner">
       <view
         wx:for="{{tags}}"
-        wx:key="name"
-        class="tag-pos"
-        style="left:{{item.x}}rpx;top:{{item.y}}rpx;"
+        wx:key="id"
+        class="tag-3d tag-{{item.color}} {{item.selected ? 'tag-active' : ''}}"
+        style="transform: translate3d({{item.x}}rpx, {{item.y}}rpx, 0) translate(-50%, -50%) scale({{item.scale}}); opacity: {{item.opacity}}; z-index: {{10 + index}};"
+        data-id="{{item.id}}"
+        bindtap="onTagTap"
       >
-        <!-- 反向旋转层：抵消容器旋转，保持文字正向 -->
-        <view class="tag-rot">
-          <view
-            class="tag tag-{{item.color}} {{item.selected ? 'tag-active' : ''}}"
-            data-index="{{index}}"
-            bindtap="onTagTap"
-          >
-            <image class="tag-icon" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
-            <text>{{item.name}}</text>
-          </view>
-        </view>
+        <image class="tag-icon" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
+        <text>{{item.name}}</text>
       </view>
-
-      <!-- 轨道装饰点（跟随旋转） -->
-      <view class="orbit-dot dot-1"></view>
-      <view class="orbit-dot dot-2"></view>
-      <view class="orbit-dot dot-3"></view>
+    </view>
+    <view class="drag-hint">
+      <text>拖动旋转球体</text>
     </view>
   </view>
 
@@ -60,6 +47,11 @@
   <!-- 开始按钮 -->
   <view class="start-btn {{selectedCount > 0 ? 'start-btn--active' : ''}}" bindtap="onStart">
     <text>开始探索</text>
+  </view>
+
+  <!-- 跳过按钮 -->
+  <view class="skip-btn" bindtap="onSkip">
+    <text>跳过 ›</text>
   </view>
 
   <!-- 底部提示 -->
