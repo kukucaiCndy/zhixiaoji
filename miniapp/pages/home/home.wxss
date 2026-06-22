@@ -11,6 +11,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .bg-page {
@@ -35,6 +37,7 @@
   flex: 1;
   position: relative;
   z-index: 1;
+  box-sizing: border-box;
 }
 
 .scroll-inner {
@@ -51,7 +54,7 @@
 .header {
   position: relative;
   z-index: 2;
-  width: 750rpx;
+  width: 100%;
   height: 192rpx;
   overflow: hidden;
 }
@@ -89,6 +92,14 @@
   font-weight: normal;
   color: var(--color-text-secondary);
   margin-top: 0;
+}
+
+/* ===== Loading ===== */
+.home-loading {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+}
+.home-loading-text {
+  font-size: 28rpx; color: var(--color-text-secondary);
 }
 
 /* ============================================
@@ -204,10 +215,9 @@
   display: flex;
   justify-content: space-around;
   align-items: flex-start;
-  width: 750rpx;
-  height: 164rpx;
+  width: 100%;
+  padding: 24rpx 40rpx;
   margin-top: 28rpx;
-  padding: 20rpx 40rpx 0;
   background: var(--color-bg);
   box-sizing: border-box;
 }
@@ -239,8 +249,7 @@
    ============================================ */
 .progress-section {
   position: relative;
-  width: 750rpx;
-  height: 304rpx;
+  width: 100%;
   margin-top: 20rpx;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
@@ -250,8 +259,7 @@
 .prog-inner {
   position: relative;
   z-index: 1;
-  padding: 32rpx 48rpx 0;
-  height: 100%;
+  padding: 32rpx 48rpx;
   box-sizing: border-box;
 }
 
@@ -338,9 +346,9 @@
    RecommendSection — 375×182→750×364rpx
    ============================================ */
 .recommend-section {
-  width: 750rpx;
+  width: 100%;
   margin-top: 12rpx;
-  padding: 32rpx 48rpx 0;
+  padding: 32rpx 48rpx;
   background: var(--color-bg);
   box-sizing: border-box;
 }
@@ -422,6 +430,7 @@
   font-weight: 600;
   color: var(--color-text);
   margin-top: 16rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 /* RecDesc: Inter, 11px→22rpx */
@@ -431,35 +440,5 @@
   font-size: 22rpx;
   color: var(--color-text-secondary);
   margin-top: 8rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-
-/* ============================================
-   装饰元素 — 绝对定位
-   设计稿坐标 ×2 → rpx
-   ============================================ */
-.deco {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* l3koZ: deco_wave, 30×8→60×16rpx, x:160→320rpx, y:55→110rpx */
-.deco-wave-header { top: 110rpx; left: 320rpx; width: 60rpx; height: 16rpx; }
-
-/* 0CrEZ: deco_circle, 10×10→20×20rpx, x:330→660rpx, y:125→250rpx */
-.deco-circle-hero { top: 250rpx; right: 90rpx; width: 20rpx; height: 20rpx; }
-
-/* 1YU8g: HomeX path, 12×12→24×24rpx, stroke #C8B496, x:40→80rpx, y:245→490rpx */
-.deco-x { top: 490rpx; left: 80rpx; width: 24rpx; height: 24rpx; }
-
-/* s2eME: HomeStar path, 10×10→20×20rpx, x:200→400rpx, y:265→530rpx */
-.deco-star { top: 530rpx; left: 400rpx; width: 20rpx; height: 20rpx; }
-
-/* PIA1k: HomeDot1 ellipse, 6×6→12×12rpx, x:30→60rpx, y:360→720rpx */
-.deco-dot1 { top: 720rpx; left: 60rpx; width: 12rpx; height: 12rpx; }
-
-/* lKgKQ: HomeDot2 ellipse, 5×5→10×10rpx, x:350→700rpx, y:280→560rpx */
-.deco-dot2 { top: 560rpx; right: 50rpx; width: 10rpx; height: 10rpx; }
-
-/* p9NIK: deco_wave2, 24×6→48×12rpx, x:320→640rpx, y:750→1500rpx */
-.deco-wave-bottom { top: 1500rpx; right: 110rpx; width: 48rpx; height: 12rpx; }

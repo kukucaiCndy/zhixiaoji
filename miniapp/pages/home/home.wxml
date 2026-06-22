@@ -11,7 +11,12 @@
     </view>
   </view>
 
-  <scroll-view class="scroll-content" scroll-y enhanced show-scrollbar="{{false}}">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="home-loading">
+    <text class="home-loading-text">加载中...</text>
+  </view>
+
+  <scroll-view wx:else class="scroll-content" scroll-y enhanced show-scrollbar="{{false}}">
     <view class="scroll-inner">
 
       <!-- Hero Card -->
@@ -21,18 +26,18 @@
           <view class="hero-tag">
             <text>今日续学</text>
           </view>
-          <text class="hero-title">{{continueTitle || 'Python 基础 · 第3章'}}</text>
-          <text class="hero-progress">已完成 {{overallPercent || 68}}%</text>
+          <text class="hero-title">{{continueTitle || '开始学习'}}</text>
+          <text class="hero-progress">已完成 {{overallPercent || 0}}%</text>
           <view class="hero-btn">
             <text>继续学习</text>
           </view>
         </view>
         <view class="hero-score">
-          <text class="hero-score-text">{{points || '1,280'}}</text>
+          <text class="hero-score-text">{{points || 0}}</text>
         </view>
       </view>
 
-      <!-- Quick Actions — icons exported from Pencil design稿 -->
+      <!-- Quick Actions -->
       <view class="quick-actions">
         <view class="action-item" bindtap="onChallenge">
           <image class="action-icon" src="/assets/images/icons/qa_trophy.png" mode="aspectFit" />
@@ -61,20 +66,20 @@
             <text class="prog-detail" bindtap="onViewDetail">详情 ›</text>
           </view>
           <view class="prog-bar">
-            <view class="prog-bar-fill" style="width: {{overallPercent || 68}}%"></view>
+            <view class="prog-bar-fill" style="width: {{overallPercent || 0}}%"></view>
           </view>
-          <text class="prog-label">已完成 {{overallPercent || 68}}%</text>
+          <text class="prog-label">已完成 {{overallPercent || 0}}%</text>
           <view class="stats-row">
             <view class="stat-item">
-              <text class="stat-val">{{stats.toLearn || 12}}</text>
+              <text class="stat-val">{{stats.toLearn || 0}}</text>
               <text class="stat-lab">待学习</text>
             </view>
             <view class="stat-item">
-              <text class="stat-val">{{stats.mastered || 45}}</text>
+              <text class="stat-val">{{stats.mastered || 0}}</text>
               <text class="stat-lab">已掌握</text>
             </view>
             <view class="stat-item">
-              <text class="stat-val">{{stats.accuracy || 86}}%</text>
+              <text class="stat-val">{{stats.accuracy || 0}}%</text>
               <text class="stat-lab">正确率</text>
             </view>
           </view>
@@ -88,7 +93,7 @@
           <text class="rec-more" bindtap="onMore">更多 ›</text>
         </view>
         <view class="rec-cards">
-          <view wx:for="{{recommendations}}" wx:key="id" class="rec-card" bindtap="onRecommendTap" data-id="{{item.id}}">
+          <view wx:for="{{recommendations}}" wx:key="id" class="rec-card" bindtap="onRecommendTap" data-item="{{item}}">
             <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
             <view class="rec-inner">
               <view class="rec-thumb">
@@ -101,15 +106,6 @@
           </view>
         </view>
       </view>
-
-      <!-- 装饰元素 -->
-      <image class="deco deco-wave-header" src="/assets/images/{{theme}}/deco/deco_wave.png" mode="aspectFit" />
-      <image class="deco deco-circle-hero" src="/assets/images/{{theme}}/deco/deco_circle.png" mode="aspectFit" />
-      <image class="deco deco-x" src="/assets/images/{{theme}}/deco/deco_sparkle.png" mode="aspectFit" />
-      <image class="deco deco-star" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-      <image class="deco deco-dot1" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
-      <image class="deco deco-dot2" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
-      <image class="deco deco-wave-bottom" src="/assets/images/{{theme}}/deco/deco_wave.png" mode="aspectFit" />
 
       <view class="bottom-placeholder"></view>
     </view>

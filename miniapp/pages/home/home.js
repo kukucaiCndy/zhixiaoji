@@ -1,5 +1,4 @@
 var knowledgeApi = require('../../services/knowledge-api');
-var STORAGE_KEYS = require('../../utils/constants').STORAGE_KEYS;
 var theme = require('../../utils/theme');
 
 Page({
@@ -13,11 +12,13 @@ Page({
     overallPercent: 0,
     recommendations: [],
     continueTitle: '',
-    continueDesc: ''
+    continueDesc: '',
+    loading: true
   },
 
   onLoad() {
     this.setData({ theme: theme.getEffectiveTheme() });
+    this._firstLoad = true;
     this.loadHomeData();
   },
 
@@ -27,11 +28,13 @@ Page({
     if (app.globalData.userInfo) {
       this.setUserInfo(app.globalData.userInfo);
     }
+    // 非首次进入时刷新学习数据（从 webview 返回后进度会变化）
+    if (!this._firstLoad) {
+      this.loadHomeData();
+    }
+    this._firstLoad = false;
   },
 
-  /**
-   * 主题变化钩子（由 theme.notifyPages 触发）
-   */
   onThemeChange(effective) {
     this.setData({ theme: effective });
   },
@@ -72,7 +75,12 @@ Page({
           continueDesc = progress[0].percent === 100 ? '已完成，探索新内容吧' : '开始你的第一节课';
         }
       }
-      self.setData({ progress: progress, overallPercent: overallPercent, continueTitle: continueTitle, continueDesc: continueDesc });
+      self.setData({
+        progress: progress,
+        overallPercent: overallPercent,
+        continueTitle: continueTitle,
+        continueDesc: continueDesc
+      });
     }).catch(function (err) {
       console.error('[Home] Failed to load progress:', err);
     });
@@ -86,6 +94,8 @@ Page({
     }).catch(function (err) {
       console.error('[Home] Failed to load recommendations:', err);
       self.setDefaultRecommendations();
+    }).then(function () {
+      self.setData({ loading: false });
     });
   },
 
@@ -111,7 +121,7 @@ Page({
   },
 
   onChallenge() {
-    wx.navigateTo({ url: '/pages/learn/knowledge-chapters/knowledge-chapters' });
+    wx.switchTab({ url: '/pages/learn/learn' });
   },
 
   onStartReview() {
@@ -135,8 +145,16 @@ Page({
   },
 
   onRecommendTap(e) {
-    var id = e.currentTarget.dataset.id;
-    wx.navigateTo({ url: '/pages/learn/knowledge-chapters/knowledge-chapters?id=' + id });
+    var item = e.currentTarget.dataset.item;
+    if (!item) return;
+    // 推荐的 item 可能包含 subjectId 或直接是 subject 数据
+    var subjectId = item.subjectId || item.id;
+    var title = item.title || '';
+    if (!subjectId) return;
+    wx.navigateTo({
+      url: '/pages/learn/knowledge-chapters/knowledge-chapters?id=' + subjectId
+        + '&title=' + encodeURIComponent(title)
+    });
   },
 
   onTabChange(e) {
