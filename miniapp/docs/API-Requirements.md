@@ -79,4 +79,47 @@ auth.savePreferences(interests).then(function(res) {
 
 ---
 
+## REQ-002: ContinueLearning 返回值补充进度百分比
+
+**提出时间**: 2026-06-22  
+**优先级**: P1  
+**关联页面**: `pages/home/home`（首页 - 继续学习卡片）  
+**关联接口**: `GET /learning/continue`（SDK `LearningApi.getContinueLearning()`）
+
+### 背景
+
+首页 "继续学习" Hero 卡片需要展示：科目名称、当前章节、当前小节、**总完成进度百分比**。
+
+### 当前返回（v0.14.5）
+
+```json
+{
+  "lastLessonId": "31e0f6bf-...",
+  "lastLessonTitle": "2.6 基本运算符",
+  "lastChapterId": "5c0ecb01-...",
+  "lastChapterTitle": "第2章 Python基础语法与数据类型",
+  "lastSubjectId": "9a94b36b-...",
+  "lastSubjectName": "Python基础",
+  "totalStudyDays": 2,
+  "totalLessonsCompleted": 11
+}
+```
+
+### 缺失字段
+
+| 缺失字段 | 用途 | 说明 |
+|----------|------|------|
+| `progress` / `overallPercent` | 展示"已完成 X%"进度 | `totalLessonsCompleted` 只有绝对数，无法计算百分比（不知道总课程数） |
+
+### 建议新增
+
+- `totalLessonsCount` — 当前科目的总课程数（用于计算百分比）
+- 或直接返回 `progressPercent` — 后端计算的完成百分比
+
+### 前端影响
+
+当前 Hero 卡片只能展示"已学 X 节"，无法展示百分比进度条。补充后可用于 `hero-progress` 显示。
+
+---
+
 *本文档随功能迭代持续更新。后端评估完成后请回复方案选择及预计交付版本。*

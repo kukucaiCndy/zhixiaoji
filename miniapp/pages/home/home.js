@@ -15,7 +15,6 @@ Page({
     continueTitle: '',
     continueDesc: '',
     continueSubjectId: '',
-    continueChapterId: '',
     loading: true
   },
 
@@ -77,21 +76,24 @@ Page({
       var continueTitle = '';
       var continueDesc = '';
       var continueSubjectId = '';
-      var continueChapterId = '';
       if (data) {
-        // ContinueLearning: { subjectId, subjectName, chapterTitle, lessonTitle, progress, ... }
-        continueSubjectId = data.subjectId || '';
-        continueChapterId = data.chapterId || '';
-        continueTitle = data.subjectName || data.chapterTitle || '继续学习';
-        continueDesc = data.lessonTitle
-          ? (data.progress !== undefined ? '已完成 ' + data.progress + '%，' : '') + data.lessonTitle
-          : (data.progress !== undefined ? '已完成 ' + data.progress + '%' : '');
+        // ContinueLearning v0.14.5 实际返回字段:
+        // { lastLessonId, lastLessonTitle, lastChapterId, lastChapterTitle,
+        //   lastSubjectId, lastSubjectName, totalStudyDays, totalLessonsCompleted }
+        continueSubjectId = data.lastSubjectId || '';
+        continueTitle = data.lastSubjectName || data.lastChapterTitle || '继续学习';
+        var parts = [];
+        if (data.lastChapterTitle) parts.push(data.lastChapterTitle);
+        if (data.lastLessonTitle) parts.push(data.lastLessonTitle);
+        continueDesc = parts.join(' · ');
+        if (data.totalLessonsCompleted) {
+          continueDesc += ' | 已学' + data.totalLessonsCompleted + '节';
+        }
       }
       self.setData({
         continueTitle: continueTitle,
         continueDesc: continueDesc,
-        continueSubjectId: continueSubjectId,
-        continueChapterId: continueChapterId
+        continueSubjectId: continueSubjectId
       });
     }).catch(function (err) {
       console.error('[Home] Failed to load continue learning:', err);
