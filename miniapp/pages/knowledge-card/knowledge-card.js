@@ -31,11 +31,13 @@ Page({
     var sysInfo = wx.getSystemInfoSync();
     var chapterId = options.chapterId || '';
     var currentLesson = parseInt(options.currentLesson) || 0;
+    var navBarH = (sysInfo.statusBarHeight || 44) + 44;
 
     this.setData({
       chapterId: chapterId,
       currentLesson: currentLesson,
-      statusBarHeight: sysInfo.statusBarHeight || 44
+      statusBarHeight: sysInfo.statusBarHeight || 44,
+      navBarHeight: navBarH
     });
 
     if (chapterId) {
