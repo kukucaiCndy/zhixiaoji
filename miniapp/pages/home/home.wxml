@@ -27,7 +27,7 @@
             <text>今日续学</text>
           </view>
           <text class="hero-title">{{continueTitle || '开始学习'}}</text>
-          <text class="hero-progress">已完成 {{overallPercent || 0}}%</text>
+          <text class="hero-progress" wx:if="{{continueDesc}}">{{continueDesc}}</text>
           <view class="hero-btn">
             <text>继续学习</text>
           </view>
