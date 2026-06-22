@@ -69,11 +69,11 @@
   color: #8D6E63;
 }
 
-/* PtsPill: x=295,y=51, w=64,h=28, r:[8,4,8,4], #FFF9C4 */
+/* PtsPill: x=282,y=71, w=64,h=28, r:[8,4,8,4], #FFF9C4 (微调后位置) */
 .pts-pill {
   position: absolute;
-  right: 32rpx;
-  top: 102rpx;
+  left: 564rpx;
+  top: 142rpx;
   width: 128rpx;
   height: 56rpx;
   background-color: #FFF9C4;
@@ -82,7 +82,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: -4rpx 4rpx 0 0 #2D2D2D;
+  box-shadow: 8rpx 8rpx 0 0 #2D2D2D;
+  z-index: 10;
 }
 .pts-text {
   font-size: 26rpx;

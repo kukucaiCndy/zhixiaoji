@@ -1,11 +1,15 @@
-<view class="welcome-page" data-theme="{{theme}}">
-  <!-- 页面背景 -->
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
-
+<view class="welcome-page">
   <!-- 装饰元素 -->
-  <image class="deco deco-wave" src="/assets/images/{{theme}}/deco/deco_wave.png" mode="aspectFit" />
-  <image class="deco deco-star" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-  <image class="deco deco-dot" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
+  <view class="deco deco-star-1"></view>
+  <view class="deco deco-dot-1"></view>
+  <view class="deco deco-star-2"></view>
+  <view class="deco deco-plus"></view>
+  <view class="deco deco-star-3"></view>
+  <view class="deco deco-dot-2"></view>
+  <view class="deco deco-star-4"></view>
+
+  <!-- 球形背景 -->
+  <view class="sphere-bg"></view>
 
   <!-- 标题区 -->
   <view class="title-area">
@@ -30,7 +34,6 @@
         data-id="{{item.id}}"
         bindtap="onTagTap"
       >
-        <image class="tag-icon" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
         <text>{{item.name}}</text>
       </view>
     </view>
@@ -39,12 +42,8 @@
     </view>
   </view>
 
-  <!-- 选中提示 -->
-  <view class="selected-hint" wx:if="{{selectedCount > 0}}">
-    <text>已选 {{selectedCount}} 个方向</text>
-  </view>
-
   <!-- 开始按钮 -->
+  <view class="start-btn-shadow"></view>
   <view class="start-btn {{selectedCount > 0 ? 'start-btn--active' : ''}}" bindtap="onStart">
     <text>开始探索</text>
   </view>

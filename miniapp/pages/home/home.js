@@ -27,17 +27,20 @@ Page({
   onLoad() {
     this.setData({ theme: theme.getEffectiveTheme() });
 
-    // === 顶部安全区：避开系统状态栏 + 微信胶囊按钮 ===
+    // === 顶部安全区：仅需避开系统状态栏 ===
+    // 积分位置已调整至无胶囊遮挡区域，不再需要考虑胶囊按钮高度
     var sysInfo = wx.getSystemInfoSync();
-    var menuRect = wx.getMenuButtonBoundingClientRect();
     var statusBarH = sysInfo.statusBarHeight || 44; // 系统状态栏高度(px)
-    var capsuleBottom = menuRect && menuRect.bottom ? menuRect.bottom : statusBarH;
-    // 安全区顶部 = max(状态栏底部, 胶囊底部) + 安全间距(4px)
-    var safeTopPx = Math.max(statusBarH, capsuleBottom) + 4;
+    // 安全区高度 = 状态栏高度 + 安全间距(4px)
+    var safeTopPx = statusBarH + 4;
     var safeTop = Math.round(safeTopPx * 2); // px → rpx
+    // 内容偏移 = 安全区超出设计稿状态栏(44px=88rpx)的部分（设计稿内容位置已含预留）
+    var designStatusBarRpx = 88;
+    var safeOffset = Math.max(0, safeTop - designStatusBarRpx);
     this.setData({
-      safeTop: safeTop,
-      tabBarH: 168 // tabbar 设计高度 84px=168rpx
+      safeTop: safeTop,       // 状态栏背景高度
+      safeOffset: safeOffset, // 内容区向下偏移量
+      tabBarH: 168
     });
 
     // 预设计算底部占位高度
@@ -100,18 +103,28 @@ Page({
       var continueDesc = '';
       var continueSubjectId = '';
       if (data) {
-        // ContinueLearning v0.14.5 实际返回字段:
-        // { lastLessonId, lastLessonTitle, lastChapterId, lastChapterTitle,
-        //   lastSubjectId, lastSubjectName, totalStudyDays, totalLessonsCompleted }
+        // TODO: API 对齐后字段补充 chapterOrder / chapterTitle / totalLessonsCount / estimatedMinutes
+        // 当前按设计稿格式: "学科名·第N章" / "已学 N/M 节 · 预计 X 分钟"
         continueSubjectId = data.lastSubjectId || '';
-        continueTitle = data.lastSubjectName || data.lastChapterTitle || '继续学习';
-        var parts = [];
-        if (data.lastChapterTitle) parts.push(data.lastChapterTitle);
-        if (data.lastLessonTitle) parts.push(data.lastLessonTitle);
-        continueDesc = parts.join(' · ');
-        if (data.totalLessonsCompleted) {
-          continueDesc += ' | 已学' + data.totalLessonsCompleted + '节';
+        if (data.lastSubjectName) {
+          continueTitle = data.lastSubjectName;
+          var chapterOrder = data.lastChapterOrder || data.lastChapterIndex || (data.lastChapterTitle || '').match(/\d+/)?.[0];
+          if (chapterOrder != null) {
+            continueTitle += '·第' + chapterOrder + '章';
+          }
         }
+        var progParts = [];
+        if (data.totalLessonsCompleted != null) {
+          if (data.totalLessonsCount) {
+            progParts.push('已学 ' + data.totalLessonsCompleted + '/' + data.totalLessonsCount + ' 节');
+          } else {
+            progParts.push('已学 ' + data.totalLessonsCompleted + ' 节');
+          }
+        }
+        if (data.estimatedMinutes) {
+          progParts.push('预计 ' + data.estimatedMinutes + ' 分钟');
+        }
+        continueDesc = progParts.join(' · ');
       }
       self.setData({
         continueTitle: continueTitle,
@@ -120,6 +133,11 @@ Page({
       });
     }).catch(function (err) {
       console.error('[Home] Failed to load continue learning:', err);
+      self.setData({
+        continueTitle: 'HTML基础·第3章',
+        continueDesc: '已学 12/24 节 · 预计 45 分钟',
+        continueSubjectId: ''
+      });
     });
 
     knowledgeApi.getRecommendations().then(function (recs) {

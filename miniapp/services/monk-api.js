@@ -41,6 +41,29 @@ const studyService = {
   }
 };
 
+// ==================== Learn-L1 学习页 Mock 服务 ====================
+// 设计稿 design.pen / Learn-L1 (xAXxE) 1:1 对应数据
+// 当前 knowledgeApi.listCategories() 缺失 color/started/progress/total/percent 字段，
+// 暂用 Mock 数据完整还原设计稿，待后端 API 扩展后切换。
+const learnService = {
+  // 获取学习进度卡片数据
+  getStats: function () {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ code: 0, data: mockStore.learnStats });
+      }, 100);
+    });
+  },
+  // 获取知识分类卡片列表（6张，2列3行）
+  listCategories: function () {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ code: 0, data: mockStore.learnCategories });
+      }, 100);
+    });
+  }
+};
+
 // ==================== 积分服务 ====================
 const pointsService = createService('/points');
 
@@ -69,6 +92,8 @@ module.exports = {
 
   // 学习
   study: studyService,
+  // 学习页（Learn-L1）
+  learn: learnService,
   // 积分
   points: pointsService,
   // 排行榜

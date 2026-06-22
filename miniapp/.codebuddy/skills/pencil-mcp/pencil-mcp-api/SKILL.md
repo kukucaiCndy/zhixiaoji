@@ -234,39 +234,193 @@ Pencil 支持 `lucide` 图标库。使用前须确认图标名在 lucide 中存�
 
 #### 步骤 1：AI 生图
 
-使用 `Generate` 函数在 Pencil 中生成 icon 图片。背景色统一使用绿色（`#7FB77E`）或白色（`#FFFFFF`），色值固定：
+使用 `Generate` 函数在 Pencil 中生成图片。背景色统一使用白色（`#FFFFFF`），色值固定。
 
-```js
-// 白色背景
-Generate("targetNodeId", "ai", "a simple flat icon of [具体描述], on a pure #FFFFFF white background, centered, vector clipart style")
-// 或绿色背景
-Generate("targetNodeId", "ai", "a simple flat icon of [具体描述], on a pure #7FB77E green background, centered, vector clipart style")
+> **关键**：提示词必须严格遵循下方**固定公式**，按素材类型选择对应公式。公式中的"硬性要求"部分不可删改，是保证抠图质量的关键约束。
+
+---
+
+##### 1.1 提示词固定公式总览
+
+| 公式 | 适用场景 | 公式结构 |
+|------|---------|---------|
+| **公式一：图标** | 功能性小图标（icon-xxx，64x64 等） | 风格 + 色彩 + **分辨率（动态）** + 硬性要求 |
+| **公式二：背景装饰** | 页面背景、边框装饰、角落点缀 | 风格 + 色彩 + **分辨率（动态）** + 硬性要求 |
+| **公式三：场景插画** | 空状态插画、引导页大图 | 风格 + 色彩 + **分辨率（动态）** + 硬性要求 |
+
+> **关键原则**：
+> 1. 公式中的"风格"和"色彩"**不是固定值**，必须从当前项目的设计系统中提取，与 App 整体风格保持一致
+> 2. 公式中的"分辨率"**必须动态计算**，根据目标控件的宽高比生成对应分辨率的图片，避免 AI 默认生成 16:9 矩形图
+
+---
+
+##### 1.2 分辨率动态计算规范
+
+> **关键**：AI 生图引擎默认生成 16:9 矩形图（如 1408×768）。**必须**在提示词中明确指定分辨率，否则图标会变成矩形而非正方形。
+
+**计算方法**：
+1. 获取目标控件的宽 W 和高 H（单位 px）
+2. 计算 W:H 的最简整数比（如 64:64 → 1:1，1080:1920 → 9:16）
+3. 拼接为：`aspect ratio {最简比宽}:{最简比高}, resolution {W}x{H} pixels, square canvas`（正方形时加 `square canvas` 强调）
+
+**示例**：
+| 目标控件尺寸 | 分辨率参数 |
+|------------|-----------|
+| 64×64 图标 | `aspect ratio 1:1, resolution 64x64 pixels, square canvas` |
+| 200×200 装饰 | `aspect ratio 1:1, resolution 200x200 pixels, square canvas` |
+| 1080×1920 页面背景 | `aspect ratio 9:16, resolution 1080x1920 pixels` |
+| 343×120 卡片背景 | `aspect ratio 343:120, resolution 343x120 pixels` |
+| 240×200 插画 | `aspect ratio 6:5, resolution 240x200 pixels` |
+
+---
+
+##### 1.3 公式一：图标（Icon）
+
+**公式**：`风格 + 色彩 + 分辨率（动态） + 硬性要求`
+
+**模板**：
+```
+a single flat icon of {图标描述}, {风格}, {色彩}, {分辨率}, {硬性要求}
 ```
 
-**约束**：
-- 统一使用 `#7FB77E`（绿色）或 `#FFFFFF`（白色）作为生图背景色，不可使用其他颜色
-- 提示词中明确写死色值，不要写 "green" 或 "white" 这种模糊描述
+| 要素 | 取值说明 |
+|------|---------|
+| 风格 | **从设计系统提取**，填入与当前 App 风格匹配的描述。例如 S5 Soft Neumorphism → `soft rounded flat 2D vector icon style, gentle and warm`；极简扁平 → `clean flat 2D vector icon style, minimalist` |
+| 色彩 | **从设计系统提取主色**，填入具体色值。例如 S5 → `single solid #EA580C warm orange color`；蓝色系 → `single solid #2563EB blue color` |
+| 分辨率 | **动态计算**，图标通常为正方形：`aspect ratio 1:1, resolution 64x64 pixels, square canvas` |
+| 硬性要求 | `no background container, no border box, solid #FFFFFF pure white background filling entire canvas, centered with minimal padding, NO shadow, NO drop shadow, NO glow, NO gradient, clean crisp edges for background removal` |
+
+> **注意**：
+> - 图标本身的圆角是**允许的**（柔和风格的图标自然有圆角），硬性要求中**不包含**任何禁止圆角的指令
+> - 硬性要求只禁止：圆角矩形容器框、边框、阴影、渐变 — 这些会影响抠图质量
+> - **必须指定分辨率**，否则 AI 默认生成 16:9 矩形图，导致图标变形
+
+**示例**（S5 Soft Neumorphism 风格，64×64 图标）：
+```
+a single flat icon of a baby bottle, soft rounded flat 2D vector icon style, gentle and warm, single solid #EA580C warm orange color, aspect ratio 1:1, resolution 64x64 pixels, square canvas, no background container, no border box, solid #FFFFFF pure white background filling entire canvas, centered with minimal padding, NO shadow, NO drop shadow, NO glow, NO gradient, clean crisp edges for background removal
+```
+
+---
+
+##### 1.4 公式二：背景装饰（Background/Decoration）
+
+**公式**：`风格 + 色彩 + 分辨率（动态） + 硬性要求`
+
+**模板**：
+```
+a flat decorative background of {装饰描述}, {风格}, {色彩}, {分辨率}, {硬性要求}
+```
+
+| 要素 | 取值说明 |
+|------|---------|
+| 风格 | **从设计系统提取**，填入与当前 App 风格匹配的背景装饰描述。例如手绘风 → `hand-drawn sketch style with crayon texture, warm and playful`；极简扁平 → `flat 2D vector illustration style`；插画风 → `soft watercolor illustration style` |
+| 色彩 | **从设计系统提取**，使用设计系统的配色方案。例如暖色调 → `soft warm pastel colors, low saturation, warm beige and cream tones`；冷色调 → `cool pastel colors, soft blue and mint tones` |
+| 分辨率 | **动态计算**，见 §1.2 规范 |
+| 硬性要求 | `decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, NO 3D effects, clean crisp edges for background removal` |
+
+**完整示例**（手绘风格，1080×1920 页面背景）：
+```
+a flat decorative background of cute baby items and stars, hand-drawn sketch style with crayon texture, warm and playful, soft warm pastel colors, low saturation, warm beige and cream tones, aspect ratio 9:16, resolution 1080x1920 pixels, decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, NO 3D effects, clean crisp edges for background removal
+```
+
+---
+
+##### 1.5 公式三：场景插画（Illustration）
+
+**公式**：`风格 + 色彩 + 分辨率（动态） + 硬性要求`
+
+**模板**：
+```
+a flat illustration of {场景描述}, {风格}, {色彩}, {分辨率}, {硬性要求}
+```
+
+| 要素 | 取值说明 |
+|------|---------|
+| 风格 | **从设计系统提取**，与当前 App 风格匹配。例如 S5 → `soft rounded flat 2D vector illustration style, gentle and warm` |
+| 色彩 | **从设计系统提取**，使用设计系统的配色方案。例如 S5 → `warm orange and soft pastel colors, matching #EA580C primary tone` |
+| 分辨率 | **动态计算**，见 §1.2 规范。插画尺寸根据目标控件计算，如 240×200 → `aspect ratio 6:5, resolution 240x200 pixels` |
+| 硬性要求 | `solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, centered, clean crisp edges for background removal` |
+
+**示例**（S5 Soft Neumorphism 风格，240×200 插画）：
+```
+a flat illustration of a nanny holding a baby, soft rounded flat 2D vector illustration style, gentle and warm, warm orange and soft pastel colors, matching #EA580C primary tone, aspect ratio 6:5, resolution 240x200 pixels, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, centered, clean crisp edges for background removal
+```
+
+---
+
+##### 1.6 JS 调用示例
+
+```js
+// 公式一：图标生成（S5 风格，64x64 正方形示例）
+Generate("iconNodeId", "ai",
+  "a single flat icon of a baby bottle, soft rounded flat 2D vector icon style, gentle and warm, single solid #EA580C warm orange color, aspect ratio 1:1, resolution 64x64 pixels, square canvas, no background container, no border box, solid #FFFFFF pure white background filling entire canvas, centered with minimal padding, NO shadow, NO drop shadow, NO glow, NO gradient, clean crisp edges for background removal"
+)
+
+// 公式二：背景装饰生成（手绘风格，1080x1920 页面背景）
+Generate("bgNodeId", "ai",
+  "a flat decorative background of cute baby items and stars, hand-drawn sketch style with crayon texture, warm and playful, soft warm pastel colors, low saturation, warm beige and cream tones, aspect ratio 9:16, resolution 1080x1920 pixels, decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, NO 3D effects, clean crisp edges for background removal"
+)
+
+// 公式三：场景插画生成（S5 风格，240x200 示例）
+Generate("illNodeId", "ai",
+  "a flat illustration of a nanny holding a baby, soft rounded flat 2D vector illustration style, gentle and warm, warm orange and soft pastel colors, matching #EA580C primary tone, aspect ratio 6:5, resolution 240x200 pixels, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, centered, clean crisp edges for background removal"
+)
+```
+
+---
+
+##### 1.7 提示词禁止项说明
+
+| 禁止项 | 提示词中的约束指令 | 适用公式 | 原因 |
+|--------|-------------------|---------|------|
+| 圆角矩形容器框 | `no background container, no border box` | 公式一 | AI 常把图标画在圆角矩形容器里，抠图后四周残留边框 |
+| 阴影/投影 | `NO shadow, NO drop shadow, NO glow` | 全部 | 阴影会被当作主体保留，抠图后四周有灰边 |
+| 渐变 | `NO gradient` | 公式一 | 渐变边缘颜色过渡，抠图阈值难以统一 |
+| 3D 效果 | 风格描述中包含 `flat 2D vector` | 全部 | 3D 效果边缘有反光/高光，抠图不干净 |
+| 背景花哨 | `background not too busy` | 公式二 | 背景元素过多影响抠图和可读性 |
+
+> **注意**：图标本身的圆角是**允许的**，不需要在提示词中禁止。圆角问题应通过**去除父容器的 cornerRadius** 来解决，而非通过提示词约束 AI。
+
+##### 1.8 父容器圆角设置规范
+
+> **关键**：AI 生成的图片本身是方形的，圆角问题来源于**承载图片的父控件设置了 cornerRadius**。因此素材页中的图片父容器**必须设置 cornerRadius: 0**，不可设置圆角。
+
+**素材页图片父容器规范**：
+```js
+// 正确：图标父容器无圆角、无边框
+{type: "frame", name: "Img", width: 64, height: 64, cornerRadius: 0, fill: {type:"image",...}}
+
+// 错误：父容器有圆角会导致图片显示为圆角
+{type: "frame", name: "Img", width: 64, height: 64, cornerRadius: 12, fill: {type:"image",...}}
+```
+
+**通用约束**：
+- 统一使用 `#FFFFFF`（白色）作为生图背景色，不可使用其他颜色
+- 提示词中明确写死色值，不要写 "white" 这种模糊描述
 - 不要尝试在 AI 生图阶段要求透明背景 — AI 生图工具不支持直接生成透明 PNG，棋盘格背景实质是白色填充
+- **禁止修改公式模板中的硬性要求部分**，这些是保证抠图质量的关键约束
+- 公式二的"比例"参数必须根据目标控件实际尺寸动态计算，不可写死固定值
+- **公式中的"风格"和"色彩"必须从当前项目设计系统提取**，确保图标/插画与 App 整体风格一致
 
 #### 步骤 2：导出 PNG 并去背景
 
-1. 使用 `export_nodes` 将节点导出为 PNG 文件到 `doc/images/` 目录
-2. 使用通用去背景脚本去除白色/绿色背景，生成带 alpha 通道的透明 PNG
+> **前置检查**：导出前必须确认所有图片父容器的 `cornerRadius` 为 0。父容器有圆角会导致导出的 PNG 也带圆角白边。如步骤 1 中已设置 `cornerRadius: 0` 可跳过；否则先批量 Update。
 
-**使用通用去背景脚本**（位于 `.trae/skills/pencil-mcp/pencil-mcp-api/remove_bg.py`）：
+1. 使用 `export_nodes` 将节点导出为 PNG 文件到 `doc/UXDesign/images/` 目录
+2. 使用通用去背景脚本去除白色背景，生成带 alpha 通道的透明 PNG
+3. 使用裁剪补偿脚本去除抠图残留的边缘伪影（黑灰边框）
+
+**使用通用去背景脚本**（位于 `.codebuddy/skills/pencil-mcp/pencil-mcp-api/remove_bg.py`）：
 
 ```bash
 # 白色背景（默认，threshold 25）
-python3 .trae/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/images
-
-# 绿色背景（threshold 需更高）
-python3 .trae/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/images --color green --threshold 40
+python .codebuddy/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/UXDesign/images
 
 # 指定文件名模式
-python3 .trae/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/images --pattern "icon-*.png"
+python .codebuddy/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/UXDesign/images --pattern "icon-*.png"
 
 # 自定义容差
-python3 .trae/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/images --threshold 15
+python .codebuddy/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/UXDesign/images --threshold 15
 ```
 
 **参数说明**：
@@ -287,11 +441,30 @@ python3 .trae/skills/pencil-mcp/pencil-mcp-api/remove_bg.py --dir ./doc/images -
 
 **threshold 调优**：去背景后边缘有残留 → 降低 threshold；图标主体被误删 → 提高 threshold。
 
+**裁剪补偿（去除抠图边缘伪影）**：
+
+去背景后图标四周可能残留黑灰色边框伪影。使用裁剪补偿脚本从中心裁剪一定比例边缘后再补透明背景回原尺寸：
+
+```bash
+# 裁剪 6% 边缘并补回原尺寸（推荐）
+python .codebuddy/skills/pencil-mcp/pencil-mcp-api/crop_pad.py --dir ./doc/UXDesign/images --pattern "icon-*-transparent.png" --crop-percent 6 --suffix "-c"
+
+# 裁剪 10%（边缘伪影较严重时）
+python .codebuddy/skills/pencil-mcp/pencil-mcp-api/crop_pad.py --dir ./doc/UXDesign/images --pattern "icon-*-transparent.png" --crop-percent 10 --suffix "-c"
+```
+
+| 参数 | 必填 | 默认值 | 说明 |
+|------|------|--------|------|
+| `--dir` | 是 | - | 图片目录路径 |
+| `--pattern` | 否 | `*.png` | 文件名 glob 匹配模式 |
+| `--crop-percent` | 否 | `6` | 从每条边裁剪的百分比 |
+| `--suffix` | 否 | `-c` | 输出文件名后缀 |
+
 #### 步骤 3：重新应用到 .pen 文件
 
 ```js
 Update("iconNodeId", {
-  fill: { type: "image", enabled: true, url: "./images/icon-name-transparent.png", mode: "fill" }
+  fill: { type: "image", enabled: true, url: "./images/icon-name-transparent-c.png", mode: "fill" }
 })
 ```
 
@@ -299,7 +472,9 @@ Update("iconNodeId", {
 - AI 生图是异步的，生成后需等待图片出现再导出
 - 如果 AI 生图效果不理想，**应重新生成而非放弃**，调整提示词细化描述即可
 - 同一组 icon 应在同一批次生成，确保风格一致
-- 去背景后的透明 PNG 建议统一命名：`icon-{类型}-transparent.png`
+- 去背景后的透明 PNG 命名：`icon-{类型}-transparent.png`
+- 裁剪补偿后的最终文件命名：`icon-{类型}-transparent-c.png`，**步骤 3 引用的是裁剪后的文件**
+- **导出前确保父容器 `cornerRadius: 0`**，否则导出的 PNG 会带圆角白边
 
 ---
 
@@ -385,8 +560,8 @@ project/
 │   │   └── images/                 # 图片素材目录
 │   │       ├── icon-xxx.png
 │   │       ├── icon-xxx-transparent.png
-│   │       ├── bg_xxx.png
-│   │       └── deco_xxx.png
+│   │       ├── bg-xxx.png
+│   │       └── deco-xxx.png
 │   └── interaction-design.md       # 交互设计文稿
 ```
 

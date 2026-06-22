@@ -1,75 +1,89 @@
-<view class="learn-page" data-theme="{{theme}}">
-  <!-- 页面背景 -->
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
+<view class="learn-page">
+  <!-- ===== StatusBar: 固定覆盖顶部安全区 ===== -->
+  <view class="status-bar" style="height: {{safeTop}}rpx;"></view>
 
-  <!-- Header -->
-  <view class="header">
-    <image class="header-bg" src="/assets/images/{{theme}}/bg/bg_navbar.png" mode="aspectFill" />
-    <view class="header-content">
-      <text class="title">学习</text>
-      <text class="subtitle">保持专注，持续进步</text>
+  <!-- ===== 内容区 ===== -->
+  <view class="learn-content" style="margin-top: {{safeOffset}}rpx;">
+
+    <!-- ===== 页面标题 x=16, y=54 ===== -->
+    <text class="page-title">学习</text>
+
+    <!-- ===== 虚线分隔 y=96, 20个短横线 ===== -->
+    <view class="dash-line">
+      <view class="dash" wx:for="{{[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}}" wx:key="*this"></view>
     </view>
+
+    <!-- ===== 学习进度卡片 x=16, y=118, w=335, h=172, r=[15,25,20,10] ===== -->
+    <view class="prog-card-shadow"></view>
+    <view class="prog-card">
+      <text class="prog-title">我的学习进度</text>
+      <!-- 进度行：68% + 12天 -->
+      <view class="prog-row">
+        <view class="prog-left">
+          <text class="prog-pct">{{overallPct || 68}}%</text>
+          <text class="prog-pct-label">总体完成率</text>
+        </view>
+        <view class="prog-right">
+          <text class="streak-val">{{streakDays || 12}} 天</text>
+          <text class="streak-label">连续学习</text>
+        </view>
+      </view>
+      <!-- 统计行：待学习 / 已掌握 / 正确率 -->
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-val">{{pendingCount || 24}}</text>
+          <text class="stat-label">待学习</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-val">{{masteredCount || 56}}</text>
+          <text class="stat-label">已掌握</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-val">{{accuracy || 82}}%</text>
+          <text class="stat-label">正确率</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 知识分类标签 x=16, y=310 ===== -->
+    <text class="cat-label">知识分类</text>
+
+    <!-- ===== 分类卡片 2列3行 ===== -->
+    <!-- Row 1: 计算机基础(x=16,y=342) + 编程入门(x=191,y=342) -->
+    <!-- Row 2: 软件开发(x=16,y=446) + Web开发(x=191,y=446) -->
+    <!-- Row 3: AI编程(x=16,y=550) + 实战应用(x=191,y=550) -->
+    <block wx:for="{{categories}}" wx:key="id">
+      <!-- 阴影层：偏移 +3,+3 -->
+      <view class="cat-card-shadow"
+        style="left: {{item._shadowLeft}}rpx; top: {{item._shadowTop}}rpx;"></view>
+      <!-- 卡片主体 -->
+      <view class="cat-card {{item.started ? '' : 'cat-card--new'}}"
+        style="left: {{item._cardLeft}}rpx; top: {{item._cardTop}}rpx;"
+        bindtap="onCatTap" data-id="{{item.id}}" data-name="{{item.name}}">
+        <!-- 头部：图标 + 名称 -->
+        <view class="cat-head">
+          <view class="cat-icon" style="background-color: {{item.color}};">
+            <image class="cat-icon-img" src="/assets/icons/icon-{{item.icon}}.png" mode="aspectFit" />
+          </view>
+          <text class="cat-name">{{item.name}}</text>
+        </view>
+        <!-- 进度文字 / 待开始 -->
+        <text class="cat-progress" wx:if="{{item.started}}">{{item.progress}}/{{item.total}} 科</text>
+        <text class="cat-progress cat-new" wx:else>待开始</text>
+        <!-- 进度条 / 开始按钮 -->
+        <block wx:if="{{item.started}}">
+          <view class="cat-bar-bg">
+            <view class="cat-bar-fill" style="width: {{item.percent || 20}}%; background-color: {{item.color}};"></view>
+          </view>
+        </block>
+        <text class="cat-start" wx:else>点击开始 →</text>
+      </view>
+    </block>
+
+    <!-- 底部占位 -->
+    <view class="page-spacer"></view>
   </view>
 
-  <scroll-view class="scroll-content" scroll-y enhanced show-scrollbar="{{false}}">
-    <view class="scroll-inner">
-
-      <!-- 装饰 -->
-      <image class="deco deco-wave" src="/assets/images/{{theme}}/deco/deco_wave.png" mode="aspectFit" />
-      <image class="deco deco-circle" src="/assets/images/{{theme}}/deco/deco_circle.png" mode="aspectFit" />
-      <image class="deco deco-star" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-
-      <!-- Weekly Overview -->
-      <view class="weekly-card">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-        <view class="weekly-inner">
-          <text class="weekly-title">本周学习</text>
-          <view class="week-days">
-            <view class="day-item" wx:for="{{weekDays}}" wx:key="label">
-              <view class="day-dot {{item.active ? 'day-dot--active' : ''}} {{item.today ? 'day-dot--today' : ''}}"></view>
-              <text class="day-label">{{item.label}}</text>
-            </view>
-          </view>
-        </view>
-      </view>
-
-      <!-- Section Title -->
-      <text class="section-title">正在学习</text>
-
-      <!-- Course Cards -->
-      <view class="course-card" wx:for="{{courses}}" wx:key="id" bindtap="onCourseTap" data-id="{{item.id}}" data-name="{{item.name}}">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-        <view class="course-inner">
-          <view class="course-icon course-icon--{{item.iconBg}}">
-            <image class="course-icon-img" src="/assets/images/{{theme}}/deco/deco_check.png" mode="aspectFit" />
-          </view>
-          <view class="course-info">
-            <text class="course-name">{{item.name}}</text>
-            <text class="course-progress">第 {{item.currentChapter}} 章 / 共 {{item.totalChapters}} 章</text>
-          </view>
-          <text class="course-percent">{{item.percent}}%</text>
-        </view>
-      </view>
-
-      <!-- Browse All Card -->
-      <view class="browse-card" bindtap="onBrowseAll">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-        <view class="browse-inner">
-          <view class="browse-icon">
-            <image src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-          </view>
-          <view class="browse-info">
-            <text class="browse-title">浏览全部内容</text>
-            <text class="browse-desc">查看所有知识分类</text>
-          </view>
-          <text class="browse-arrow">›</text>
-        </view>
-      </view>
-
-      <image class="deco deco-dot" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
-      <view class="bottom-placeholder"></view>
-    </view>
-  </scroll-view>
-
+  <!-- TabBar 由组件渲染 -->
   <tab-bar activeIndex="1" bind:change="onTabChange"></tab-bar>
 </view>

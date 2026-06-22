@@ -1,3 +1,11 @@
+---
+description: 
+alwaysApply: true
+enabled: true
+updatedAt: 2026-06-18T04:47:18.393Z
+provider: 
+---
+
 # 项目概述
 
 > **项目配置已迁移至 `CLAUDE.md`** — 该文件是 Claude Code 的主入口配置，包含完整的项目规则、设计 token、组件指南、编码规范。本文件仅保留 Trae IDE 兼容的内容骨架。

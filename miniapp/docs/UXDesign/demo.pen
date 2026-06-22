@@ -1,0 +1,2262 @@
+{
+  "version": "2.13",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 0,
+      "y": 0,
+      "name": "Frame",
+      "clip": true,
+      "width": 800,
+      "height": 600,
+      "fill": "#FFFFFF",
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "VA0hF",
+      "x": 880,
+      "y": 0,
+      "name": "SampleA-WarmPaperSketch",
+      "width": 375,
+      "height": 812,
+      "fill": "#FDFBF7",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "ZxFhs",
+          "x": 16,
+          "y": -28,
+          "name": "LabelA",
+          "fill": "#2D2D2D",
+          "content": "A. 暖纸素描 Sketch Hand-Drawn",
+          "fontFamily": "Kalam",
+          "fontSize": 14,
+          "fontWeight": "700"
+        },
+        {
+          "type": "ellipse",
+          "id": "P3U8k7",
+          "x": 16,
+          "y": 54,
+          "name": "Avatar",
+          "fill": "#E8C9A0",
+          "width": 40,
+          "height": 40,
+          "stroke": "#2D2D2D",
+          "strokeWidth": 2
+        },
+        {
+          "type": "text",
+          "id": "YSGcM",
+          "x": 64,
+          "y": 58,
+          "name": "UserName",
+          "fill": "#2D2D2D",
+          "content": "小明 · 代码学徒",
+          "fontFamily": "Kalam",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "As1Mu",
+          "x": 64,
+          "y": 78,
+          "name": "UserPoints",
+          "fill": "#8D6E63",
+          "content": "积分: 1,280",
+          "fontFamily": "Patrick Hand",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "RT6vi",
+          "x": 295,
+          "y": 58,
+          "name": "PtsPill",
+          "width": 64,
+          "height": 28,
+          "fill": "#FFF9C4",
+          "cornerRadius": [
+            8,
+            4,
+            8,
+            4
+          ],
+          "stroke": "#2D2D2D",
+          "strokeWidth": 2,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "MSVeX",
+              "name": "PtsText",
+              "fill": "#B5443A",
+              "content": "+170",
+              "fontFamily": "Kalam",
+              "fontSize": 13,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "q7w09",
+          "x": 16,
+          "y": 108,
+          "name": "Dash0",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "l7GIQH",
+          "x": 34,
+          "y": 108,
+          "name": "Dash1",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "rdrz4",
+          "x": 52,
+          "y": 108,
+          "name": "Dash2",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "dhur2",
+          "x": 70,
+          "y": 108,
+          "name": "Dash3",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "qVXgo",
+          "x": 88,
+          "y": 108,
+          "name": "Dash4",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "kI5f1",
+          "x": 106,
+          "y": 108,
+          "name": "Dash5",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "f9Jy0",
+          "x": 124,
+          "y": 108,
+          "name": "Dash6",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "Rx1xa",
+          "x": 142,
+          "y": 108,
+          "name": "Dash7",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "ROlBE",
+          "x": 160,
+          "y": 108,
+          "name": "Dash8",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "TmT4w",
+          "x": 178,
+          "y": 108,
+          "name": "Dash9",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "sMaUf",
+          "x": 196,
+          "y": 108,
+          "name": "Dash10",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "bEZwB",
+          "x": 214,
+          "y": 108,
+          "name": "Dash11",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "W7HEk",
+          "x": 232,
+          "y": 108,
+          "name": "Dash12",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "KHlq0",
+          "x": 250,
+          "y": 108,
+          "name": "Dash13",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "s5HQCs",
+          "x": 268,
+          "y": 108,
+          "name": "Dash14",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "MkaAP",
+          "x": 286,
+          "y": 108,
+          "name": "Dash15",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "yPJib",
+          "x": 304,
+          "y": 108,
+          "name": "Dash16",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "OBpzz",
+          "x": 322,
+          "y": 108,
+          "name": "Dash17",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "g7rGti",
+          "x": 340,
+          "y": 108,
+          "name": "Dash18",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "id": "j7umI",
+          "x": 358,
+          "y": 108,
+          "name": "Dash19",
+          "fill": "#2D2D2D",
+          "width": 10,
+          "height": 2
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            15,
+            25,
+            20,
+            10
+          ],
+          "id": "soz2J",
+          "x": 20,
+          "y": 134,
+          "name": "CardAShadow",
+          "fill": "#2D2D2D",
+          "width": 335,
+          "height": 108
+        },
+        {
+          "type": "frame",
+          "id": "zfmba",
+          "x": 16,
+          "y": 130,
+          "name": "CardA",
+          "width": 335,
+          "height": 108,
+          "fill": "#FFFFFF",
+          "cornerRadius": [
+            15,
+            25,
+            20,
+            10
+          ],
+          "stroke": "#2D2D2D",
+          "strokeWidth": 2,
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "DLjW9",
+              "name": "CardALabel",
+              "fill": "#8D6E63",
+              "content": "今日续学",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "S5K3H",
+              "name": "CardATitle",
+              "fill": "#2D2D2D",
+              "content": "HTML基础 · 第3章",
+              "fontFamily": "Kalam",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "flXeL",
+              "name": "CardAProgress",
+              "fill": "#5D4037",
+              "content": "已学 12/24 节",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "sIWml",
+              "name": "BtnA",
+              "width": 96,
+              "height": 30,
+              "fill": "#B5443A",
+              "cornerRadius": [
+                16,
+                4,
+                16,
+                4
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "f8JPlJ",
+                  "name": "BtnAText",
+                  "fill": "#FFFFFF",
+                  "content": "继续学习",
+                  "fontFamily": "Kalam",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "T7c9tf",
+          "x": 16,
+          "y": 266,
+          "name": "PtsTitle",
+          "fill": "#2D2D2D",
+          "content": "今日可获积分",
+          "fontFamily": "Kalam",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "gUlZ1",
+          "x": 280,
+          "y": 266,
+          "name": "PtsMax",
+          "fill": "#8D6E63",
+          "content": "最高 +170",
+          "fontFamily": "Patrick Hand",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 4,
+          "id": "xuOY7",
+          "x": 16,
+          "y": 294,
+          "name": "ProgBg",
+          "fill": "#F0E6D8",
+          "width": 343,
+          "height": 8
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 4,
+          "id": "KA7Pn",
+          "x": 16,
+          "y": 294,
+          "name": "ProgFill",
+          "fill": "#B5443A",
+          "width": 71,
+          "height": 8
+        },
+        {
+          "type": "text",
+          "id": "VnGYu",
+          "x": 16,
+          "y": 308,
+          "name": "ProgText",
+          "fill": "#8D6E63",
+          "content": "已获 35 / 170",
+          "fontFamily": "Patrick Hand",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            10,
+            15,
+            12,
+            8
+          ],
+          "id": "PUpmX",
+          "x": 19,
+          "y": 339,
+          "name": "TaskShadow_签到",
+          "fill": "#2D2D2D",
+          "width": 113,
+          "height": 76
+        },
+        {
+          "type": "frame",
+          "id": "hcoZk",
+          "x": 16,
+          "y": 336,
+          "name": "Task_签到",
+          "width": 113,
+          "height": 76,
+          "fill": "#FFFFFF",
+          "cornerRadius": [
+            10,
+            15,
+            12,
+            8
+          ],
+          "stroke": "#2D2D2D",
+          "strokeWidth": 2,
+          "layout": "vertical",
+          "gap": 3,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "bcw6I",
+              "name": "TaskLabel_签到",
+              "fill": "#5D4037",
+              "content": "签到",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "E59tf",
+              "name": "TaskVal_签到",
+              "fill": "#9BB89C",
+              "content": "+15",
+              "fontFamily": "Kalam",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "brTOq",
+              "name": "TaskStatus_签到",
+              "fill": "#9BB89C",
+              "content": "已领取",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            10,
+            15,
+            12,
+            8
+          ],
+          "id": "Ti8uc",
+          "x": 134,
+          "y": 339,
+          "name": "TaskShadow_每日挑战",
+          "fill": "#2D2D2D",
+          "width": 113,
+          "height": 76
+        },
+        {
+          "type": "frame",
+          "id": "Ozz3h",
+          "x": 131,
+          "y": 336,
+          "name": "Task_每日挑战",
+          "width": 113,
+          "height": 76,
+          "fill": "#FFFFFF",
+          "cornerRadius": [
+            10,
+            15,
+            12,
+            8
+          ],
+          "stroke": "#2D2D2D",
+          "strokeWidth": 2,
+          "layout": "vertical",
+          "gap": 3,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "HgURF",
+              "name": "TaskLabel_每日挑战",
+              "fill": "#5D4037",
+              "content": "每日挑战",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "RDhtq",
+              "name": "TaskVal_每日挑战",
+              "fill": "#E6B566",
+              "content": "+5",
+              "fontFamily": "Kalam",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "j7lNj",
+              "name": "TaskStatus_每日挑战",
+              "fill": "#8D6E63",
+              "content": "去挑战",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            10,
+            15,
+            12,
+            8
+          ],
+          "id": "qWg6z",
+          "x": 249,
+          "y": 339,
+          "name": "TaskShadow_看广告",
+          "fill": "#2D2D2D",
+          "width": 113,
+          "height": 76
+        },
+        {
+          "type": "frame",
+          "id": "fWjJS",
+          "x": 246,
+          "y": 336,
+          "name": "Task_看广告",
+          "width": 113,
+          "height": 76,
+          "fill": "#FFFFFF",
+          "cornerRadius": [
+            10,
+            15,
+            12,
+            8
+          ],
+          "stroke": "#2D2D2D",
+          "strokeWidth": 2,
+          "layout": "vertical",
+          "gap": 3,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "MFLgS",
+              "name": "TaskLabel_看广告",
+              "fill": "#5D4037",
+              "content": "看广告",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "D9wQ8",
+              "name": "TaskVal_看广告",
+              "fill": "#A8C4D8",
+              "content": "+30×5",
+              "fontFamily": "Kalam",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "EA0h7",
+              "name": "TaskStatus_看广告",
+              "fill": "#8D6E63",
+              "content": "看广告",
+              "fontFamily": "Patrick Hand",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "N3eNcZ",
+          "x": 16,
+          "y": 760,
+          "name": "StyleNoteA",
+          "fill": "#8D6E63",
+          "content": "风格A：暖纸素描 · Kalam+Patrick Hand · 不对称圆角 · 硬偏移阴影 · 手绘虚线",
+          "fontFamily": "Patrick Hand",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "HsR4r",
+      "x": 1335,
+      "y": 0,
+      "name": "SampleB-EditorialMagazine",
+      "width": 375,
+      "height": 812,
+      "fill": "#FBF7F0",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "eTXCQ",
+          "x": 0,
+          "y": 0,
+          "name": "StatusBarB",
+          "fill": "#FBF7F0",
+          "width": 375,
+          "height": 44
+        },
+        {
+          "type": "ellipse",
+          "id": "e1Sk5",
+          "x": 16,
+          "y": 60,
+          "name": "AvatarB",
+          "fill": "#D4C5A9",
+          "width": 36,
+          "height": 36,
+          "stroke": "#E8DCC8",
+          "strokeWidth": 1
+        },
+        {
+          "type": "text",
+          "id": "BzRi0",
+          "x": 64,
+          "y": 62,
+          "name": "UserNameB",
+          "fill": "#3E2C1C",
+          "content": "小明 · Lv.3",
+          "fontFamily": "Playfair Display",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "Q7iCyX",
+          "x": 64,
+          "y": 84,
+          "name": "SubtitleB",
+          "fill": "#8B7355",
+          "content": "逻辑思考者 · 连续学习12天",
+          "fontFamily": "Source Serif Pro",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "lDi3D",
+          "x": 260,
+          "y": 66,
+          "name": "PtsLabelB",
+          "fill": "#8B7355",
+          "content": "积分",
+          "fontFamily": "Source Serif Pro",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "N7ojL",
+          "x": 298,
+          "y": 58,
+          "name": "PtsValB",
+          "fill": "#B8860B",
+          "content": "1,280",
+          "fontFamily": "Playfair Display",
+          "fontSize": 22,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "L1nAr",
+          "x": 24,
+          "y": 110,
+          "name": "LineB",
+          "fill": "#E8DCC8",
+          "width": 327,
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "L5Aek",
+          "x": 24,
+          "y": 132,
+          "name": "CardB",
+          "width": 327,
+          "height": 116,
+          "fill": "#FFFFFF",
+          "cornerRadius": 6,
+          "stroke": "#E8DCC8",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "A5Vks",
+              "name": "CardBAccent",
+              "fill": "#B8860B",
+              "width": 24,
+              "height": 3
+            },
+            {
+              "type": "text",
+              "id": "yzLsx",
+              "name": "CardBLabel",
+              "fill": "#8B7355",
+              "content": "CONTINUE LEARNING",
+              "fontFamily": "Georgia",
+              "fontSize": 9,
+              "fontWeight": "normal",
+              "letterSpacing": 2
+            },
+            {
+              "type": "text",
+              "id": "xCAYn",
+              "name": "CardBTitle",
+              "fill": "#3E2C1C",
+              "content": "HTML 基础 · 第三章",
+              "fontFamily": "Playfair Display",
+              "fontSize": 19,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "HdRxM",
+              "name": "CardBDesc",
+              "fill": "#6B5A48",
+              "content": "已学习 12 / 24 节课程 · 预计剩余约 45 分钟",
+              "fontFamily": "Georgia",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "yAmgM",
+              "name": "BtnB",
+              "width": 110,
+              "height": 36,
+              "fill": "#3E2C1C",
+              "cornerRadius": [
+                4,
+                18,
+                4,
+                18
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KZAJU",
+                  "name": "BtnBText",
+                  "fill": "#FFFFFF",
+                  "content": "继续学习",
+                  "fontFamily": "Playfair Display",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "MWoEz",
+          "x": 24,
+          "y": 274,
+          "name": "PtsTitleB",
+          "fill": "#3E2C1C",
+          "content": "今日可获积分",
+          "fontFamily": "Playfair Display",
+          "fontSize": 17,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "dLzvY",
+          "x": 280,
+          "y": 278,
+          "name": "PtsMaxB",
+          "fill": "#8B7355",
+          "content": "上限 +170",
+          "fontFamily": "Georgia",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 2,
+          "id": "i8OLK",
+          "x": 24,
+          "y": 306,
+          "name": "ProgBgB",
+          "fill": "#E8DCC8",
+          "width": 327,
+          "height": 4
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 2,
+          "id": "pvUIe",
+          "x": 24,
+          "y": 306,
+          "name": "ProgFillB",
+          "fill": "#B8860B",
+          "width": 67,
+          "height": 4
+        },
+        {
+          "type": "text",
+          "id": "vdf8l",
+          "x": 24,
+          "y": 318,
+          "name": "ProgTextB",
+          "fill": "#8B7355",
+          "content": "已获 35 / 170 积分",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "gwUgx",
+          "x": 24,
+          "y": 350,
+          "name": "TaskB_签到打卡",
+          "width": 112,
+          "height": 82,
+          "fill": "#FFFFFF",
+          "cornerRadius": 6,
+          "stroke": "#F0E6D8",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 6,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 1,
+              "id": "iqMhS",
+              "name": "Deco_签到打卡",
+              "fill": "#9BB89C",
+              "width": 16,
+              "height": 2
+            },
+            {
+              "type": "text",
+              "id": "ecmoF",
+              "name": "TLabel_签到打卡",
+              "fill": "#6B5A48",
+              "content": "签到打卡",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "zXaNd",
+              "name": "TVal_签到打卡",
+              "fill": "#9BB89C",
+              "content": "+15",
+              "fontFamily": "Playfair Display",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "R3ZMV",
+              "name": "TSub_签到打卡",
+              "fill": "#A89878",
+              "content": "已领取",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "VDBY0",
+          "x": 139,
+          "y": 350,
+          "name": "TaskB_每日挑战",
+          "width": 112,
+          "height": 82,
+          "fill": "#FFFFFF",
+          "cornerRadius": 6,
+          "stroke": "#F0E6D8",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 6,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 1,
+              "id": "rAQpC",
+              "name": "Deco_每日挑战",
+              "fill": "#D4A84B",
+              "width": 16,
+              "height": 2
+            },
+            {
+              "type": "text",
+              "id": "o4udRK",
+              "name": "TLabel_每日挑战",
+              "fill": "#6B5A48",
+              "content": "每日挑战",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "aFs2e",
+              "name": "TVal_每日挑战",
+              "fill": "#D4A84B",
+              "content": "+5",
+              "fontFamily": "Playfair Display",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "zQtCP",
+              "name": "TSub_每日挑战",
+              "fill": "#A89878",
+              "content": "去挑战",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jGnEF",
+          "x": 254,
+          "y": 350,
+          "name": "TaskB_激励视频",
+          "width": 112,
+          "height": 82,
+          "fill": "#FFFFFF",
+          "cornerRadius": 6,
+          "stroke": "#F0E6D8",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 6,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 1,
+              "id": "RIiIF",
+              "name": "Deco_激励视频",
+              "fill": "#A8C4D8",
+              "width": 16,
+              "height": 2
+            },
+            {
+              "type": "text",
+              "id": "E9NN3A",
+              "name": "TLabel_激励视频",
+              "fill": "#6B5A48",
+              "content": "激励视频",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "qZyiz",
+              "name": "TVal_激励视频",
+              "fill": "#A8C4D8",
+              "content": "+30×5",
+              "fontFamily": "Playfair Display",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "Q9yZ3",
+              "name": "TSub_激励视频",
+              "fill": "#A89878",
+              "content": "观看广告",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "HFRXv",
+          "x": 24,
+          "y": 770,
+          "name": "StyleNoteB",
+          "fill": "#A89878",
+          "content": "风格B：杂志编辑 · Playfair Display 衬线标题 · 大留白 · 极简边框 · 暖琥珀强调",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "WxwZx",
+      "x": 1790,
+      "y": 0,
+      "name": "SampleC-EInkPaper",
+      "width": 375,
+      "height": 812,
+      "fill": "#FDFBF7",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "hJtWA",
+          "x": 0,
+          "y": 0,
+          "name": "StatusBarC",
+          "fill": "#FDFBF7",
+          "width": 375,
+          "height": 44
+        },
+        {
+          "type": "ellipse",
+          "id": "t3Jc9",
+          "x": 16,
+          "y": 60,
+          "name": "AvatarC",
+          "fill": "#D4C5B0",
+          "width": 32,
+          "height": 32,
+          "stroke": "#C4B5A0",
+          "strokeWidth": 1
+        },
+        {
+          "type": "text",
+          "id": "ENdZ8",
+          "x": 56,
+          "y": 62,
+          "name": "UserNameC",
+          "fill": "#1A1A1A",
+          "content": "小明 · Lv.3 逻辑思考者",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "600"
+        },
+        {
+          "type": "text",
+          "id": "vfit1",
+          "x": 280,
+          "y": 64,
+          "name": "PtsInlineC",
+          "fill": "#8B7355",
+          "content": "积分 1,280",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "y1gXg",
+          "x": 16,
+          "y": 102,
+          "name": "LineC",
+          "fill": "#E0DDD6",
+          "width": 343,
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "tpspt",
+          "x": 16,
+          "y": 120,
+          "name": "CardC",
+          "width": 343,
+          "height": 128,
+          "fill": "#FFFFFF",
+          "cornerRadius": 4,
+          "stroke": "#E8E4DC",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 20,
+          "children": [
+            {
+              "type": "text",
+              "id": "vZpFl",
+              "name": "CardCCaption",
+              "fill": "#E8E4DC",
+              "content": "03",
+              "fontFamily": "Playfair Display",
+              "fontSize": 36,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "j1uy8",
+              "name": "CardCTitle",
+              "fill": "#1A1A1A",
+              "content": "HTML 基础 · 第三章",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "x1VDs",
+              "name": "CardCDesc",
+              "fill": "#5D5549",
+              "content": "已学习 12 / 24 节课程 · 预计剩余约 45 分钟 · 进度完成 50%",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "oYscq",
+              "name": "BtnC",
+              "width": 100,
+              "height": 34,
+              "fill": "#00000000",
+              "cornerRadius": 4,
+              "stroke": "#A0522D",
+              "strokeWidth": 1.5,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zHxR9",
+                  "name": "BtnCText",
+                  "fill": "#A0522D",
+                  "content": "继续学习",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pIJzJ",
+          "x": 16,
+          "y": 348,
+          "name": "TaskC_签到打卡",
+          "width": 112,
+          "height": 78,
+          "fill": "#FFFFFF",
+          "cornerRadius": 4,
+          "stroke": "#F0EDE6",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "sgA47",
+              "name": "TLabelC_签到打卡",
+              "fill": "#6B6055",
+              "content": "签到打卡",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "FxKIo",
+              "name": "TValC_签到打卡",
+              "fill": "#5D7A56",
+              "content": "+15",
+              "fontFamily": "Playfair Display",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "VZNzp",
+              "name": "TSubC_签到打卡",
+              "fill": "#A09585",
+              "content": "已领取",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wbibJ",
+          "x": 131,
+          "y": 348,
+          "name": "TaskC_每日挑战",
+          "width": 112,
+          "height": 78,
+          "fill": "#FFFFFF",
+          "cornerRadius": 4,
+          "stroke": "#F0EDE6",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Tj59a",
+              "name": "TLabelC_每日挑战",
+              "fill": "#6B6055",
+              "content": "每日挑战",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "SWnJ1",
+              "name": "TValC_每日挑战",
+              "fill": "#A0522D",
+              "content": "+5",
+              "fontFamily": "Playfair Display",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "Bvy4g",
+              "name": "TSubC_每日挑战",
+              "fill": "#A09585",
+              "content": "去挑战",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "QUpQ4",
+          "x": 246,
+          "y": 348,
+          "name": "TaskC_激励视频",
+          "width": 112,
+          "height": 78,
+          "fill": "#FFFFFF",
+          "cornerRadius": 4,
+          "stroke": "#F0EDE6",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "KZRSn",
+              "name": "TLabelC_激励视频",
+              "fill": "#6B6055",
+              "content": "激励视频",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "LN0Gg",
+              "name": "TValC_激励视频",
+              "fill": "#A0522D",
+              "content": "+30x5",
+              "fontFamily": "Playfair Display",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "zoyV2",
+              "name": "TSubC_激励视频",
+              "fill": "#A09585",
+              "content": "观看广告",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "baBFu",
+          "x": 16,
+          "y": 770,
+          "name": "StyleNoteC",
+          "fill": "#A09585",
+          "content": "风格C: E-Ink Paper - minimal focus, thin borders, ochre accent, pure reading priority",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "w1PbqQ",
+      "x": 2245,
+      "y": 0,
+      "name": "SampleD-RawAesthetic",
+      "width": 375,
+      "height": 812,
+      "fill": "#F4ECD8",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "ehBEg",
+          "x": 0,
+          "y": 0,
+          "name": "StatusBarD",
+          "fill": "#F4ECD8",
+          "width": 375,
+          "height": 44
+        },
+        {
+          "type": "ellipse",
+          "id": "lP70H",
+          "x": 16,
+          "y": 56,
+          "name": "AvatarD",
+          "fill": "#C9B896",
+          "width": 38,
+          "height": 38,
+          "stroke": "#4A3728",
+          "strokeWidth": 2
+        },
+        {
+          "type": "text",
+          "id": "y9apH",
+          "x": 64,
+          "y": 58,
+          "name": "UserNameD",
+          "fill": "#4A3728",
+          "content": "Xiao Ming Lv.3",
+          "fontFamily": "Caveat",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "SGaeY",
+          "x": 64,
+          "y": 80,
+          "name": "SubtitleD",
+          "fill": "#7D6B54",
+          "content": "Logic Thinker / 12 day streak",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "OFcxZ",
+          "x": 290,
+          "y": 56,
+          "name": "PtsSticker",
+          "width": 70,
+          "height": 32,
+          "fill": "#FFE4CC",
+          "cornerRadius": [
+            2,
+            6,
+            4,
+            8
+          ],
+          "stroke": "#4A3728",
+          "strokeWidth": 1.5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "PnkbH",
+              "name": "PtsValD",
+              "fill": "#D4634A",
+              "content": "1280",
+              "fontFamily": "Caveat",
+              "fontSize": 16,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 2,
+          "id": "j2tAq",
+          "x": 150,
+          "y": 110,
+          "name": "TapeTop",
+          "opacity": 0.7,
+          "fill": "#FFD699",
+          "width": 76,
+          "height": 14
+        },
+        {
+          "type": "frame",
+          "id": "N9fRa",
+          "x": 16,
+          "y": 130,
+          "name": "CardD",
+          "width": 343,
+          "height": 118,
+          "fill": "#FFFEF5",
+          "cornerRadius": [
+            3,
+            10,
+            6,
+            12
+          ],
+          "stroke": "#4A3728",
+          "strokeWidth": 1.5,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "Aj1Aa",
+              "name": "CardDLabel",
+              "fill": "#7D6B54",
+              "content": "Today's Learning",
+              "fontFamily": "Caveat",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "aWdzl",
+              "name": "CardDTitle",
+              "fill": "#4A3728",
+              "content": "HTML Basics - Ch.3",
+              "fontFamily": "Inter",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "m6DUXg",
+              "name": "CardDDesc",
+              "fill": "#7D6B54",
+              "content": "12/24 lessons done - 50% complete",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "PunYK",
+              "name": "BtnD",
+              "width": 100,
+              "height": 32,
+              "fill": "#D4634A",
+              "cornerRadius": [
+                12,
+                3,
+                10,
+                5
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "OkLU2",
+                  "name": "BtnDText",
+                  "fill": "#FFFFFF",
+                  "content": "Continue >",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "dJR9E",
+          "x": 16,
+          "y": 274,
+          "name": "PtsTitleD",
+          "fill": "#4A3728",
+          "content": "Today's Points",
+          "fontFamily": "Caveat",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "h8tjY",
+          "x": 280,
+          "y": 278,
+          "name": "PtsMaxD",
+          "fill": "#7D6B54",
+          "content": "Max +170",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "j7Cmn",
+          "x": 16,
+          "y": 302,
+          "name": "ProgBgD",
+          "fill": "#E5DAC6",
+          "width": 343,
+          "height": 6
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "xA9Dw",
+          "x": 16,
+          "y": 302,
+          "name": "ProgFillD",
+          "fill": "#D4634A",
+          "width": 71,
+          "height": 6
+        },
+        {
+          "type": "text",
+          "id": "PVgRl",
+          "x": 16,
+          "y": 316,
+          "name": "ProgTextD",
+          "fill": "#7D6B54",
+          "content": "35 / 170 earned (20%)",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            4,
+            10,
+            6,
+            8
+          ],
+          "id": "h734u",
+          "x": 19,
+          "y": 354,
+          "name": "TShadowD_Check-in",
+          "fill": "#C9B896",
+          "width": 112,
+          "height": 76
+        },
+        {
+          "type": "frame",
+          "id": "s259a",
+          "x": 16,
+          "y": 351,
+          "name": "TaskD_Check-in",
+          "width": 112,
+          "height": 76,
+          "fill": "#E8F0DC",
+          "cornerRadius": [
+            4,
+            10,
+            6,
+            8
+          ],
+          "stroke": "#4A3728",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 4,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Z0mykA",
+              "name": "TLabelD_Check-in",
+              "fill": "#4A3728",
+              "content": "Check-in",
+              "fontFamily": "Caveat",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "t9H2t",
+              "name": "TValD_Check-in",
+              "fill": "#7BA36A",
+              "content": "+15",
+              "fontFamily": "Caveat",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "EfOy6",
+              "name": "TSubD_Check-in",
+              "fill": "#7D6B54",
+              "content": "Claimed",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            4,
+            10,
+            6,
+            8
+          ],
+          "id": "n6jBS6",
+          "x": 134,
+          "y": 354,
+          "name": "TShadowD_Challenge",
+          "fill": "#C9B896",
+          "width": 112,
+          "height": 76
+        },
+        {
+          "type": "frame",
+          "id": "vA8zG",
+          "x": 131,
+          "y": 351,
+          "name": "TaskD_Challenge",
+          "width": 112,
+          "height": 76,
+          "fill": "#FFF0DC",
+          "cornerRadius": [
+            4,
+            10,
+            6,
+            8
+          ],
+          "stroke": "#4A3728",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 4,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "xoJ4h",
+              "name": "TLabelD_Challenge",
+              "fill": "#4A3728",
+              "content": "Challenge",
+              "fontFamily": "Caveat",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "f2mfGD",
+              "name": "TValD_Challenge",
+              "fill": "#D4A84B",
+              "content": "+5",
+              "fontFamily": "Caveat",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "ob4AQ",
+              "name": "TSubD_Challenge",
+              "fill": "#7D6B54",
+              "content": "Go!",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": [
+            4,
+            10,
+            6,
+            8
+          ],
+          "id": "ngimz",
+          "x": 249,
+          "y": 354,
+          "name": "TShadowD_Video Ad",
+          "fill": "#C9B896",
+          "width": 112,
+          "height": 76
+        },
+        {
+          "type": "frame",
+          "id": "V7EEBj",
+          "x": 246,
+          "y": 351,
+          "name": "TaskD_Video Ad",
+          "width": 112,
+          "height": 76,
+          "fill": "#DCE8F0",
+          "cornerRadius": [
+            4,
+            10,
+            6,
+            8
+          ],
+          "stroke": "#4A3728",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 4,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "RQSPt",
+              "name": "TLabelD_Video Ad",
+              "fill": "#4A3728",
+              "content": "Video Ad",
+              "fontFamily": "Caveat",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "H8SOZ6",
+              "name": "TValD_Video Ad",
+              "fill": "#6B9BB8",
+              "content": "+30x5",
+              "fontFamily": "Caveat",
+              "fontSize": 17,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "aHYKW",
+              "name": "TSubD_Video Ad",
+              "fill": "#7D6B54",
+              "content": "Watch",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "ZM1CE",
+          "x": 16,
+          "y": 768,
+          "name": "StyleNoteD",
+          "fill": "#A09585",
+          "content": "Style D: Raw Aesthetic / Kraft Paper / Caveat / Asymmetric / Collage feel",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "r2PgvW",
+      "x": 2700,
+      "y": 0,
+      "name": "SampleE-SoftMinimal",
+      "width": 375,
+      "height": 812,
+      "fill": "#FAF6F0",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "bsXqR",
+          "x": 0,
+          "y": 0,
+          "name": "StatusBarE",
+          "fill": "#FAF6F0",
+          "width": 375,
+          "height": 44
+        },
+        {
+          "type": "ellipse",
+          "id": "m2Mg0",
+          "x": 16,
+          "y": 58,
+          "name": "AvatarE",
+          "fill": "#D8CFC0",
+          "width": 36,
+          "height": 36
+        },
+        {
+          "type": "text",
+          "id": "JIY4U",
+          "x": 62,
+          "y": 60,
+          "name": "UserNameE",
+          "fill": "#2A2520",
+          "content": "Xiao Ming Lv.3",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "600"
+        },
+        {
+          "type": "text",
+          "id": "ckOSe",
+          "x": 62,
+          "y": 80,
+          "name": "SubtitleE",
+          "fill": "#9E9590",
+          "content": "Logic Thinker / 12 days",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "rSBAY",
+          "x": 290,
+          "y": 54,
+          "name": "PtsValE",
+          "fill": "#E07856",
+          "content": "1280",
+          "fontFamily": "Cormorant Garamond",
+          "fontSize": 26,
+          "fontWeight": "600"
+        },
+        {
+          "type": "text",
+          "id": "U5Aqk",
+          "x": 300,
+          "y": 80,
+          "name": "PtsLabelE",
+          "fill": "#B5ADA7",
+          "content": "points",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 8,
+          "id": "Imzca",
+          "x": 20,
+          "y": 120,
+          "name": "CardEShadow",
+          "fill": "#EBE4DA",
+          "width": 335,
+          "height": 116
+        },
+        {
+          "type": "frame",
+          "id": "rH5p4",
+          "x": 16,
+          "y": 116,
+          "name": "CardE",
+          "width": 335,
+          "height": 116,
+          "fill": "#FFFFFF",
+          "cornerRadius": 8,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 20,
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "F5lbM",
+              "name": "CardEDeco",
+              "fill": "#E07856",
+              "width": 28,
+              "height": 2.5
+            },
+            {
+              "type": "text",
+              "id": "vHR6L",
+              "name": "CardELabel",
+              "fill": "#B5ADA7",
+              "content": "CONTINUE LEARNING",
+              "fontFamily": "Inter",
+              "fontSize": 9,
+              "fontWeight": "normal",
+              "letterSpacing": 2
+            },
+            {
+              "type": "text",
+              "id": "FjUK3",
+              "name": "CardETitle",
+              "fill": "#2A2520",
+              "content": "HTML Basics Chapter 3",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 19,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "vIC00",
+              "name": "CardEDesc",
+              "fill": "#7A726C",
+              "content": "12 of 24 lessons done - about 45 min left",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "dzgn7",
+              "name": "BtnE",
+              "width": 104,
+              "height": 34,
+              "fill": "#E07856",
+              "cornerRadius": [
+                6,
+                16,
+                6,
+                16
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "a6S81",
+                  "name": "BtnEText",
+                  "fill": "#FFFFFF",
+                  "content": "Continue",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "I6mz2k",
+          "x": 16,
+          "y": 260,
+          "name": "PtsTitleE",
+          "fill": "#2A2520",
+          "content": "Today's Points",
+          "fontFamily": "Cormorant Garamond",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "Niz06",
+          "x": 280,
+          "y": 264,
+          "name": "PtsMaxE",
+          "fill": "#B5ADA7",
+          "content": "max +170",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "E9j6by",
+          "x": 16,
+          "y": 290,
+          "name": "ProgBgE",
+          "fill": "#EBE4DA",
+          "width": 343,
+          "height": 5
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 3,
+          "id": "KXb0a",
+          "x": 16,
+          "y": 290,
+          "name": "ProgFillE",
+          "fill": "#E07856",
+          "width": 71,
+          "height": 5
+        },
+        {
+          "type": "text",
+          "id": "xPhOq",
+          "x": 16,
+          "y": 304,
+          "name": "ProgTextE",
+          "fill": "#9E9590",
+          "content": "35 / 170 points earned (20%)",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "VhWui",
+          "x": 16,
+          "y": 344,
+          "name": "TaskE_Check-in",
+          "width": 112,
+          "height": 80,
+          "fill": "#F0EBE3",
+          "cornerRadius": 10,
+          "layout": "vertical",
+          "gap": 5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "LnTey",
+              "name": "TLabelE_Check-in",
+              "fill": "#7A726C",
+              "content": "Check-in",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "Gq5we",
+              "name": "TValE_Check-in",
+              "fill": "#7BA36A",
+              "content": "+15",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 19,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "TVrDf",
+              "name": "TSubE_Check-in",
+              "fill": "#B5ADA7",
+              "content": "Claimed",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OSf3i",
+          "x": 131,
+          "y": 344,
+          "name": "TaskE_Challenge",
+          "width": 112,
+          "height": 80,
+          "fill": "#FAF0E2",
+          "cornerRadius": 10,
+          "layout": "vertical",
+          "gap": 5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "iwuTc",
+              "name": "TLabelE_Challenge",
+              "fill": "#7A726C",
+              "content": "Challenge",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "us9mi",
+              "name": "TValE_Challenge",
+              "fill": "#D4A84B",
+              "content": "+5",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 19,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "uKYo1",
+              "name": "TSubE_Challenge",
+              "fill": "#B5ADA7",
+              "content": "Go!",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OwSHq",
+          "x": 246,
+          "y": 344,
+          "name": "TaskE_Video Ad",
+          "width": 112,
+          "height": 80,
+          "fill": "#E8EEF2",
+          "cornerRadius": 10,
+          "layout": "vertical",
+          "gap": 5,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "HRRDV",
+              "name": "TLabelE_Video Ad",
+              "fill": "#7A726C",
+              "content": "Video Ad",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "rD7m0",
+              "name": "TValE_Video Ad",
+              "fill": "#6B9BB8",
+              "content": "+30x5",
+              "fontFamily": "Cormorant Garamond",
+              "fontSize": 19,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "d6bhk",
+              "name": "TSubE_Video Ad",
+              "fill": "#B5ADA7",
+              "content": "Watch",
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "WLcMK",
+          "x": 16,
+          "y": 768,
+          "name": "StyleNoteE",
+          "fill": "#B5ADA7",
+          "content": "Style E: Soft Minimal / Warm Light / Cormorant Garamond serif / Large whitespace / Sunset Orange accent",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: "pencil-to-miniprogram"
-description: "Converts Pencil MCP .pen design files to WeChat Mini Program code (WXML+WXSS+JS) with precise 1:1 visual replication. Invoke when user needs to implement a page from a Pencil design稿."
+description: "Converts Pencil MCP .pen design files to WeChat Mini Program code (WXML+WXSS+JS) with precise 1:1 visual replication. Invoke when user needs to implement a page from a Pencil design file."
 ---
 
 # Pencil → 微信小程序 标准工作流
@@ -44,7 +44,7 @@ mcp__pencil__get_editor_state({ include_schema: true })
 mcp__pencil__batch_get({
   filePath: ".../new.pen",
   nodeIds: ["RweGQ"],
-  readDepth: 6,          // 深入到叶子节点，避免漏读
+  readDepth: 6,          // ⚠️ 最小 4，推荐 6：深入到叶子节点才能拿到 gap/padding/justifyContent/fontSize 等布局属性
   resolveVariables: true  // ⚠️ 必须：获取解析后的 hex 值，否则拿到的可能是 $primary 引用
 })
 
@@ -67,8 +67,9 @@ mcp__pencil__get_variables({ filePath: ".../new.pen" })
 
 **⚠️ 常见错误：**
 - `resolveVariables: true` 忘了传 → 拿到 `"$primary"` 字符串而非 `"#2D3E5F"`
-- `readDepth` 设太浅（3）→ 遗漏深层文本/图标节点
+- `readDepth` 设太浅（<4）→ 遗漏深层 gap/padding/fontSize，拿到 `"..."` 截断
 - 截图放在最后才获取 → 应该第一步获取，写入代码时随时对照
+- 用 demo.pen（风格样图）替代 design.pen → demo 只有简化结构，design 才是精确 1:1 像素稿
 
 ---
 
@@ -101,6 +102,20 @@ TabBar           728     84     812       1456     168     1624         1624-141
 ```
 
 **⚠️ 关键**：`batch_get` 返回的 x/y 是设计值（可能有 0.5px 偏移），`snapshot_layout` 返回的才是实际渲染位置。间距大时优先用 snapshot_layout 数据。
+
+### 父子 gap 优先级规则（⚠️ 高频遗漏点）
+
+设计稿中父容器 `gap` 控制子元素间距时，**子元素不应再设置 margin**，否则间距叠加翻倍。
+
+```
+正确：父 gap + 子无 margin → 间距 = gap
+错误：父 gap + 子 margin-bottom → 间距 = gap + margin  ❌ 双重叠加
+```
+
+走查时，必须逐区检查：
+1. 父容器是否有 `gap` 属性？→ 用 `gap: Npx → 2N rpx` 写在父级 CSS
+2. 子元素是否有自己的 `margin-top/bottom`？→ 如果父已有 gap，移除子上的 margin
+3. 子元素的排列顺序是否与设计稿一致？→ 装饰元素（金线等）作为最后一个子节点时，CSS 顺序也必须匹配
 
 ### 阴影透明度换算表
 
@@ -216,6 +231,21 @@ Hex alpha 最后两位 → rgba 小数：
 4. **scroll-view 注意事项**：
    - padding 放在 inner 容器上，不要直接放在 scroll-view 上
    - 如果装饰元素需要跟随滚动，放在 scroll-inner 内；如果固定，放在 scroll-view 外
+   - ⚠️ **scroll-view 不能用 `flex:1` 自适应高度**：微信小程序 `scroll-view` 组件对 CSS `flex:1` 支持不可靠，会按**内容实际高度**渲染而非 flex 分配高度。在底部弹窗 / 固定头尾布局中，会导致内容撑破父容器，把底部按钮推出 `overflow:hidden` 可见区被裁掉。
+   - ⚠️ **`calc(vh - rpx)` 混单位也不可靠**：`height: calc(92vh - 268rpx)` 混用视口百分比和响应式像素两种基准不同的单位，部分基础库版本计算不正确。
+   - ✅ **推荐方案：绝对定位**。父容器 `position: relative`，scroll-view 用 `position: absolute; top: 固定头高度; bottom: 固定尾高度;` 占据中间区域，底部按钮用 `position: absolute; bottom: 0;` 固定。完全不依赖 flex 或 calc：
+     ```css
+     /* ❌ 错误方案1：flex:1 在 scroll-view 中无效 */
+     .scroll-area { flex: 1; min-height: 0; }
+
+     /* ❌ 错误方案2：calc 混用 vh 和 rpx 不可靠 */
+     .scroll-area { height: calc(92vh - 268rpx); }
+
+     /* ✅ 正确方案：绝对定位，100% 可靠 */
+     .sheet { height: 92vh; position: relative; overflow: hidden; }
+     .scroll-area { position: absolute; top: 132rpx; left: 0; right: 0; bottom: 136rpx; }
+     .actions { position: absolute; bottom: 0; left: 0; right: 0; height: 136rpx; }
+     ```
 
 ---
 
@@ -297,6 +327,10 @@ Hex alpha 最后两位 → rgba 小数：
 | 4 | 阴影透明度 hex→rgba 转换不精确 | 对照换算表 |
 | 5 | snapshot_layout 数据未使用 | 间距以 batch_get 的 x/y 为准（可能有偏移）|
 | 6 | TabBar 等共享组件未按设计更新 | 组件文件也需走读设计稿对应区域 |
+| 7 | **父 gap + 子 margin 双重叠加** | 检查父容器是否有 `gap`；若有，子元素必须移除 margin |
+| 8 | **装饰元素插入位置错误** | 对照设计稿子节点列表确认顺序（如：金线是第3个子节点还是第2个） |
+| 9 | **readDepth 过浅导致漏读内部属性** | 确认 `readDepth ≥ 4`，确保拿到了 gap/padding/fontSize，而非 `"..."` 截断 |
+| 10 | **scroll-view 用 `flex:1` 或 `calc(vh-rpx)` 高度失效** | 小程序 scroll-view 对 flex:1 支持不可靠，calc 混用 vh/rpx 也不可靠；底部按钮被裁掉不可见。改用**绝对定位**：scroll-view `position:absolute; top:头高度; bottom:尾高度;`，按钮 `position:absolute; bottom:0;` |
 
 ---
 
@@ -310,6 +344,9 @@ Hex alpha 最后两位 → rgba 小数：
 | emoji 图标颜色无法控制 | 图标显示为系统默认彩色 | 使用图片 + CSS filter，或替换为 iconfont |
 | 共享组件样式不一致 | TabBar 等组件样式被覆盖 | 在组件内部修改，保持路由逻辑不变 |
 | 装饰元素位置错乱 | 装饰元素不跟随滚动或位置偏移 | 确认 absolute 定位的父容器是 relative |
+| **父容器 gap + 子 margin 叠加** | 间距比设计稿大一倍 | 父用 `gap` 后，子禁用 margin；用交叉计算表逐区核对 |
+| **子节点顺序与设计稿不一致** | 装饰元素卡在错误的位置 | 对照 batch_get 返回的 children 数组顺序放置元素 |
+| **scroll-view 用 flex:1 / calc(vh-rpx) 高度失效** | 底部按钮被裁掉不可见、内容区出现大片留白 | 小程序 scroll-view 不支持 flex:1，calc 混用 vh/rpx 也不可靠；改用**绝对定位**方案 |
 
 ---
 

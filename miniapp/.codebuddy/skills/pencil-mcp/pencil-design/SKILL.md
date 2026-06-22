@@ -12,11 +12,13 @@ description: "Pencil MCP visual design tool for creating UI pages, components, a
 | 子 Skill | 说明 |
 |----------|------|
 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **设计灵感引擎** — 包含 67 种风格、96 套配色、57 套字体搭配、99 条 UX 准则。在生成样图前**必须**从官方仓库拉取最新版本获取设计模式推荐 |
+| [design-execution-plan](../design-execution-plan/SKILL.md) | **设计执行方案生成** — 第 6 步调用，归纳复用组件、规划背景填充策略、标准化生图提示词 |
 | [pencil-mcp-api](../pencil-mcp-api/SKILL.md) | MCP 工具 API 参考、设计模式、图标规范、颜色变量、常见陷阱、layout 检查清单 |
 | [pencil-to-miniprogram](../pencil-to-miniprogram/SKILL.md) | 设计稿转微信小程序代码 |
 
 在执行过程中：
 - **生成样图前**：**必须**先从官方仓库拉取最新 `ui-ux-pro-max` 获取 5 种设计模式，再基于模式生成样图
+- **第 6 步**：**必须**调用 `design-execution-plan` SKILL 生成设计执行方案（资产预规划 + 背景填充决策 + 提示词模板）
 - **MCP 操作**（batch_design / batch_get / Generate 等）：参考 `pencil-mcp-api`
 - **设计稿转小程序代码**：参考 `pencil-to-miniprogram`
 
@@ -24,7 +26,9 @@ description: "Pencil MCP visual design tool for creating UI pages, components, a
 
 ## 标准设计 SOP（8 步）
 
-### 第 1 步：检查 Pencil MCP 就绪状态
+### 第 1 步：检查 Pencil MCP 就绪状态 + 创建设计文件 + 确认打开 demo.pen
+
+#### 1.1 检查 Pencil MCP 可用性
 
 调用 `get_editor_state` 确认 Pencil MCP 可用：
 
@@ -32,10 +36,12 @@ description: "Pencil MCP visual design tool for creating UI pages, components, a
 get_editor_state(include_schema: true)
 ```
 
-- **成功** → 进入第 2 步
+- **成功** → 进入 1.2
 - **失败** → 告知用户：**"Pencil MCP 尚未配置，请先完成 Pencil MCP 的安装和配置后再开始设计流程。"** 并中止流程
 
-同时确认标准目录结构是否已创建：
+#### 1.2 确认标准目录结构
+
+确认以下目录结构是否已创建：
 
 ```
 doc/
@@ -45,12 +51,84 @@ doc/
 │   └── images/             # 图片素材目录
 │       ├── icon-xxx.png
 │       ├── icon-xxx-transparent.png
-│       ├── bg_xxx.png
-│       └── deco_xxx.png
+│       ├── bg-xxx.png
+│       └── deco-xxx.png
 └── interaction-design.md   # 交互设计文稿
 ```
 
 如目录缺失，先创建。
+
+#### 1.3 创建 demo.pen 和 design.pen
+
+> **关键**：必须从本 skill 目录下的 `template.pen` 模板文件拷贝创建，不要从零新建空文件。
+
+**模板文件位置**：
+
+```
+.codebuddy/skills/pencil-mcp/pencil-design/template.pen
+```
+
+**操作步骤**（以项目根目录为工作目录）：
+
+1. 创建 `doc/UXDesign/` 目录
+2. 从 skill 目录拷贝 `template.pen` 为 `demo.pen` 和 `design.pen`：
+
+```bash
+# 创建目录
+mkdir -p doc/UXDesign
+
+# 拷贝模板文件
+cp .codebuddy/skills/pencil-mcp/pencil-design/template.pen doc/UXDesign/demo.pen
+cp .codebuddy/skills/pencil-mcp/pencil-design/template.pen doc/UXDesign/design.pen
+```
+
+**Windows 环境命令**：
+
+```cmd
+mkdir "doc\UXDesign"
+copy ".codebuddy\skills\pencil-mcp\pencil-design\template.pen" "doc\UXDesign\demo.pen"
+copy ".codebuddy\skills\pencil-mcp\pencil-design\template.pen" "doc\UXDesign\design.pen"
+```
+
+**文件用途区分**：
+
+| 文件 | 用途 | 使用阶段 | filePath 参数 |
+|------|------|---------|--------------|
+| `demo.pen` | 设计样图/风格探索试稿 | 第 3-4 步（风格探索） | `doc/UXDesign/demo.pen` |
+| `design.pen` | 主设计稿（最终定稿） | 第 7-8 步（正式设计） | `doc/UXDesign/design.pen` |
+
+> **重要**：
+> - 风格探索阶段（第 3-4 步）的所有 `batch_design` / `set_variables` 等 MCP 操作，`filePath` 必须指向 `demo.pen`
+> - 正式设计阶段（第 7-8 步）的所有 MCP 操作，`filePath` 必须指向 `design.pen`
+> - **绝不可**在 `demo.pen` 和 `design.pen` 之间混用操作
+
+#### 1.4 使用 demo.pen 前的确认流程
+
+> **关键**：`demo.pen` 是样图试稿文件，第 3 步生成样图前使用。由于 Pencil MCP 操作的是**当前在 Pencil 编辑器中打开的文件**，因此必须确保用户已在 Pencil 中打开 `demo.pen` 文件。
+
+**拷贝完成后立即执行以下确认流程**：
+
+1. **告知用户**需要打开 demo.pen 文件：
+
+   > "文件已创建完成，请按以下步骤操作：
+   > 1. 在 Pencil 编辑器中打开文件：`doc/UXDesign/demo.pen`
+   >    （完整绝对路径：`<项目根目录>/doc/UXDesign/demo.pen`）
+   > 2. 打开后请回复「已打开」确认
+   >
+   > 后续第 3 步的样图生成将写入此文件，必须先在编辑器中打开它。"
+
+2. **等待用户确认**：用户回复"已打开"或类似确认信息后，才继续后续操作。
+
+3. **验证文件已打开**：调用 `get_editor_state` 确认当前编辑器打开的文件是 `demo.pen`：
+
+   ```js
+   get_editor_state()
+   ```
+
+   - 如果返回的当前编辑器文件是 `demo.pen`（或路径包含 `demo.pen`）→ 进入第 2 步
+   - 如果返回的是其他文件 → 提示用户："当前 Pencil 编辑器中打开的不是 `demo.pen`，请先打开 `doc/UXDesign/demo.pen` 后再继续。" 并重复等待
+
+> **注意**：`design.pen` 的确认流程在第 7.0 步执行，此处不涉及。
 
 ---
 
@@ -61,7 +139,7 @@ doc/
 | 维度 | 问题示例 |
 |------|----------|
 | **色彩偏好** | 喜欢什么主色调？冷色/暖色？明亮/沉稳？有参考色值吗？ |
-| **设计风格** | 极简/扁平/毛玻璃/新拟态/手绘风/插画风？ |
+| **设计风格** | 极简/扁平/毛玻璃/新拟态/手绘风/插画风/Bento/Brutalism？ |
 | **字体偏好** | 衬线/无衬线？字号层级偏好？ |
 | **圆角风格** | 大圆角（可爱/亲和）/ 小圆角（专业/干练）/ 直角（硬朗）？ |
 | **间距偏好** | 宽松留白 / 紧凑密集？ |
@@ -74,7 +152,7 @@ doc/
 
 ### 第 3 步：拉取最新 UI UX PRO MAX + 生成样图
 
-> **关键流程**：确认风格 → 拉取最新 UI UX PRO MAX → 获取 5 种设计模式 → 新建 demo.pen → 生成 5 套样图
+> **关键流程**：确认风格 → 拉取最新 UI UX PRO MAX → 获取 5 种设计模式 → 在 demo.pen 中生成 5 套样图
 
 #### 3.1 拉取最新版 UI UX PRO MAX 获取 5 种设计模式
 
@@ -119,13 +197,12 @@ python3 .trae/skills/ui-ux-pro-max/scripts/search.py "mobile form accessibility"
 
 #### 3.2 新建 demo.pen 并生成样图
 
-> **关键**：样图必须创建在 **`doc/UXDesign/demo.pen`** 文件中，**绝不可**写入已存在的 `doc/design.pen`。
+> **关键**：样图必须创建在 **`doc/UXDesign/demo.pen`** 文件中，**绝不可**写入 `doc/UXDesign/design.pen`。
 
-1. 调用 `batch_design` 新建 `doc/UXDesign/demo.pen`（确保指定正确的 `filePath`）
-2. 在 demo.pen 中调用 `set_variables` 设置用户确认的配色变量
-3. 基于 UI UX PRO MAX 返回的 **5 种不同设计模式**，在 demo.pen 中生成 5 套设计样图
-4. **使用 `FindEmptySpace` 分散放置每套样图**（见下方详细说明）
-5. 每套样图完成后，使用 `get_screenshot` 截取关键页面截图
+1. 在已创建的 `doc/UXDesign/demo.pen` 中调用 `set_variables` 设置用户确认的配色变量
+2. 基于 UI UX PRO MAX 返回的 **5 种不同设计模式**，在 demo.pen 中生成 5 套设计样图
+3. **使用 `FindEmptySpace` 分散放置每套样图**（见下方详细说明）
+4. 每套样图完成后，使用 `get_screenshot` 截取关键页面截图
 
 #### 3.3 使用 FindEmptySpace 避免样图重叠
 
@@ -154,7 +231,7 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 
 **样图设计要点**：
 - 覆盖 UI UX PRO MAX 推荐的主要颜色方案和布局风格
-- 使用 Generate 生成占位图片，背景统一为 `#FFFFFF` 白色或 `#7FB77E` 绿色
+- 使用 Generate 生成占位图片，背景统一为 `#FFFFFF` 白色
 - 不使用 emoji，所有素材图片用 AI 生成
 - 每套样图完成后截图保存
 - **确保 filePath 指向 `doc/UXDesign/demo.pen`**，不要写入当前打开的 `design.pen`
@@ -172,15 +249,15 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 
 ---
 
-### 第 5 步：生成本项目设计 Skill
+### 第 5 步：生成本项目设计风格文档
 
-基于最终敲定的设计风格，生成项目级 design skill 文件：
+基于最终敲定的设计风格，生成项目级设计风格文档：
 
 ```markdown
-.trae/skills/pencil-design-{project-name}.md
+doc/UXDesign/{project-name}-design-style.md
 ```
 
-**该 Skill 必须包含以下内容**：
+**该文档必须包含以下内容**：
 
 ```
 # {项目名} UX 设计规范
@@ -212,43 +289,73 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 ## 图标规范
 - 图标风格：xxx
 - 通用图标列表：xxx
-
-## 页面清单
-- L1 - 页面名
-- L2 - 页面名
-- L3 - 页面名
-- L4 - 页面名
 ```
 
-将此文件内容也追加到项目 `doc/` 目录下的设计规范文档中。
+文档输出路径：`doc/UXDesign/{project-name}-design-style.md`
 
 ---
 
-### 第 6 步：更新交互设计文稿
+### 第 6 步：生成设计执行方案
 
-要求用户提供项目的交互设计文稿（`interaction-design.md` 等），并做以下处理：
+> **关键**：正式设计前，必须结合第 5 步的设计风格文档和交互设计稿，生成一份设计执行方案。该方案归纳所有复用组件、规划背景填充策略、标准化生图提示词模板。
 
-1. 将敲定的**视觉风格**（颜色、字体、圆角、间距等）应用到交互文稿中
-2. 更新文稿中的视觉描述，使其与最终设计规范一致
-3. 检查交互流程是否完整，标记所有需要设计的页面和状态
+**前置动作（强制）**：
+
+1. **向用户索要交互设计文稿**：
+   > "下一步需要根据交互设计稿生成设计执行方案。请提供项目的交互设计文稿，通常为 `doc/interaction-design.md`。
+   > 如果没有，我可以先根据项目需求草拟一份简要的页面清单，您确认后再继续。"
+2. **等待用户提供**交互设计文稿或确认草拟方案
+3. **确认交互稿存在**后，进入执行流程
+
+> **严格按照 [`design-execution-plan`](../design-execution-plan/SKILL.md) SKILL 的 SOP 执行**，不得跳过任何步骤。
+
+**执行流程**（详见 design-execution-plan SKILL）：
+
+1. **页面总览汇总** — 从交互稿提取所有页面，标注层级/功能/复用组件/专属元素
+2. **复用组件归纳** — 识别跨页面复用组件，给出语义化 ID（如 `tab-bar-nav`、`card-info`）
+3. **背景资产规划（核心）** — 决定每个元素的填充方式（纯色/渐变/背景图片），手绘/插画风大面积背景强制用背景图片；每个资产写好生图提示词模板（可变部分+固定部分）
+4. **配色资产标准化** — 将颜色按用途拆分为可引用的配色资产
+5. **资产生成优先级排序** — P0→P4 排序，第 7 步按此顺序生成
+
+**输出**：`doc/UXDesign/{project-name}-design-execution-plan.md`（含 5 张表 + 决策规则 + 生图提示词模板）
+
+**⛔ 强制检查点**：
+- 交互稿缺失 → 要求用户提供后继续
+- 背景资产表必须穷举所有出现背景的元素
+- 手绘/插画风格的大面积背景填充方式必须标记为「背景图片」
+- 资产生图提示词必须分离可变/固定部分
 
 ---
 
 ### 第 7 步：开始设计
 
-创建 `design.pen` 文件，按照交互文稿中的页面进行完整设计。
+#### 7.0 打开并确认 design.pen 文件
 
-#### 7.1 规划阶段
+> **关键**：正式设计阶段使用 `design.pen` 文件。由于 MCP 操作的是 Pencil 编辑器中当前打开的文件，必须先确保用户已在 Pencil 中打开 `design.pen`。
 
-先分析交互文稿，规划：
+**确认流程**（参见第 1.4 节详细说明）：
 
-- **页面数量**：列出所有 L1-L4 页面
-- **通用组件**：识别可复用的组件（按钮、卡片、弹窗、对话框、进度条、TabBar、导航栏、输入框、列表项等）
-- **独立页面**：每个页面的独特元素
-- **素材清单**：所有需要的图片/图标/背景
-- **状态清单**：每个页面需要展示的不同状态（加载态、空态、错误态、正常态等）
+1. 告知用户在 Pencil 编辑器中打开 `doc/UXDesign/design.pen`
+2. **等待用户确认**已打开该文件
+3. 调用 `get_editor_state` 验证当前编辑器打开的确实是 `design.pen`
+4. 确认通过后，所有 MCP 操作的 `filePath` 参数统一使用 `doc/UXDesign/design.pen`
 
-#### 7.2 设计设计系统页面
+> **注意**：如果用户未确认就继续，可能导致设计内容写入错误的文件，造成数据丢失或混乱。
+
+#### 7.1 对照设计执行方案确认
+
+> **注意**：第 6 步已产出设计执行方案，包含页面总览表、复用组件清单、背景资产表、配色资产表、优先级排序。本步**不是重新规划**，而是**对照方案确认和补充**。
+
+1. 打开第 6 步产出的 `doc/UXDesign/{project-name}-design-execution-plan.md`
+2. 逐表确认：
+   - **页面总览表**：页面数量（L1-L4）和层级划分是否与交互稿一致
+   - **复用组件清单**：组件列表和引用关系是否完整
+   - **背景资产表**：资产清单、填充方式决策是否正确（手绘/插画风大面积背景确认为背景图片）
+   - **配色资产表**：色值是否与设计风格文档一致
+   - **优先级排序表**：P0→P4 顺序是否合理
+3. 补充状态清单：每个页面需考虑的状态（加载态、空态、错误态、正常态、边缘态）
+
+#### 7.2 创建设计系统页面
 
 先创建设计系统页面，包含：
 - 色板（主色、辅色、背景、文字等 swatch）
@@ -262,9 +369,36 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 创建素材页面，将所有需要的素材以**占位符**形式先整理出来：
 
 - 使用 frame + Generate 生成占位图片
-- 图片背景统一为 `#FFFFFF`（白色）或 `#7FB77E`（绿色）
+- 图片背景统一为 `#FFFFFF`（白色）
 - 明确标注每个素材的用途和命名
 - 占位符统一放置，方便后续统一导出和去背景处理
+
+> **提示词规范**：AI 生图提示词必须严格遵循 `pencil-mcp-api` §5.3.1 的模板，明确禁止圆角矩形容器、圆角边缘、阴影、投影、发光、渐变等效果，否则抠图后图标四周会残留边框/灰边。
+
+#### 7.3.1 素材页用户确认流程（强制）
+
+> **关键**：素材页生成完成后，**必须**与用户确认所有素材符合要求后才能继续后续页面设计。这是防止批量返工的关键卡点。
+
+**确认流程**：
+
+1. **截图展示**：使用 `get_screenshot` 截取整个素材页，展示给用户查看
+2. **告知用户**：
+
+   > "素材页已生成完成，包含 [N] 个图标 + [M] 张插画。请检查以下要点：
+   > - 图标是否有圆角矩形背景框（应为无）
+   > - 图标边缘是否有阴影/投影（应为无）
+   > - 图标是否为扁平 2D 矢量风格
+   > - 背景是否为纯白色
+   > - 图标内容是否准确表达含义
+   >
+   > 请确认是否符合要求。如需调整，请指出具体问题；确认无误后我将开始设计页面。"
+
+3. **等待用户确认**：用户回复"确认"或"符合要求"等肯定答复后，才可进入 7.4 步骤
+4. **若用户反馈问题**：
+   - 根据反馈重新生成有问题的素材（调整提示词或重新 Generate）
+   - 重新截图展示，再次确认
+   - **循环直到用户明确确认所有素材符合要求**
+5. **未获确认前不得继续**：在用户确认素材页之前，**禁止**开始设计任何 L1-L4 页面
 
 #### 7.4 按 L1→L4 层级生成页面
 
@@ -285,8 +419,8 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 **设计约束**（贯穿全程）：
 - 不得使用 emoji — 所有图标/素材只能用 AI 生图 + 去背景
 - 不得自行绘制 SVG — 全部通过 AI 文生图
-- 所有图片统一白色或绿色背景，方便后续抠图
-- 图片统一放在 `doc/images/` 目录
+- 所有图片统一白色背景（`#FFFFFF`），方便后续抠图
+- 图片统一放在 `doc/UXDesign/images/` 目录
 
 #### 7.5 过程中补充素材
 
@@ -300,7 +434,7 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 
 所有页面生成完毕后，进入批量去背景流程：
 
-1. **导出**：使用 `export_nodes` 将所有素材页面中的图片节点导出到 `doc/images/` 目录
+1. **导出**：使用 `export_nodes` 将所有素材页面中的图片节点导出到 `doc/UXDesign/images/` 目录
 2. **去背景**：使用 Python Pillow 脚本批量去除白色/绿色背景，生成透明 PNG
    - 白色背景：`target_color=(255, 255, 255)`, threshold=10-30
    - 绿色背景：`target_color=(127, 183, 126)`, threshold=40-60
@@ -308,162 +442,6 @@ Update("frame2Id", {x: pos.x, y: pos.y})
 4. **确认**：截图确认所有 icon 显示正常
 
 > 具体操作参考 `pencil-mcp-api` 的「5.3 素材图片/ICON 生成流程」
-
----
-
-### 第 7 步补充：图片资产管理与背景图流程
-
-本次 dark 模式开发暴露出：图片不能统一按「ICON 去背景」处理，全幅背景图需要独立的生成、命名、替换流程。本节补充规范。
-
-#### 7.7.1 图片类型与处理策略
-
-| 类型 | 典型用途 | 是否去背景 | 处理方式 |
-|------|----------|------------|----------|
-| **ICON / 小图标** | 功能图标、徽章、Tab 图标 | 是 | AI 生成（白/绿背景）→ `export_nodes` → `remove_bg.py` → 重新导入为透明 PNG |
-| **全幅背景图** | 页面底、卡片底、弹窗底、导航栏 | 否 | AI 生成纹理图 → 直接作为 `fill: {type: "image"}` 应用 |
-| **装饰点缀** | 图标四周手绘装饰、角落花纹 | 否 / 可选 | AI 生成后可直接嵌入背景图，或单独生成透明 PNG |
-| **头像 / 插画** | 用户头像、空状态、成就徽章 | 视情况 | 需要透明主体的去背景；作为卡片背景的不去 |
-| **重复纹理** | 纸张纹理、布纹、网格 | 否 | 生成小尺寸图 → 使用 image fill 平铺模式 |
-
-**核心原则**：只有最终需要**透明主体、叠加在不同背景上**的图片才需要去背景；全幅背景图必须保留自己的底色/纹理，不可去背景。
-
-#### 7.7.2 背景图选型决策树
-
-```text
-需要为某个区域填充背景
-│
-├── 追求极简、性能优先、后续易改色
-│   └── 使用纯色 fill（引用设计 token）
-│
-├── 需要轻微层次但不引入图片资源
-│   └── 使用渐变 fill（线性/径向）
-│
-├── 需要品牌质感、手绘氛围、纸纹效果
-│   └── AI 生成一张纹理背景图（stretch 模式）
-│
-├── 需要大面积重复图案（细纹理）
-│   └── 生成小尺寸纹理 → image fill 平铺模式
-│
-└── 需要突出某个视觉中心（如徽章、图标）
-    └── AI 生成带中心装饰的背景图
-```
-
-**选择建议**：同一类卡片/弹窗尽量共用同一张背景图，避免视觉碎片化；背景图颜色必须与当前主题 token 协调，不可出现浅色纹理出现在 dark 模式下的情况。
-
-#### 7.7.3 AI 背景图生成 SOP
-
-与 ICON 生成不同，背景图需要**风格统一、尺寸规范、一次性批量生成**。
-
-**步骤 1：确定风格锁定词**
-
-为整个项目固定一组关键词，所有背景图共用：
-
-```text
-cartoon simple hand-drawn style, paper texture background, solid color, sparse cute doodles around the main subject, warm tone, clean, no text, no UI elements
-```
-
-**步骤 2：列出背景图尺寸清单**
-
-| 用途 | 建议尺寸 | 命名示例 |
-|------|----------|----------|
-| 页面底层背景 | 375 × 812 | `bg_page_dark.png` |
-| Hero 卡片 / 大横幅 | 327 × 170 | `bg_hero_card_dark.png` |
-| 进度 / 功能卡片 | 327 × 140 | `bg_progress_card_dark.png` |
-| 推荐小卡片 | 157 × 130 | `bg_rec_card_dark.png` |
-| 用户中心卡片 | 327 × 160 | `bg_user_card_dark.png` |
-| 底部 TabBar | 375 × 84 | `bg_tabbar_dark.png` |
-| 顶部导航栏 | 375 × 96 | `bg_navbar_dark.png` |
-| 弹窗（成就/解锁） | 280 × 200 | `bg_modal_achievement_dark.png` |
-| 弹窗（警告/确认） | 280 × 160 | `bg_modal_warning_dark.png` |
-| 排行榜 Top1 | 100 × 150 | `bg_rank_top1_dark.png` |
-| 排行榜 Top2 | 100 × 130 | `bg_rank_top2_dark.png` |
-| 排行榜 Top3 | 100 × 110 | `bg_rank_top3_dark.png` |
-
-**步骤 3：批量生成**
-
-使用 `Generate` 按尺寸生成，提示词结构：
-
-```js
-Generate("frameId", "ai", "A cartoon simple hand-drawn [卡片/Hero/弹窗] background, [主题色如 deep brown #2A241D] paper texture, sparse cute doodles around the center, no text, clean, 375x812")
-```
-
-**步骤 4：应用为 image fill**
-
-```js
-Update("targetNodeId", {
-  fill: {
-    enabled: true,
-    type: "image",
-    mode: "stretch",
-    url: "./images/bg_page_dark.png"
-  }
-})
-```
-
-**步骤 5：验证**
-
-- `snapshot_layout` 检查节点未坍塌。
-- `get_screenshot` 截取页面，确认背景与文字/图标对比度足够。
-- 同主题所有页面截图走查，确保风格一致。
-
-#### 7.7.4 批量替换背景图工作流
-
-适用于已有设计稿需要统一替换背景（如风格升级、主题切换）。
-
-```text
-1. 梳理背景分类：用 batch_get 搜索所有用作背景的 frame/rectangle 节点
-2. 建立映射表：按用途归类为页面底、Hero 卡片、进度卡片、弹窗、TabBar、导航栏...
-3. 准备统一素材：每类生成/选择一张背景图，按命名规范存放
-4. 批量 Update：用 batch_design 将同类节点统一替换为同一张图
-5. 验证：snapshot_layout + get_screenshot 逐类确认
-```
-
-示例：将多个 Hero 卡片统一替换为同一张背景图
-
-```js
-Update("heroCard1", {fill: {enabled: true, type: "image", mode: "stretch", url: "./images/bg_hero_card_dark.png"}})
-Update("heroCard2", {fill: {enabled: true, type: "image", mode: "stretch", url: "./images/bg_hero_card_dark.png"}})
-Update("heroCard3", {fill: {enabled: true, type: "image", mode: "stretch", url: "./images/bg_hero_card_dark.png"}})
-```
-
-#### 7.7.5 图片资产命名规范
-
-所有图片统一存放在 `.pen` 同级 `images/` 目录下，引用路径为 `./images/xxx.png`。
-
-命名规则：
-
-```text
-{前缀}_{用途描述}_{主题/状态}.png
-```
-
-| 前缀 | 含义 | 示例 |
-|------|------|------|
-| `bg_` | 背景图（全幅、有底色纹理） | `bg_page_dark.png` |
-| `icon_` | 图标（去背景后透明 PNG） | `icon_star_dark.png` |
-| `deco_` | 装饰元素（可选透明） | `deco_doodle_corner_dark.png` |
-| `avatar_` | 头像/角色插画 | `avatar_default.png` |
-| `badge_` | 徽章/成就图标 | `badge_master.png` |
-| `illust_` | 空状态/插画 | `illust_empty_note.png` |
-
-#### 7.7.6 batch_design 调用格式提醒
-
-`batch_design` 接收的是一段 **JS DSL 字符串**，通过 `input` 字段传入，**不是** `operations` JSON 数组。
-
-**正确格式**：
-
-```json
-{
-  "filePath": "f:/work/software/zhixiaoji/miniapp/docs/UXDesign/new.pen",
-  "input": "Update('nodeId1', {fill: '#1F1B16'}); Update('nodeId2', {fill: {enabled: true, type: 'image', mode: 'stretch', url: './images/bg_page_dark.png'}});"
-}
-```
-
-**关键约束**：
-
-- 每批操作建议不超过 25 个。
-- 同一批次内变量不跨批次共享。
-- 创建节点后返回的 binding 只在当前批次有效，后续批次需使用返回结果中的实际 node ID。
-- 图片 `url` 使用相对 `.pen` 文件的路径，如 `./images/bg_page_dark.png`。
 
 ---
 
@@ -484,11 +462,14 @@ Update("heroCard3", {fill: {enabled: true, type: "image", mode: "stretch", url: 
 
 1. **MCP 依赖**：所有设计操作依赖 Pencil MCP，确保 MCP 服务正常运行
 2. **UI UX PRO MAX 强制拉取**：生成样图前**必须**先从官方仓库拉取最新版 `ui-ux-pro-max` 获取设计模式，不可跳过
-3. **技能引用**：设计灵感参考 `ui-ux-pro-max`（从官方仓库拉取最新版），MCP 操作参考 `pencil-mcp-api`，代码生成参考 `pencil-to-miniprogram`
-4. **demo.pen 独立文件**：样图必须放在 `doc/UXDesign/demo.pen`，**绝不可**写入 `doc/design.pen`。在 `batch_design` 时务必检查 `filePath` 参数
-5. **FindEmptySpace 防重叠**：新建 frame 默认坐标均为 `(0,0)`，多个 frame 会堆叠。**必须**分批调用 `FindEmptySpace` + `Update` 为每个 frame 设置独立位置，完成后用 `snapshot_layout` 验证
-6. **emoji 禁令**：任何场景下都不得使用 emoji 作为设计元素
-7. **ICON/小素材必去背景，背景图保留纹理底色**：只有需要透明主体的 AI 生成图片（如图标、徽章）才必须走「导出 → 去背景 → 重新导入」流程；全幅背景图、纹理底图直接作为 image fill 应用，不可去背景
-8. **先规划后动手**：每个阶段开始前先规划，避免返工
-9. **每轮验证**：每步修改后用 `snapshot_layout` + `batch_get` + 截图验证效果
-10. **渐进交付**：不要一次性完成所有设计再给用户看，分阶段逐步确认
+3. **技能引用**：设计灵感参考 `ui-ux-pro-max`（从官方仓库拉取最新版），第 6 步调用 `design-execution-plan` 生成设计执行方案，MCP 操作参考 `pencil-mcp-api`，代码生成参考 `pencil-to-miniprogram`
+4. **模板文件创建**：`demo.pen` 和 `design.pen` 必须从 skill 目录下的 `template.pen` 拷贝创建，不可从零新建空文件
+5. **demo.pen 独立文件**：样图必须放在 `doc/UXDesign/demo.pen`，**绝不可**写入 `doc/UXDesign/design.pen`。在 `batch_design` 时务必检查 `filePath` 参数
+6. **design.pen 确认流程**：第 7 步正式设计前，**必须**告知用户在 Pencil 编辑器中打开 `design.pen`，**等待用户确认**后通过 `get_editor_state` 验证，才可开始设计操作
+7. **FindEmptySpace 防重叠**：新建 frame 默认坐标均为 `(0,0)`，多个 frame 会堆叠。**必须**分批调用 `FindEmptySpace` + `Update` 为每个 frame 设置独立位置，完成后用 `snapshot_layout` 验证
+8. **emoji 禁令**：任何场景下都不得使用 emoji 作为设计元素
+9. **生图必去背景**：所有 AI 生成的图片，最终都必须经过「导出 → 去背景 → 重新导入」流程。生图提示词必须遵循 `pencil-mcp-api` §5.3.1 模板，禁止圆角容器/阴影/渐变
+10. **素材页强制确认**：第 7.3 步素材页生成后，**必须**截图展示给用户并等待确认，未获确认前不得进入 7.4 页面设计
+11. **先规划后动手**：每个阶段开始前先规划，避免返工
+12. **每轮验证**：每步修改后用 `snapshot_layout` + `batch_get` + 截图验证效果
+13. **渐进交付**：不要一次性完成所有设计再给用户看，分阶段逐步确认

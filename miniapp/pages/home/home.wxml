@@ -1,9 +1,9 @@
 <view class="home-page">
-  <!-- ===== StatusBar: 固定在顶部，高度动态覆盖顶部安全区 ===== -->
+  <!-- ===== StatusBar: 固定在顶部，高度动态覆盖系统状态栏 ===== -->
   <view class="status-bar" style="height: {{safeTop}}rpx;"></view>
 
-  <!-- ===== 内容区: margin-top 避开安全区，position:relative 作绝对定位容器 ===== -->
-  <view class="home-content" style="margin-top: {{safeTop}}rpx;">
+  <!-- ===== 内容区: 偏移超出设计稿状态栏的部分，position:relative 作绝对定位容器 ===== -->
+  <view class="home-content" style="margin-top: {{safeOffset}}rpx;">
 
   <!-- ===== 用户信息行 y=51~94 ===== -->
   <view class="avatar">
@@ -23,8 +23,8 @@
   <!-- ===== 续学卡片 y=130, w=335, h=108, r=[15,25,20,10] ===== -->
   <view class="resume-card" bindtap="onContinueLearn">
     <text class="resume-label">今日续学</text>
-    <text class="resume-title">{{continueTitle || 'HTML基础'}}</text>
-    <text class="resume-progress" wx:if="{{continueDesc}}">{{continueDesc}}</text>
+    <text class="resume-title">{{continueTitle || 'HTML基础·第3章'}}</text>
+    <text class="resume-progress">{{continueDesc || '已学 12/24 节 · 预计 45 分钟'}}</text>
     <view class="resume-btn">
       <text class="resume-btn-text">继续学习</text>
     </view>

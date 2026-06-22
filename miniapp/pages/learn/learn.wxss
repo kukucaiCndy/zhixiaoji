@@ -1,295 +1,274 @@
+/* ============================================
+   Learn-L1 · V2.0 暖纸素描手绘风 — 1:1 精确复刻
+   设计稿：design.pen / Learn-L1 (xAXxE)
+   布局模式：layout:none 绝对定位
+   换算规则：1px = 2rpx
+   字体：Kalam(标题) + Patrick Hand(正文)
+   ============================================ */
+
+/* ===== 页面容器 375×812, bg=#FDFBF7, clip:true ===== */
 .learn-page {
+  width: 750rpx;
+  height: 1624rpx;
+  background-color: #FDFBF7;
   position: relative;
-  width: 100vw;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.bg-page {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.card-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.scroll-content {
-  flex: 1;
-  position: relative;
-  z-index: 1;
-}
-
-.scroll-inner {
-  position: relative;
-  padding: 0 48rpx;
-}
-
-.bottom-placeholder { height: 168rpx; }
-
-/* ===== Header ===== */
-.header {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 192rpx;
   overflow: hidden;
 }
 
-.header-bg {
-  position: absolute;
+.learn-content {
+  position: relative;
+  width: 100%;
+}
+
+/* ===== StatusBar w=375, h=44, y=0, bg=#FDFBF7 ===== */
+.status-bar {
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  width: 750rpx;
+  background-color: #FDFBF7;
+  z-index: 200;
 }
 
-.header-content {
-  position: relative;
-  z-index: 1;
-  padding: 54rpx 48rpx 0;
-  box-sizing: border-box;
-}
-
-.title {
-  font-family: 'Times New Roman', Georgia, serif;
+/* ===== 页面标题 "学习" x=16, y=54, Kalam Bold 24px, #2D2D2D ===== */
+.page-title {
+  position: absolute;
+  left: 32rpx;
+  top: 108rpx;
   font-size: 48rpx;
   font-weight: 700;
-  color: var(--color-text);
+  font-family: 'Kalam', Georgia, serif;
+  color: #2D2D2D;
 }
 
-.subtitle {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  color: var(--color-text-secondary);
-  margin-top: 12rpx;
+/* ===== 虚线分隔 y=96, 20个矩形 w=10 h=2 gap≈8px ===== */
+.dash-line {
+  position: absolute;
+  left: 32rpx;
+  top: 192rpx;
+  display: flex;
+  gap: 16rpx;
+}
+.dash {
+  width: 20rpx;
+  height: 4rpx;
+  background-color: #2D2D2D;
+  flex-shrink: 0;
 }
 
-/* ===== Weekly Card ===== */
-.weekly-card {
-  position: relative;
-  width: 100%;
-  height: 320rpx;
-  margin-top: 28rpx;
-  border-radius: 32rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+/* ===== 学习进度卡片 ===== */
+/* 阴影层 x=20, y=122, w=335, h=172, r=[15,25,20,10], fill=#2D2D2D */
+.prog-card-shadow {
+  position: absolute;
+  left: 40rpx;
+  top: 244rpx;
+  width: 670rpx;
+  height: 344rpx;
+  background-color: #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
 }
 
-.weekly-inner {
-  position: relative;
-  z-index: 1;
-  padding: 36rpx 40rpx;
-  height: 100%;
+/* 卡片主体 x=16, y=118, w=335, h=172, r=[15,25,20,10] */
+.prog-card {
+  position: absolute;
+  left: 32rpx;
+  top: 236rpx;
+  width: 670rpx;
+  height: 344rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 32rpx;
   box-sizing: border-box;
 }
 
-.weekly-title {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: 40rpx;
+/* 卡片标题 "我的学习进度" Patrick Hand 12px, #8D6E63 */
+.prog-title {
+  font-size: 24rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
+  color: #8D6E63;
 }
 
-.week-days {
+/* 进度行 gap:24, 横向排列 */
+.prog-row {
   display: flex;
-  justify-content: space-between;
+  flex-direction: row;
+  gap: 48rpx;
+  align-items: center;
 }
 
-.day-item {
+.prog-left, .prog-right {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+/* "68%" Kalam Bold 28px, #B5443A */
+.prog-pct {
+  font-size: 56rpx;
+  font-weight: 700;
+  font-family: 'Kalam', Georgia, serif;
+  color: #B5443A;
+}
+
+/* "总体完成率" Patrick Hand 10px, #8D6E63 */
+.prog-pct-label {
+  font-size: 20rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
+  color: #8D6E63;
+}
+
+/* "12 天" Kalam Bold 24px, #E6B566 */
+.streak-val {
+  font-size: 48rpx;
+  font-weight: 700;
+  font-family: 'Kalam', Georgia, serif;
+  color: #E6B566;
+}
+
+/* "连续学习" Patrick Hand 10px, #8D6E63 */
+.streak-label {
+  font-size: 20rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
+  color: #8D6E63;
+}
+
+/* 统计行 gap:16, fill_container */
+.stats-row {
+  display: flex;
+  flex-direction: row;
+  gap: 32rpx;
+  width: 100%;
+}
+
+.stat-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16rpx;
-  width: 64rpx;
+  gap: 4rpx;
+  width: 180rpx;
 }
 
-.day-dot {
-  width: 24rpx;
-  height: 24rpx;
-  border-radius: 50%;
-  background: var(--color-divider);
+/* 统计值 Kalam Bold 16px, #2D2D2D */
+.stat-val {
+  font-size: 32rpx;
+  font-weight: 700;
+  font-family: 'Kalam', Georgia, serif;
+  color: #2D2D2D;
 }
 
-.day-dot--active { background: var(--color-primary); }
-.day-dot--today { background: var(--color-accent); }
-
-.day-label {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 22rpx;
-  color: var(--color-text-secondary);
+/* 统计标签 Patrick Hand 10px, #8D6E63 */
+.stat-label {
+  font-size: 20rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
+  color: #8D6E63;
 }
 
-/* ===== Section Title ===== */
-.section-title {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-top: 16rpx;
-  margin-bottom: 16rpx;
-}
-
-/* ===== Course Card ===== */
-.course-card {
-  position: relative;
-  width: 100%;
-  height: 160rpx;
-  margin-bottom: 24rpx;
-  border-radius: 28rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.course-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  padding: 0 32rpx;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.course-icon {
-  width: 96rpx;
-  height: 96rpx;
-  border-radius: 24rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* 课程图标背景色（原内联 style 改为类名，支持主题切换）*/
-.course-icon--0 { background: var(--color-surface); }
-.course-icon--1 { background: var(--color-accent-light); }
-.course-icon--2 { background: var(--color-divider); }
-.course-icon--3 { background: var(--color-success); opacity: 0.15; }
-.course-icon--4 { background: var(--color-warning); opacity: 0.15; }
-
-.course-icon-img {
-  width: 48rpx;
-  height: 48rpx;
-}
-
-.course-info {
-  flex: 1;
-  margin-left: 24rpx;
-}
-
-.course-name {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.course-progress {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-secondary);
-  margin-top: 8rpx;
-}
-
-.course-percent {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--color-primary-light);
-  flex-shrink: 0;
-  margin-left: 16rpx;
-}
-
-/* ===== Browse Card ===== */
-.browse-card {
-  position: relative;
-  width: 100%;
-  height: 144rpx;
-  margin-top: 56rpx;
-  border-radius: 28rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.browse-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  padding: 0 32rpx;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.browse-icon {
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 20rpx;
-  background: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.browse-icon image {
-  width: 48rpx;
-  height: 48rpx;
-}
-
-.browse-info {
-  flex: 1;
-  margin-left: 24rpx;
-}
-
-.browse-title {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.browse-desc {
-  display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-secondary);
-  margin-top: 8rpx;
-}
-
-.browse-arrow {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 40rpx;
-  color: var(--color-text-secondary);
-  flex-shrink: 0;
-}
-
-/* ===== 装饰 ===== */
-.deco {
+/* ===== 知识分类标签 x=16, y=310, Kalam Bold 15px ===== */
+.cat-label {
   position: absolute;
-  pointer-events: none;
-  z-index: 2;
+  left: 32rpx;
+  top: 620rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: 'Kalam', Georgia, serif;
+  color: #2D2D2D;
 }
 
-.deco-wave   { top: 120rpx; right: 30rpx; width: 40rpx; height: 12rpx; }
-.deco-circle { top: 400rpx; left: 80rpx; width: 16rpx; height: 16rpx; }
-.deco-star   { top: 440rpx; right: 70rpx; width: 20rpx; height: 20rpx; }
-.deco-dot    { top: 1188rpx; left: 120rpx; width: 10rpx; height: 10rpx; }
+/* ===== 分类卡片 w=168, h=96, r=[10,15,12,8] ===== */
+/* 阴影层 偏移+3,+3 */
+.cat-card-shadow {
+  position: absolute;
+  width: 336rpx;
+  height: 192rpx;
+  background-color: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+}
+
+/* 卡片主体 padding:12, gap:6, layout:vertical */
+.cat-card {
+  position: absolute;
+  width: 336rpx;
+  height: 192rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.cat-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+}
+
+/* 图标容器 w=28, h=28, r=8 */
+.cat-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 图标 w=16, h=16 */
+.cat-icon-img {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 分类名称 Kalam Bold 13px, #2D2D2D */
+.cat-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: 'Kalam', Georgia, serif;
+  color: #2D2D2D;
+}
+
+/* 进度文字 Patrick Hand 11px, #8D6E63 */
+.cat-progress {
+  font-size: 22rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
+  color: #8D6E63;
+}
+.cat-new {
+  color: #8D6E63;
+}
+
+/* 进度条背景 w=144, h=5, r=3, #F0E6D8 */
+.cat-bar-bg {
+  width: 288rpx;
+  height: 10rpx;
+  background-color: #F0E6D8;
+  border-radius: 6rpx;
+}
+
+/* 进度条填充 h=5, r=3 */
+.cat-bar-fill {
+  height: 100%;
+  border-radius: 6rpx;
+}
+
+/* 开始按钮 "点击开始 →" Patrick Hand 10px, #B5443A */
+.cat-start {
+  font-size: 20rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', cursive;
+  color: #B5443A;
+}
+
+/* ===== 底部占位 (TabBar y=728, 总高需覆盖) ===== */
+.page-spacer {
+  width: 750rpx;
+  height: 1624rpx;
+  flex-shrink: 0;
+}
