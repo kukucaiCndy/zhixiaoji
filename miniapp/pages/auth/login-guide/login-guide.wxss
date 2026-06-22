@@ -1,157 +1,157 @@
+/* ============================================
+   LoginGuide-L1 · V2.0 暖纸素描手绘风
+   设计稿：design.pen / LoginGuide-L1 (EQu4m)
+   坐标：1px = 2rpx (375px 设计宽度)
+   ============================================ */
+
 .login-page {
   position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-}
-
-.bg-page {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  background-color: #FDFBF7;
 }
 
 /* ===== Hero 卡片 ===== */
+.hero-shadow {
+  position: absolute;
+  left: 40rpx;
+  top: 208rpx;
+  width: 686rpx;
+  height: 360rpx;
+  background-color: #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
+}
+
 .hero-card {
   position: absolute;
-  left: 48rpx;
+  left: 32rpx;
   top: 200rpx;
-  width: 654rpx;
-  height: 480rpx;
-  border-radius: 40rpx;
-  overflow: hidden;
-}
-
-.bg-hero {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
+  width: 686rpx;
+  height: 360rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  gap: 24rpx;
+  box-sizing: border-box;
 }
 
-.hero-logo {
-  width: 96rpx;
-  height: 96rpx;
-  margin-bottom: 24rpx;
+.hero-icon-cont {
+  width: 112rpx;
+  height: 112rpx;
+  background-color: #B5443A;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-icon {
+  width: 56rpx;
+  height: 56rpx;
 }
 
 .hero-title {
-  font-family: 'Times New Roman', Georgia, serif;
-  font-size: 56rpx;
+  font-size: 60rpx;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #2D2D2D;
   line-height: 1.3;
 }
 
 .hero-subtitle {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 28rpx;
-  font-weight: normal;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 12rpx;
+  color: #8D6E63;
+  line-height: 1.3;
 }
 
-/* ===== 功能特性 ===== */
-.feature-list {
+/* ===== 功能特性卡片 ===== */
+.feature-shadow {
   position: absolute;
-  left: 48rpx;
-  top: 760rpx;
-  width: 654rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 24rpx;
+  left: 38rpx;
+  width: 686rpx;
+  height: 152rpx;
+  background-color: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
 }
 
 .feature-card {
-  position: relative;
-  width: 654rpx;
-  height: 144rpx;
-  border-radius: 24rpx;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding: 32rpx;
-  box-sizing: border-box;
-  box-shadow: var(--shadow-sm);
-}
-
-.feature-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  left: 32rpx;
+  width: 686rpx;
+  height: 152rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
 }
 
-.feature-icon {
-  position: relative;
-  z-index: 1;
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 20rpx;
+.feature-icon-cont {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-right: 32rpx;
 }
 
-.feature-icon image {
-  width: 48rpx;
-  height: 48rpx;
-}
+.feature-icon-1 { background-color: #9BB89C; }
+.feature-icon-2 { background-color: #E6B566; }
+.feature-icon-3 { background-color: #A8C4D8; }
 
-.feature-icon-1 { background: var(--color-surface); }
-.feature-icon-2 { background: var(--color-accent-light); }
-.feature-icon-3 { background: var(--color-divider); }
+.feature-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
 
 .feature-text {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 8rpx;
+  flex: 1;
 }
 
-.feature-text text:first-child {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-text);
+.feature-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2D2D2D;
   line-height: 1.4;
 }
 
-.feature-text text:last-child {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: normal;
-  color: var(--color-text-secondary);
+.feature-desc {
+  font-size: 24rpx;
+  color: #8D6E63;
   line-height: 1.4;
 }
 
-/* ===== 登录按钮 ===== */
+/* ===== 微信登录按钮 ===== */
+.login-btn-shadow {
+  position: absolute;
+  left: 40rpx;
+  top: 1200rpx;
+  width: 686rpx;
+  height: 92rpx;
+  background-color: #2D2D2D;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
+}
+
 .login-btn {
   position: absolute;
-  left: 48rpx;
-  top: 1360rpx;
-  width: 654rpx;
-  height: 96rpx;
-  background: var(--color-primary);
-  border-radius: 24rpx;
+  left: 32rpx;
+  top: 1192rpx;
+  width: 686rpx;
+  height: 92rpx;
+  background-color: #B5443A;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,9 +167,8 @@
 }
 
 .login-btn text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 30rpx;
-  font-weight: 600;
+  font-weight: 700;
   color: #FFFFFF;
   line-height: 1;
 }
@@ -177,36 +176,38 @@
 /* ===== 游客按钮 ===== */
 .guest-btn {
   position: absolute;
-  left: 48rpx;
-  top: 1476rpx;
-  width: 654rpx;
-  height: 80rpx;
+  left: 32rpx;
+  top: 1316rpx;
+  width: 686rpx;
+  height: 72rpx;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .guest-btn text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: normal;
-  color: var(--color-text-secondary);
+  font-size: 26rpx;
+  color: #8D6E63;
 }
 
 /* ===== 协议文本 ===== */
 .terms-text {
   position: absolute;
-  left: 96rpx;
-  top: 1570rpx;
-  width: 560rpx;
-  text-align: center;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  font-weight: normal;
-  color: var(--color-text-secondary);
+  left: 32rpx;
+  top: 1420rpx;
+  width: 686rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+}
+
+.terms-text text {
+  font-size: 22rpx;
+  color: #8D6E63;
   line-height: 1.4;
 }
 
 .terms-link {
-  color: var(--color-primary);
+  color: #B5443A !important;
 }
