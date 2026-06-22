@@ -1,4 +1,5 @@
 var STORAGE_KEYS = require('../../utils/constants').STORAGE_KEYS;
+var storage = require('../../utils/storage');
 var theme = require('../../utils/theme');
 
 Page({
@@ -40,7 +41,14 @@ Page({
     var guideShown = false;
     try { guideShown = wx.getStorageSync(STORAGE_KEYS.GUIDE_SHOWN); } catch (e) {}
     if (guideShown) {
-      wx.reLaunch({ url: '/pages/home/home' });
+      // 引导已完成，检查 token 是否有效（E）
+      var token = storage.getToken();
+      if (token) {
+        wx.reLaunch({ url: '/pages/home/home' });
+      } else {
+        // token 失效，需重新登录
+        wx.reLaunch({ url: '/pages/auth/login-guide/login-guide' });
+      }
     } else {
       wx.reLaunch({ url: '/pages/auth/login-guide/login-guide' });
     }

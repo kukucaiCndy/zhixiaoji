@@ -1,0 +1,21 @@
+<view class="agreement-page" data-theme="{{theme}}">
+  <scroll-view class="scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="container">
+      <text class="title">{{title}}</text>
+      <text class="update-date">最后更新：{{updateDate}}</text>
+
+      <view class="intro">
+        <text>{{intro}}</text>
+      </view>
+
+      <view class="section" wx:for="{{sections}}" wx:key="index">
+        <text class="section-title">{{item.title}}</text>
+        <text class="section-body">{{item.body}}</text>
+      </view>
+
+      <view class="footer">
+        <text>本文档为占位版本，最终内容以法务审核通过的正式文本为准。</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

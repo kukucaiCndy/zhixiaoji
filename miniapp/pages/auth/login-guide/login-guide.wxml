@@ -47,7 +47,7 @@
   </view>
 
   <!-- 微信登录按钮 -->
-  <button class="login-btn {{logging ? 'login-btn--loading' : ''}}" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+  <button class="login-btn {{logging ? 'login-btn--loading' : ''}}" bindtap="onWxLogin">
     <text wx:if="{{!logging}}">微信一键登录</text>
     <text wx:else>登录中...</text>
   </button>
@@ -63,43 +63,5 @@
     <text class="terms-link" bindtap="onTapAgreement">《用户协议》</text>
     <text>和</text>
     <text class="terms-link" bindtap="onTapPrivacy">《隐私政策》</text>
-  </view>
-
-  <!-- 授权弹窗 -->
-  <view wx:if="{{showAuthModal}}" class="auth-modal">
-    <view class="auth-mask" bindtap="onCloseAuth"></view>
-    <view class="auth-content">
-      <view class="auth-header">
-        <text class="auth-title">完善个人信息</text>
-        <text class="auth-subtitle">授权获取微信头像和昵称</text>
-      </view>
-      <view class="avatar-wrap">
-        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onAvatarChange">
-          <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"/>
-          <view wx:else class="avatar-placeholder">
-            <image class="avatar-placeholder-icon" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-            <text>点击选择头像</text>
-          </view>
-        </button>
-      </view>
-      <view class="nickname-wrap">
-        <text class="nickname-label">昵称</text>
-        <input
-          type="nickname"
-          class="nickname-input"
-          placeholder="请输入昵称"
-          value="{{nickname}}"
-          bindinput="onNicknameInput"
-        />
-      </view>
-      <view class="auth-btns">
-        <view class="confirm-btn {{canConfirm ? 'active' : ''}}" bindtap="onConfirmAuth">
-          <text>确认</text>
-        </view>
-        <view class="skip-btn" bindtap="onSkipAuth">
-          <text>跳过</text>
-        </view>
-      </view>
-    </view>
   </view>
 </view>
