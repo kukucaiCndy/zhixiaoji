@@ -110,10 +110,10 @@ async function getCurrentUser() {
 
 /**
  * 更新用户信息
+ * SDK 0.15.0+: updateProfile 新增 name 参数（第 8 位）
  */
 async function updateUser(userId, data) {
   try {
-    // SDK 0.14.0+ updateProfile 改为展开参数
     const result = await auth.updateProfile(
       userId,
       data.nickname,
@@ -121,7 +121,8 @@ async function updateUser(userId, data) {
       data.address,
       data.bio,
       data.gender,
-      data.birthday
+      data.birthday,
+      data.name
     );
 
     if (result.code === 0) {
@@ -173,19 +174,18 @@ async function checkLoginStatus() {
 /**
  * 上传头像
  * @param {string} filePath - 图片临时路径
- * @param {string} userId - 用户 ID
+ * SDK 0.15.0+: uploadAvatar 不再需要 userId，通过 Token 自动识别用户
  */
-async function uploadAvatar(filePath, userId) {
+async function uploadAvatar(filePath) {
   try {
     console.log('[Upload Avatar] 开始上传:', filePath);
-    // SDK 0.14.0+ 提供 uploadAvatar 便捷方法，返回 UploadResponse { fileUrl }
-    const result = await auth.uploadAvatar(filePath, userId);
+    const result = await auth.uploadAvatar(filePath);
     console.log('[Upload Avatar] 上传响应:', result);
 
     if (result.code === 0 && result.data) {
       var userInfo = storage.getSync(STORAGE_KEYS.USER_INFO);
       if (userInfo) {
-        userInfo.avatarUrl = normalizeAvatarUrl(result.data.fileUrl);
+        userInfo.avatarUrl = normalizeAvatarUrl(result.data.url);
         storage.setSync(STORAGE_KEYS.USER_INFO, userInfo);
       }
       return {

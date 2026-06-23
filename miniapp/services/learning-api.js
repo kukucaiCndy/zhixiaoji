@@ -52,9 +52,65 @@ function getStats() {
   });
 }
 
+/**
+ * 收藏/取消收藏小结
+ * @param {string} lessonId - 小结 ID
+ * SDK: learning.toggleBookmark(lessonId)
+ * 返回: { bookmarked: boolean }
+ */
+function toggleBookmark(lessonId) {
+  return learning.toggleBookmark(lessonId).then(function (res) {
+    if (res.code === 0 && res.data) return res.data;
+    throw new Error('Invalid response: ' + JSON.stringify(res));
+  });
+}
+
+/**
+ * 获取收藏列表（分页）
+ * @param {object} [params] - 查询参数 { page?, pageSize? }
+ * SDK: learning.listBookmarks(params)
+ * 返回: BookmarkListData { items, total, page, pageSize }
+ */
+function listBookmarks(params) {
+  return learning.listBookmarks(params).then(function (res) {
+    if (res.code === 0 && res.data) return res.data;
+    throw new Error('Invalid response: ' + JSON.stringify(res));
+  });
+}
+
+/**
+ * 获取学习日历（按月查看）
+ * @param {string} month - 月份 (YYYY-MM)
+ * SDK: learning.getCalendar(month)
+ * 返回: CalendarDay[]
+ */
+function getCalendar(month) {
+  return learning.getCalendar(month).then(function (res) {
+    if (res.code === 0 && res.data) return res.data;
+    throw new Error('Invalid response: ' + JSON.stringify(res));
+  });
+}
+
+/**
+ * 获取学习路径
+ * @param {string} pathType - 路径类型: 'quick' | 'interest' | 'weakness'
+ * SDK: learning.getLearningPath(pathType)
+ * 返回: PathLessonItem[]
+ */
+function getLearningPath(pathType) {
+  return learning.getLearningPath(pathType).then(function (res) {
+    if (res.code === 0 && res.data) return res.data;
+    throw new Error('Invalid response: ' + JSON.stringify(res));
+  });
+}
+
 module.exports = {
   markLearned: markLearned,
   getProgress: getProgress,
   getContinueLearning: getContinueLearning,
-  getStats: getStats
+  getStats: getStats,
+  toggleBookmark: toggleBookmark,
+  listBookmarks: listBookmarks,
+  getCalendar: getCalendar,
+  getLearningPath: getLearningPath
 };

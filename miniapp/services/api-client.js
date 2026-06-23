@@ -3,7 +3,7 @@
  * 使用 @zhixiaoji/api-sdk-wechat 创建微信小程序专用客户端
  * 需先在开发者工具中执行: 工具 → 构建 npm
  *
- * SDK v0.14.1 使用 host 参数指向 core-service（12302），
+ * SDK v0.15.0 使用 host 参数指向 core-service（12302），
  * 所有 API 请求统一由 core-service 代理转发到对应微服务。
  */
 
