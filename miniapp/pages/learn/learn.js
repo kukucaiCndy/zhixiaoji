@@ -1,6 +1,11 @@
-var monkApi = require('../../services/monk-api');
+var knowledgeApi = require('../../services/knowledge-api');
+var learningApi = require('../../services/learning-api');
+var iconHelper = require('../../utils/icon-helper');
 
-// 设计稿 6 张分类卡片默认数据（对齐 design.pen / Learn-L1）
+// 分类卡片图标背景色（按索引轮换）
+var CAT_BG_COLORS = ['#B5443A', '#E6B566', '#9BB89C', '#A8C4D8', '#B5443A', '#E6B566'];
+
+// 分类卡片默认兜底数据
 var DEFAULT_CATEGORIES = [
   { id: 'cat_01', name: '计算机基础', icon: 'house',     color: '#B5443A', started: true,  progress: 3, total: 5, percent: 60 },
   { id: 'cat_02', name: '编程入门',   icon: 'book-open', color: '#E6B566', started: true,  progress: 2, total: 6, percent: 33 },
@@ -42,47 +47,57 @@ Page({
     this.loadData();
   },
 
-  // 加载学习页数据 — 异步更新（可选，默认已渲染设计稿数据）
+  // 加载学习页数据 — 真实 SDK API
   loadData: function () {
     var self = this;
 
-    // 1. 学习进度卡片数据（异步刷新）
-    monkApi.learn.getStats().then(function (res) {
-      if (res && res.code === 0 && res.data) {
-        var s = res.data;
+    // 1. 学习统计 — 使用 learningApi.getStats() + knowledgeApi.getStudyStats()
+    learningApi.getStats().then(function (stats) {
+      if (stats) {
         self.setData({
-          overallPct: s.overallPct,
-          streakDays: s.streakDays,
-          pendingCount: s.pendingCount,
-          masteredCount: s.masteredCount,
-          accuracy: s.accuracy
+          streakDays: stats.streakDays || 0,
+          accuracy: Math.round((stats.quizAccuracy || 0) * 100)
         });
       }
     }).catch(function (err) {
       console.error('[Learn] loadStats failed:', err);
     });
 
-    // 2. 知识分类卡片数据（异步刷新，失败时保持默认数据不变）
-    monkApi.learn.listCategories().then(function (res) {
-      if (res && res.code === 0 && res.data && Array.isArray(res.data)) {
-        var categories = res.data.map(function (cat, i) {
+    knowledgeApi.getStudyStats().then(function (stats) {
+      if (stats) {
+        self.setData({
+          pendingCount: stats.toLearn || 0,
+          masteredCount: stats.mastered || 0
+        });
+        var total = (stats.toLearn || 0) + (stats.mastered || 0) + (stats.toReview || 0);
+        var overallPct = total > 0 ? Math.round((stats.mastered || 0) / total * 100) : 0;
+        self.setData({ overallPct: overallPct });
+      }
+    }).catch(function (err) {
+      console.error('[Learn] loadStudyStats failed:', err);
+    });
+
+    // 2. 知识分类卡片 — 使用 knowledgeApi.listCategories()
+    knowledgeApi.listCategories().then(function (categories) {
+      if (categories && categories.length > 0) {
+        var cats = categories.map(function (cat, i) {
           var pos = self._calcCatPosition(i);
           return {
-            id: cat.id || ('cat_' + String(i).padStart(2, '0')),
+            id: cat.id,
             name: cat.name,
-            icon: cat.icon,
-            color: cat.color,
-            started: cat.started,
-            progress: cat.progress,
-            total: cat.total,
-            percent: cat.percent,
+            icon: cat.icon || 'book-open',
+            color: CAT_BG_COLORS[i % CAT_BG_COLORS.length],
+            started: cat.status === 'visible',
+            progress: 0,
+            total: 0,
+            percent: 0,
             _cardLeft: pos.cardLeft,
             _cardTop: pos.cardTop,
             _shadowLeft: pos.shadowLeft,
             _shadowTop: pos.shadowTop
           };
         });
-        self.setData({ categories: categories });
+        self.setData({ categories: cats });
       }
     }).catch(function (err) {
       console.error('[Learn] loadCategories failed:', err);
@@ -133,7 +148,7 @@ Page({
     var name = e.currentTarget.dataset.name || '';
     if (id) {
       wx.navigateTo({
-        url: '/pages/learn/categories/categories?id=' + id
+        url: '/pages/learn/category-detail/category-detail?id=' + id
           + '&name=' + encodeURIComponent(name)
       });
     } else {
