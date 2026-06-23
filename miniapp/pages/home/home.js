@@ -199,7 +199,7 @@ Page({
     var subjectId = this.data.continueSubjectId;
     if (subjectId) {
       wx.navigateTo({
-        url: '/pages/learn/knowledge-chapters/knowledge-chapters?id=' + subjectId
+        url: '/pages/learn/subject-detail/subject-detail?id=' + subjectId
           + '&title=' + encodeURIComponent(this.data.continueTitle)
       });
     } else {
@@ -238,12 +238,13 @@ Page({
   onRecommendTap(e) {
     var item = e.currentTarget.dataset.item;
     if (!item) return;
-    // 推荐的 item 可能包含 subjectId 或直接是 subject 数据
-    var subjectId = item.subjectId || item.id;
+    // 推荐项 RecommendationItem: { id, title, icon, description, type, targetId }
+    // targetId 指向具体的科目(Subject) ID
+    var subjectId = item.targetId || item.subjectId || item.id;
     var title = item.title || '';
     if (!subjectId) return;
     wx.navigateTo({
-      url: '/pages/learn/knowledge-chapters/knowledge-chapters?id=' + subjectId
+      url: '/pages/learn/subject-detail/subject-detail?id=' + subjectId
         + '&title=' + encodeURIComponent(title)
     });
   },
