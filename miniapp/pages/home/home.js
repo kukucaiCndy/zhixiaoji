@@ -88,7 +88,13 @@ Page({
       if (progress && progress.length > 0) {
         var totalPercent = 0;
         for (var i = 0; i < progress.length; i++) {
-          totalPercent += (progress[i].percent || 0);
+          // SDK StudyProgressItem: { categoryId, categoryName, totalLessons, completedLessons }
+          // 前端计算百分比
+          var item = progress[i];
+          var pct = item.totalLessons > 0
+            ? Math.round(item.completedLessons / item.totalLessons * 100)
+            : 0;
+          totalPercent += pct;
         }
         overallPercent = Math.round(totalPercent / progress.length);
       }
