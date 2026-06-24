@@ -246,7 +246,8 @@ Page({
     this.setData({
       username: user.nickname || '',
       avatarUrl: user.avatarUrl || '',
-      points: user.points || 0
+      points: user.points || 0,
+      userLevel: user.level || this.data.userLevel
     });
   },
 
