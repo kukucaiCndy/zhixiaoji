@@ -6,6 +6,16 @@ var theme = require('../../utils/theme');
 // 直接引用 SDK 模块（level/review 无封装层）
 var { level, review } = require('../../services/api-client');
 
+// 等级数字 → 头衔映射
+var LEVEL_TITLES = {
+  1: '入门学习者', 2: '基础探索者', 3: '逻辑思考者',
+  4: '知识达人', 5: '编程能手', 6: '技术大师', 7: '智慧导师'
+};
+function buildLevelTitle(levelNum) {
+  var t = LEVEL_TITLES[levelNum] || '';
+  return t ? 'Lv.' + levelNum + ' ' + t : 'Lv.' + levelNum;
+}
+
 Page({
   data: {
     theme: 'light',
@@ -165,13 +175,17 @@ Page({
     // 等级信息
     level.getMyLevel().then(function (res) {
       if (res.code === 0 && res.data) {
+        var lv = res.data.level || res.data.currentLevel || self.data.userLevel;
+        var title = res.data.title || res.data.levelName || buildLevelTitle(lv);
         self.setData({
-          userLevel: res.data.level || res.data.currentLevel || 3,
-          userTitle: res.data.title || res.data.levelName || ''
+          userLevel: lv,
+          userTitle: title
         });
       }
     }).catch(function (err) {
       console.error('[Home] Failed to load level:', err);
+      // 兜底：用 profile 中的 level 拼接
+      self.setData({ userTitle: buildLevelTitle(self.data.userLevel) });
     });
 
     // 待复习数
