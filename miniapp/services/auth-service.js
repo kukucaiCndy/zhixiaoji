@@ -183,9 +183,11 @@ async function uploadAvatar(filePath) {
     console.log('[Upload Avatar] 上传响应:', result);
 
     if (result.code === 0 && result.data) {
+      // SDK 类型声明为 fileUrl，兼容后端实际可能返回 url 的情况
+      var avatarUrl = result.data.fileUrl || result.data.url;
       var userInfo = storage.getSync(STORAGE_KEYS.USER_INFO);
       if (userInfo) {
-        userInfo.avatarUrl = normalizeAvatarUrl(result.data.url);
+        userInfo.avatarUrl = normalizeAvatarUrl(avatarUrl);
         storage.setSync(STORAGE_KEYS.USER_INFO, userInfo);
       }
       return {
