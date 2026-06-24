@@ -1,200 +1,410 @@
+/* ===== Page ===== */
 .rank-page {
   position: relative;
   min-height: 100vh;
+  background: #FDFBF7;
   display: flex;
   flex-direction: column;
+  padding-bottom: 192rpx;
 }
 
-.bg-page {
-  position: absolute;
-  top: 0;
-  left: 0;
+/* ===== Dashed Separator ===== */
+.dash-sep {
   width: 100%;
-  height: 100%;
-  z-index: 0;
+  height: 4rpx;
+  margin-top: 24rpx;
+  background-image: repeating-linear-gradient(
+    to right,
+    #D0C8BF 0rpx,
+    #D0C8BF 20rpx,
+    transparent 20rpx,
+    transparent 36rpx
+  );
 }
 
-.rank-item-bg, .top-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+/* ===== Category Tab Bar ===== */
+.cat-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12rpx;
+  margin: 40rpx auto 0;
+  width: 686rpx;
+  height: 64rpx;
 }
 
-/* ===== Top 3 ===== */
-.top3 {
-  position: relative;
-  z-index: 1;
+.cat-item {
+  width: 126rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx 8rpx 28rpx 8rpx;
+  border: 3rpx solid #2D2D2D;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.cat-item--active {
+  background: #B5443A;
+  border-color: #B5443A;
+}
+
+.cat-label {
+  font-family: "Kalam", cursive;
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #2D2D2D;
+}
+
+.cat-item--active .cat-label {
+  color: #FFFFFF;
+}
+
+/* ===== Period Row ===== */
+.period-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32rpx;
+  height: 40rpx;
+  margin-top: 24rpx;
+}
+
+.period-item {
+  font-family: "Kalam", cursive;
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #8D6E63;
+  padding: 0 8rpx;
+}
+
+.period-item--active {
+  color: #B5443A;
+}
+
+/* ===== Podium ===== */
+.podium {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 24rpx;
-  margin: 24rpx 48rpx;
-  height: 320rpx;
+  gap: 20rpx;
+  margin: 20rpx 48rpx 0;
+  height: 312rpx;
+  position: relative;
 }
 
-.top-item {
+.podium--empty {
+  height: 200rpx;
+}
+
+.podium-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-radius: 28rpx;
-  position: relative;
-}
-
-.top-2, .top-3 { width: 200rpx; height: 260rpx; overflow: hidden; }
-.top-2 { padding-top: 40rpx; }
-.top-3 { padding-top: 40rpx; }
-
-.top-1 {
   width: 200rpx;
-  height: 300rpx;
-  background: var(--color-primary);
-  border-radius: 28rpx;
-  padding-top: 48rpx;
 }
 
-.top-badge {
+.podium-col--gold {
+  width: 220rpx;
+}
+
+/* Podium cards */
+.podium-card {
+  width: 170rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 16rpx 12rpx;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  border: 4rpx solid #2D2D2D;
+  background: #FFFFFF;
+  position: relative;
+  z-index: 1;
+}
+
+.podium-card--gold {
+  width: 190rpx;
+  background: #FFF8E1;
+  border-color: #E6B566;
+}
+
+.podium-card--silver {
+  background: #F5F5F5;
+  border-color: #A8A8A8;
+}
+
+.podium-card--bronze {
+  background: #FFF1EB;
+  border-color: #C8956D;
+}
+
+.podium-card--empty {
+  justify-content: center;
+  min-height: 100rpx;
+}
+
+.podium-empty-text {
+  font-family: "Patrick Hand", cursive;
+  font-size: 22rpx;
+  color: #8D6E63;
+}
+
+/* Podium medals */
+.podium-medal {
   width: 56rpx;
   height: 56rpx;
-  border-radius: 28rpx;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin-bottom: 8rpx;
+  border: 3rpx solid #2D2D2D;
+}
+
+.podium-medal--gold {
+  background: #E6B566;
+}
+
+.podium-medal--silver {
+  background: #A8A8A8;
+}
+
+.podium-medal--bronze {
+  background: #C8956D;
+}
+
+.podium-medal-num {
+  font-family: "Kalam", cursive;
   font-size: 28rpx;
-  font-weight: 700;
-  position: absolute;
-  top: -20rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 1rpx 1rpx 0 #2D2D2D;
 }
 
-.top-badge--gold { background: #FFD700; color: var(--color-text); }
-.top-badge--silver { background: #C0C0C0; color: var(--color-text); }
-.top-badge--bronze { background: #CD7F32; color: #FFFFFF; }
-
-.top-avatar {
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 40rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-
-.top-avatar image { width: 48rpx; height: 48rpx; }
-.top-avatar--1 { background: rgba(255, 255, 255, 0.19); }
-.top-avatar--2 { background: var(--color-surface); }
-.top-avatar--3 { background: var(--color-surface); }
-
-.top-name {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-top: 16rpx;
-  position: relative;
-  z-index: 1;
-}
-
-.top-name--1 { color: #FFFFFF; }
-
-.top-score {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* Podium name & score */
+.podium-name {
+  font-family: "Patrick Hand", cursive;
   font-size: 24rpx;
-  font-weight: 500;
-  color: var(--color-warning);
-  margin-top: 8rpx;
-  position: relative;
-  z-index: 1;
-}
-
-.top-score--1 { color: var(--color-accent); }
-
-/* ===== Section Title ===== */
-.section-title {
-  position: relative;
-  z-index: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin: 8rpx 48rpx 16rpx;
-}
-
-/* ===== Rank List ===== */
-.rank-scroll {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  padding: 0 48rpx;
-}
-
-.bottom-placeholder { height: 40rpx; }
-
-.rank-item {
-  position: relative;
-  border-radius: 24rpx;
-  overflow: hidden;
-  margin-bottom: 16rpx;
-  box-shadow: var(--shadow-sm);
-}
-
-.rank-item--me {
-  background: var(--color-primary);
-}
-
-.rank-item-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  padding: 24rpx 32rpx;
-  gap: 24rpx;
-}
-
-.rank-pos {
-  width: 40rpx;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--color-text-secondary);
+  color: #2D2D2D;
   text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  margin-top: 4rpx;
 }
 
-.rank-item--me .rank-pos { color: var(--color-accent); }
+.podium-name--gold {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #B5443A;
+}
 
-.rank-avatar {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 32rpx;
-  background: var(--color-surface);
+.podium-score {
+  font-family: "Kalam", cursive;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #8D6E63;
+  margin-top: 4rpx;
+}
+
+.podium-score--gold {
+  font-size: 30rpx;
+  color: #E6B566;
+}
+
+/* Podium platforms */
+.podium-platform {
+  width: 100%;
+  border-radius: 12rpx 12rpx 0 0;
+  border: 4rpx solid #2D2D2D;
+  border-bottom: none;
+  position: relative;
+  z-index: 0;
+}
+
+.podium-platform--gold {
+  height: 120rpx;
+  background: #E6B566;
+}
+
+.podium-platform--silver {
+  height: 80rpx;
+  background: #A8A8A8;
+}
+
+.podium-platform--bronze {
+  height: 56rpx;
+  background: #C8956D;
+}
+
+/* ===== Rank Scroll ===== */
+.rank-scroll {
+  flex: 1;
+  padding: 0 32rpx;
+  margin-top: 16rpx;
+}
+
+/* ===== Rank Card ===== */
+.rank-card-wrap {
+  position: relative;
+  margin-bottom: 28rpx;
+  height: 96rpx;
+}
+
+.rank-card-shadow {
+  position: absolute;
+  top: 4rpx;
+  left: 6rpx;
+  width: 674rpx;
+  height: 96rpx;
+  background: #2D2D2D;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  z-index: 0;
+}
+
+.rank-card-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 674rpx;
+  height: 96rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  border: 4rpx solid #2D2D2D;
   display: flex;
   align-items: center;
-  justify-content: center;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.rank-num {
+  font-family: "Kalam", cursive;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #2D2D2D;
+  width: 80rpx;
+  text-align: center;
   flex-shrink: 0;
 }
 
-.rank-item--me .rank-avatar { background: rgba(255, 255, 255, 0.19); }
-
-.rank-avatar image { width: 32rpx; height: 32rpx; }
-
 .rank-name {
   flex: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: 500;
-  color: var(--color-text);
+  font-family: "Patrick Hand", cursive;
+  font-size: 26rpx;
+  color: #2D2D2D;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 16rpx;
 }
-
-.rank-item--me .rank-name { color: #FFFFFF; }
 
 .rank-score {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Kalam", cursive;
   font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-warning);
+  font-weight: bold;
+  color: #B5443A;
+  flex-shrink: 0;
+  margin-left: 16rpx;
 }
 
-.rank-item--me .rank-score { color: var(--color-accent); }
+/* ===== Bottom spacer ===== */
+.bottom-space {
+  height: 40rpx;
+}
+
+/* ===== Empty state ===== */
+.rank-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 0;
+}
+
+.rank-empty-text {
+  font-family: "Patrick Hand", cursive;
+  font-size: 26rpx;
+  color: #8D6E63;
+}
+
+/* ===== My Rank Card (fixed bottom) ===== */
+.my-rank-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 116rpx;
+  padding: 0 38rpx;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  z-index: 20;
+  background: #FDFBF7;
+}
+
+.my-rank-shadow {
+  position: absolute;
+  top: 16rpx;
+  left: 44rpx;
+  width: 674rpx;
+  height: 96rpx;
+  background: #B5443A;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  z-index: 0;
+}
+
+.my-rank-body {
+  position: absolute;
+  top: 12rpx;
+  left: 38rpx;
+  width: 674rpx;
+  height: 96rpx;
+  background: #FFF9C4;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  border: 4rpx solid #B5443A;
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.my-rank-label {
+  font-family: "Patrick Hand", cursive;
+  font-size: 24rpx;
+  color: #8D6E63;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.my-rank-num {
+  font-family: "Kalam", cursive;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #B5443A;
+  width: 100rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.my-rank-name {
+  flex: 1;
+  font-family: "Patrick Hand", cursive;
+  font-size: 26rpx;
+  color: #2D2D2D;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 16rpx;
+}
+
+.my-rank-score {
+  font-family: "Kalam", cursive;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #B5443A;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}

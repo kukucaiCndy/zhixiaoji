@@ -1,60 +1,121 @@
 <view class="rank-page" data-theme="{{theme}}">
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
-
   <!-- Nav -->
   <nav-bar title="排行榜"></nav-bar>
 
-  <!-- Top 3 -->
-  <view class="top3">
-    <!-- 2nd Place -->
-    <view class="top-item top-2">
-      <image class="top-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-      <view class="top-badge top-badge--silver">2</view>
-      <view class="top-avatar top-avatar--2">
-        <image src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-      </view>
-      <text class="top-name">{{topList[1].name || '小明'}}</text>
-      <text class="top-score">{{topList[1].score || '1250'}}</text>
-    </view>
+  <!-- Dashed separator -->
+  <view class="dash-sep"></view>
 
-    <!-- 1st Place -->
-    <view class="top-item top-1">
-      <view class="top-badge top-badge--gold">1</view>
-      <view class="top-avatar top-avatar--1">
-        <image src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-      </view>
-      <text class="top-name top-name--1">{{topList[0].name || '学霸'}}</text>
-      <text class="top-score top-score--1">{{topList[0].score || '1580'}}</text>
-    </view>
-
-    <!-- 3rd Place -->
-    <view class="top-item top-3">
-      <image class="top-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-      <view class="top-badge top-badge--bronze">3</view>
-      <view class="top-avatar top-avatar--3">
-        <image src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-      </view>
-      <text class="top-name">{{topList[2].name || '小红'}}</text>
-      <text class="top-score">{{topList[2].score || '980'}}</text>
+  <!-- Category tabs -->
+  <view class="cat-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="cat-item {{currentTab === item.key ? 'cat-item--active' : ''}}"
+      data-tab="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      <text class="cat-label">{{item.label}}</text>
     </view>
   </view>
 
-  <!-- List title -->
-  <text class="section-title">完整排名</text>
+  <!-- Period row -->
+  <view class="period-row">
+    <text
+      wx:for="{{periods}}"
+      wx:key="key"
+      class="period-item {{currentPeriod === item.key ? 'period-item--active' : ''}}"
+      data-period="{{item.key}}"
+      bindtap="onPeriodChange"
+    >{{item.label}}</text>
+  </view>
 
-  <!-- Rank List -->
-  <scroll-view class="rank-scroll" scroll-y enhanced show-scrollbar="{{false}}">
-    <view class="rank-item {{item.isMe ? 'rank-item--me' : ''}}" wx:for="{{rankList}}" wx:key="id">
-      <image wx:if="{{!item.isMe}}" class="rank-item-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-      <view class="rank-item-inner">
-        <text class="rank-pos">{{item.pos}}</text>
-        <view class="rank-avatar">
-          <image src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
+  <!-- Top 3 Podium -->
+  <view class="podium" wx:if="{{topList.length > 0 && topList[0]}}">
+    <!-- 2nd Place -->
+    <view class="podium-col">
+      <view class="podium-card podium-card--silver">
+        <view class="podium-medal podium-medal--silver">
+          <text class="podium-medal-num">2</text>
         </view>
-        <text class="rank-name">{{item.name}}</text>
-        <text class="rank-score">{{item.score}}</text>
+        <text class="podium-name">{{topList[1] ? (topList[1].nickname || topList[1].userName || '——') : '——'}}</text>
+        <text class="podium-score">{{topList[1] ? (topList[1].score || topList[1].value || topList[1].points || '0') : '0'}}</text>
+      </view>
+      <view class="podium-platform podium-platform--silver"></view>
+    </view>
+
+    <!-- 1st Place -->
+    <view class="podium-col podium-col--gold">
+      <view class="podium-card podium-card--gold">
+        <view class="podium-medal podium-medal--gold">
+          <text class="podium-medal-num">1</text>
+        </view>
+        <text class="podium-name podium-name--gold">{{topList[0].nickname || topList[0].userName || '——'}}</text>
+        <text class="podium-score podium-score--gold">{{topList[0].score || topList[0].value || topList[0].points || '0'}}</text>
+      </view>
+      <view class="podium-platform podium-platform--gold"></view>
+    </view>
+
+    <!-- 3rd Place -->
+    <view class="podium-col">
+      <view class="podium-card podium-card--bronze">
+        <view class="podium-medal podium-medal--bronze">
+          <text class="podium-medal-num">3</text>
+        </view>
+        <text class="podium-name">{{topList[2] ? (topList[2].nickname || topList[2].userName || '——') : '——'}}</text>
+        <text class="podium-score">{{topList[2] ? (topList[2].score || topList[2].value || topList[2].points || '0') : '0'}}</text>
+      </view>
+      <view class="podium-platform podium-platform--bronze"></view>
+    </view>
+  </view>
+
+  <!-- Empty podium placeholder (when no data) -->
+  <view class="podium podium--empty" wx:elif="{{topList.length === 0 || !topList[0]}}">
+    <view class="podium-col">
+      <view class="podium-card podium-card--silver podium-card--empty">
+        <text class="podium-empty-text">虚位以待</text>
+      </view>
+      <view class="podium-platform podium-platform--silver"></view>
+    </view>
+    <view class="podium-col podium-col--gold">
+      <view class="podium-card podium-card--gold podium-card--empty">
+        <text class="podium-empty-text">虚位以待</text>
+      </view>
+      <view class="podium-platform podium-platform--gold"></view>
+    </view>
+    <view class="podium-col">
+      <view class="podium-card podium-card--bronze podium-card--empty">
+        <text class="podium-empty-text">虚位以待</text>
+      </view>
+      <view class="podium-platform podium-platform--bronze"></view>
+    </view>
+  </view>
+
+  <!-- Rank list -->
+  <scroll-view class="rank-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="rank-card-wrap" wx:for="{{rankList}}" wx:key="userId" wx:if="{{item}}">
+      <view class="rank-card-shadow"></view>
+      <view class="rank-card-body">
+        <text class="rank-num">{{item.rank !== undefined ? item.rank : (index + 4)}}</text>
+        <text class="rank-name">{{item.nickname || item.userName || '——'}}</text>
+        <text class="rank-score">{{item.score || item.value || item.points || '0'}}</text>
       </view>
     </view>
-    <view class="bottom-placeholder"></view>
+    <view class="bottom-space"></view>
   </scroll-view>
+
+  <!-- Empty list -->
+  <view class="rank-empty" wx:if="{{rankList.length === 0 && !loading}}">
+    <text class="rank-empty-text">暂无更多排名数据</text>
+  </view>
+
+  <!-- My rank card (fixed bottom) -->
+  <view class="my-rank-wrap" wx:if="{{myRank}}">
+    <view class="my-rank-shadow"></view>
+    <view class="my-rank-body">
+      <text class="my-rank-label">我的排名</text>
+      <text class="my-rank-num">#{{myRank.rank || '——'}}</text>
+      <text class="my-rank-name">{{myRank.nickname || myRank.userName || '——'}}</text>
+      <text class="my-rank-score">{{myRank.score || myRank.value || myRank.points || '0'}}</text>
+    </view>
+  </view>
 </view>

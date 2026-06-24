@@ -1,68 +1,107 @@
+var { leaderboard } = require('../../services/api-client');
 var theme = require('../../utils/theme');
+
+var TABS = [
+  { key: 'points', label: '积分' },
+  { key: 'streak', label: '打卡' },
+  { key: 'stationery', label: '文具' },
+  { key: 'accuracy', label: '正确率' },
+  { key: 'study_time', label: '时长' }
+];
+
+var PERIODS = [
+  { key: 'daily', label: '今日' },
+  { key: 'weekly', label: '本周' },
+  { key: 'monthly', label: '本月' },
+  { key: 'total', label: '总计' }
+];
 
 Page({
   data: {
     theme: 'light',
-    currentTab: 'score',
-    myRank: {
-      initial: 'J',
-      name: 'Jesse',
-      change: '较上周上升 3 名 ↑',
-      score: '1,280'
-    },
-    rankList: []
+    currentTab: 'points',
+    currentPeriod: 'weekly',
+    tabs: TABS,
+    periods: PERIODS,
+    topList: [],
+    rankList: [],
+    myRank: null,
+    loading: false
   },
 
-  onLoad() {
+  onLoad: function () {
     this.setData({ theme: theme.getEffectiveTheme() });
-    this.loadRankData('score');
+    this._loadData();
   },
 
-  onShow() {
+  onShow: function () {
     this.setData({ theme: theme.getEffectiveTheme() });
   },
 
-  onThemeChange(effective) {
+  onThemeChange: function (effective) {
     this.setData({ theme: effective });
   },
 
-  loadRankData(tab) {
-    var mockData = {
-      score: [
-        { id: 1, pos: 1, initial: 'M', avatarBg: '#4F46E5', name: 'Ming', badge: 'VIP', badgeBg: '#FFF4E5', badgeColor: '#F59E0B', meta: 'Lv.8 · 学习 68 天', score: '4,280', trend: 'up', trendIcon: '↑' },
-        { id: 2, pos: 2, initial: 'L', avatarBg: '#10B981', name: 'Lei', badge: 'Pro', badgeBg: '#EEF2FF', badgeColor: '#4F46E5', meta: 'Lv.7 · 学习 55 天', score: '3,650', trend: 'up', trendIcon: '↑' },
-        { id: 3, pos: 3, initial: 'W', avatarBg: '#F59E0B', name: 'Wei', meta: 'Lv.7 · 学习 52 天', score: '3,120', trend: 'flat', trendIcon: '—' },
-        { id: 4, pos: 4, initial: 'Z', avatarBg: '#06B6D4', name: 'Zhang', meta: 'Lv.6 · 学习 45 天', score: '2,860', trend: 'up', trendIcon: '↑' },
-        { id: 5, pos: 5, initial: 'Y', avatarBg: '#8B5CF6', name: 'Yang', meta: 'Lv.6 · 学习 42 天', score: '2,540', trend: 'down', trendIcon: '↓' },
-        { id: 6, pos: 6, initial: 'C', avatarBg: '#10B981', name: 'Chen', meta: 'Lv.5 · 学习 40 天', score: '2,240', trend: 'up', trendIcon: '↑' },
-        { id: 7, pos: 7, initial: 'H', avatarBg: '#EC4899', name: 'Huang', meta: 'Lv.5 · 学习 36 天', score: '1,960', trend: 'up', trendIcon: '↑' },
-        { id: 8, pos: 8, initial: 'S', avatarBg: '#F97316', name: 'Sun', meta: 'Lv.5 · 学习 33 天', score: '1,720', trend: 'down', trendIcon: '↓' },
-        { id: 9, pos: 9, initial: 'X', avatarBg: '#6366F1', name: 'Xu', meta: 'Lv.5 · 学习 30 天', score: '1,520', trend: 'flat', trendIcon: '—' },
-        { id: 10, pos: 10, initial: 'P', avatarBg: '#14B8A6', name: 'Peng', meta: 'Lv.5 · 学习 28 天', score: '1,340', trend: 'down', trendIcon: '↓' },
-        { id: 11, pos: 11, initial: 'G', avatarBg: '#A855F7', name: 'Guo', meta: 'Lv.5 · 学习 26 天', score: '1,200', trend: 'up', trendIcon: '↑' },
-        { id: 12, pos: 12, initial: 'J', avatarBg: '#4F46E5', name: 'Jesse（你）', meta: 'Lv.5 · 学习 24 天', score: '1,280', trend: 'up', trendIcon: '↑' }
-      ],
-      checkin: [],
-      accuracy: [],
-      favorite: [],
-      duration: []
-    };
-    this.setData({
-      rankList: mockData[tab] || []
+  onTabChange: function (e) {
+    var tab = e.currentTarget.dataset.tab;
+    if (tab === this.data.currentTab) return;
+    this.setData({ currentTab: tab });
+    this._loadData();
+  },
+
+  onPeriodChange: function (e) {
+    var period = e.currentTarget.dataset.period;
+    if (period === this.data.currentPeriod) return;
+    this.setData({ currentPeriod: period });
+    this._loadData();
+  },
+
+  _loadData: function () {
+    var self = this;
+    var type = this.data.currentTab;
+    var period = this.data.currentPeriod;
+
+    self.setData({ loading: true });
+
+    Promise.all([
+      leaderboard.getRanking(type, period, 20),
+      leaderboard.getMyRank(type, period)
+    ]).then(function (results) {
+      var rankRes = results[0];
+      var myRankRes = results[1];
+
+      var allItems = self._parseRankData(rankRes);
+      var topList = allItems.slice(0, 3);
+      while (topList.length < 3) {
+        topList.push(null);
+      }
+
+      var rankList = allItems.slice(3);
+
+      var myRank = null;
+      if (myRankRes && myRankRes.code === 0 && myRankRes.data) {
+        myRank = myRankRes.data;
+      }
+
+      self.setData({
+        topList: topList,
+        rankList: rankList,
+        myRank: myRank,
+        loading: false
+      });
+    }).catch(function (err) {
+      self.setData({ loading: false });
+      if (err && err.message && err.message.indexOf('auth') === -1) {
+        wx.showToast({ title: '加载失败', icon: 'none' });
+      }
     });
   },
 
-  onBack() {
-    wx.navigateBack();
-  },
-
-  onMyRank() {
-    wx.showToast({ title: '定位到你的排名', icon: 'none' });
-  },
-
-  onTabChange(e) {
-    var tab = e.currentTarget.dataset.tab;
-    this.setData({ currentTab: tab });
-    this.loadRankData(tab);
+  _parseRankData: function (res) {
+    if (!res || res.code !== 0 || !res.data) return [];
+    if (Array.isArray(res.data)) return res.data;
+    var rows = res.data.rows || res.data.items || res.data.list || res.data.entries;
+    if (Array.isArray(rows)) return rows;
+    return [];
   }
 });
