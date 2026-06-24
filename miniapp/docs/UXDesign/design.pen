@@ -859,7 +859,8 @@
                   "fill": "#5D4037",
                   "content": "已学 12/24 节课程 · 预计 45 分钟",
                   "fontFamily": "Patrick Hand",
-                  "fontSize": 13
+                  "fontSize": 13,
+                  "fontWeight": "normal"
                 }
               ]
             },
@@ -887,7 +888,8 @@
                   "fill": "#8D6E63",
                   "content": "今日待复习 3 个章节",
                   "fontFamily": "Patrick Hand",
-                  "fontSize": 11
+                  "fontSize": 11,
+                  "fontWeight": "normal"
                 }
               ]
             },
@@ -915,7 +917,8 @@
                   "fill": "#8D6E63",
                   "content": "Style: Warm Paper Sketch Hand-Drawn",
                   "fontFamily": "Patrick Hand",
-                  "fontSize": 10
+                  "fontSize": 10,
+                  "fontWeight": "normal"
                 }
               ]
             },
@@ -1848,7 +1851,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "./images/generated-1782134397358.png",
+                "url": "images/generated-1782134397358.png",
                 "mode": "fill"
               },
               "cornerRadius": [
@@ -1885,7 +1888,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "./images/generated-1782134528144.png",
+                "url": "images/generated-1782134528144.png",
                 "mode": "fill"
               },
               "cornerRadius": 8,
@@ -2195,7 +2198,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "./images/generated-1782134409838.png",
+                "url": "images/generated-1782134409838.png",
                 "mode": "fill"
               },
               "cornerRadius": 8,
@@ -2227,7 +2230,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "./images/generated-1782134414007.png",
+                "url": "images/generated-1782134414007.png",
                 "mode": "fill"
               },
               "cornerRadius": 8,
@@ -5711,6 +5714,7 @@
       "x": 4842,
       "y": 0,
       "name": "Profile-L1",
+      "reusable": true,
       "clip": true,
       "width": 375,
       "height": 812,
