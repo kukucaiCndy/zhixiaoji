@@ -3,6 +3,9 @@ var learningApi = require('../../services/learning-api');
 var taskService = require('../../services/task-service');
 var theme = require('../../utils/theme');
 
+// 直接引用 SDK 模块（level/review 无封装层）
+var { level, review } = require('../../services/api-client');
+
 Page({
   data: {
     theme: 'light',
@@ -10,6 +13,7 @@ Page({
     username: '',
     avatarUrl: '',
     points: 0,
+    userLevel: 3,
     loginDays: 12,
     userTitle: '逻辑思考者',
     maxPoints: 170,
@@ -87,19 +91,19 @@ Page({
       if (user) self.setUserInfo(user);
     });
 
+    // 知识统计
     knowledgeApi.getStudyStats().then(function (stats) {
       self.setData({ stats: stats });
     }).catch(function (err) {
       console.error('[Home] Failed to load stats:', err);
     });
 
+    // 学习进度
     knowledgeApi.getStudyProgress().then(function (progress) {
       var overallPercent = 0;
       if (progress && progress.length > 0) {
         var totalPercent = 0;
         for (var i = 0; i < progress.length; i++) {
-          // SDK StudyProgressItem: { categoryId, categoryName, totalLessons, completedLessons }
-          // 前端计算百分比
           var item = progress[i];
           var pct = item.totalLessons > 0
             ? Math.round(item.completedLessons / item.totalLessons * 100)
@@ -113,14 +117,21 @@ Page({
       console.error('[Home] Failed to load progress:', err);
     });
 
-    // 继续学习 — 使用 learning.getContinueLearning()
+    // 学习统计（连续天数）
+    learningApi.getStats().then(function (stats) {
+      if (stats && stats.streakDays != null) {
+        self.setData({ loginDays: stats.streakDays });
+      }
+    }).catch(function (err) {
+      console.error('[Home] Failed to load learning stats:', err);
+    });
+
+    // 继续学习
     learningApi.getContinueLearning().then(function (data) {
       var continueTitle = '';
       var continueDesc = '';
       var continueSubjectId = '';
       if (data) {
-        // TODO: API 对齐后字段补充 chapterOrder / chapterTitle / totalLessonsCount / estimatedMinutes
-        // 当前按设计稿格式: "学科名·第N章" / "已学 N/M 节 · 预计 X 分钟"
         continueSubjectId = data.lastSubjectId || '';
         if (data.lastSubjectName) {
           continueTitle = data.lastSubjectName;
@@ -149,13 +160,30 @@ Page({
       });
     }).catch(function (err) {
       console.error('[Home] Failed to load continue learning:', err);
-      self.setData({
-        continueTitle: 'HTML基础·第3章',
-        continueDesc: '已学 12/24 节 · 预计 45 分钟',
-        continueSubjectId: ''
-      });
     });
 
+    // 等级信息
+    level.getMyLevel().then(function (res) {
+      if (res.code === 0 && res.data) {
+        self.setData({
+          userLevel: res.data.level || res.data.currentLevel || 3,
+          userTitle: res.data.title || res.data.levelName || ''
+        });
+      }
+    }).catch(function (err) {
+      console.error('[Home] Failed to load level:', err);
+    });
+
+    // 待复习数
+    review.getPendingCount().then(function (res) {
+      if (res.code === 0 && res.data) {
+        self.setData({ reviewCount: res.data.count || res.data.pendingCount || res.data.total || 0 });
+      }
+    }).catch(function (err) {
+      console.error('[Home] Failed to load review count:', err);
+    });
+
+    // 任务状态（含积分概览）
     taskService.getTaskStatus().then(function (taskStatus) {
       self.setData({
         checkinDone: taskStatus.checkin.done,
@@ -164,12 +192,15 @@ Page({
         challengePoints: taskStatus.challenge.points,
         challengeAvailable: taskStatus.challenge.available,
         adRemaining: taskStatus.ad.remaining,
-        adPointsPer: taskStatus.ad.pointsPerAd
+        adPointsPer: taskStatus.ad.pointsPerAd,
+        maxPoints: taskStatus.maxDailyPoints,
+        earnedPts: taskStatus.earnedPoints
       });
     }).catch(function (err) {
       console.error('[Home] Failed to load task status:', err);
     });
 
+    // 推荐内容
     knowledgeApi.getRecommendations().then(function (recs) {
       var items = recs && recs.length > 0 ? recs : null;
       if (!items) {

@@ -44,14 +44,19 @@ function getTaskStatus() {
       ad: {
         remaining: adData && adData.remaining != null ? adData.remaining : 5,
         pointsPerAd: adData && adData.pointsPerAd != null ? adData.pointsPerAd : 30
-      }
+      },
+      // 积分概览（从 getDailyTasks 提取）
+      maxDailyPoints: tasksData && tasksData.maxDailyPoints != null ? tasksData.maxDailyPoints : 170,
+      earnedPoints: tasksData && tasksData.earnedPoints != null ? tasksData.earnedPoints : 0
     };
   }).catch(function (err) {
     console.error('[TaskService] 获取任务状态失败:', err);
     return {
       checkin: { done: false, points: 15 },
       challenge: { done: false, points: 5, available: true },
-      ad: { remaining: 5, pointsPerAd: 30 }
+      ad: { remaining: 5, pointsPerAd: 30 },
+      maxDailyPoints: 170,
+      earnedPoints: 0
     };
   });
 }

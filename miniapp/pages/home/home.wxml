@@ -9,7 +9,7 @@
   <view class="avatar">
     <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
   </view>
-  <text class="user-name">{{username || '小明'}} · Lv.3</text>
+  <text class="user-name">{{username || '小明'}} · Lv.{{userLevel || 3}}</text>
   <text class="user-title">{{userTitle || '逻辑思考者'}} · 连续{{loginDays || 12}}天</text>
   <view class="pts-pill">
     <text class="pts-text">{{points || 1280}}</text>
