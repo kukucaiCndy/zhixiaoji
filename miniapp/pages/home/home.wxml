@@ -39,20 +39,20 @@
   <text class="prog-text">已获 {{earnedPts || 35}} / {{maxPoints || 170}} ({{overallPercent || 20}}%)</text>
 
   <!-- ===== 任务卡片行 y=336, 3列 w=113, h=76, r=[10,15,12,8] ===== -->
-  <view class="task-card task-card-1" bindtap="onChallenge">
+  <view class="task-card task-card-1" bindtap="onCheckin">
     <text class="t-label">签到打卡</text>
-    <text class="t-val t-val-done">+15</text>
-    <text class="t-status t-status-done">已领取</text>
+    <text class="t-val {{checkinDone ? 't-val-done' : ''}}">+{{checkinPoints}}</text>
+    <text class="t-status {{checkinDone ? 't-status-done' : ''}}">{{checkinDone ? '已领取' : (taskLoading.checkin ? '签到中...' : '去签到')}}</text>
   </view>
   <view class="task-card task-card-2" bindtap="onChallenge">
     <text class="t-label">每日挑战</text>
-    <text class="t-val t-val-challenge">+5</text>
-    <text class="t-status">去挑战</text>
+    <text class="t-val {{challengeDone ? 't-val-done' : 't-val-challenge'}}">+{{challengePoints}}</text>
+    <text class="t-status {{challengeDone ? 't-status-done' : ''}}">{{challengeDone ? '已完成' : (taskLoading.challenge ? '加载中...' : '去挑战')}}</text>
   </view>
   <view class="task-card task-card-3" bindtap="onStartAd">
     <text class="t-label">看广告</text>
-    <text class="t-val t-val-aux">+30x5</text>
-    <text class="t-status">看广告</text>
+    <text class="t-val t-val-aux">+{{adPointsPer}}x{{adRemaining}}</text>
+    <text class="t-status">{{adRemaining <= 0 ? '已用完' : (taskLoading.ad ? '领取中...' : '看广告')}}</text>
   </view>
 
   <!-- ===== 复习条 y=432, w=335, h=56, r=[10,15,12,8] ===== -->

@@ -1,5 +1,6 @@
 var knowledgeApi = require('../../services/knowledge-api');
 var learningApi = require('../../services/learning-api');
+var taskService = require('../../services/task-service');
 var theme = require('../../utils/theme');
 
 Page({
@@ -21,7 +22,16 @@ Page({
     continueTitle: '',
     continueDesc: '',
     continueSubjectId: '',
-    loading: true
+    loading: true,
+    // 任务卡片状态
+    checkinDone: false,
+    checkinPoints: 15,
+    challengeDone: false,
+    challengePoints: 5,
+    challengeAvailable: true,
+    adRemaining: 5,
+    adPointsPer: 30,
+    taskLoading: { checkin: false, challenge: false, ad: false }
   },
 
   onLoad() {
@@ -146,6 +156,20 @@ Page({
       });
     });
 
+    taskService.getTaskStatus().then(function (taskStatus) {
+      self.setData({
+        checkinDone: taskStatus.checkin.done,
+        checkinPoints: taskStatus.checkin.points,
+        challengeDone: taskStatus.challenge.done,
+        challengePoints: taskStatus.challenge.points,
+        challengeAvailable: taskStatus.challenge.available,
+        adRemaining: taskStatus.ad.remaining,
+        adPointsPer: taskStatus.ad.pointsPerAd
+      });
+    }).catch(function (err) {
+      console.error('[Home] Failed to load task status:', err);
+    });
+
     knowledgeApi.getRecommendations().then(function (recs) {
       var items = recs && recs.length > 0 ? recs : null;
       if (!items) {
@@ -207,16 +231,84 @@ Page({
     }
   },
 
+  onCheckin() {
+    var self = this;
+    if (self.data.checkinDone) {
+      wx.showToast({ title: '今日已签到', icon: 'none' });
+      return;
+    }
+    self.setData({ 'taskLoading.checkin': true });
+    taskService.doCheckin().then(function (res) {
+      self.setData({ 'taskLoading.checkin': false });
+      if (res.success) {
+        self.setData({ checkinDone: true });
+        wx.showToast({ title: '+' + res.points + ' 积分', icon: 'success' });
+        // 刷新用户积分
+        var app = getApp();
+        app.loadUserInfo().then(function (user) {
+          if (user) self.setUserInfo(user);
+        });
+      } else {
+        wx.showToast({ title: res.message, icon: 'none' });
+      }
+    }).catch(function () {
+      self.setData({ 'taskLoading.checkin': false });
+      wx.showToast({ title: '签到失败，请重试', icon: 'none' });
+    });
+  },
+
   onChallenge() {
-    wx.switchTab({ url: '/pages/learn/learn' });
+    var self = this;
+    if (self.data.challengeDone) {
+      wx.showToast({ title: '今日已完成挑战', icon: 'none' });
+      return;
+    }
+    self.setData({ 'taskLoading.challenge': true });
+    taskService.startChallenge().then(function (res) {
+      self.setData({ 'taskLoading.challenge': false });
+      if (res.success) {
+        // 跳转到练习页面进行答题（Phase 3 实现后改为真实答题页）
+        wx.navigateTo({
+          url: '/pages/knowledge-card/knowledge-card'
+        });
+      } else {
+        wx.showToast({ title: res.message, icon: 'none' });
+      }
+    }).catch(function () {
+      self.setData({ 'taskLoading.challenge': false });
+      wx.switchTab({ url: '/pages/learn/learn' });
+    });
+  },
+
+  onStartAd() {
+    var self = this;
+    if (self.data.adRemaining <= 0) {
+      wx.showToast({ title: '今日广告次数已用完', icon: 'none' });
+      return;
+    }
+    self.setData({ 'taskLoading.ad': true });
+    // TODO: Phase 7 接入微信激励视频广告
+    // 当前直接调用后端上报 API
+    taskService.reportAd().then(function (res) {
+      self.setData({ 'taskLoading.ad': false });
+      if (res.success) {
+        self.setData({ adRemaining: res.remaining });
+        wx.showToast({ title: '+' + res.points + ' 积分', icon: 'success' });
+        var app = getApp();
+        app.loadUserInfo().then(function (user) {
+          if (user) self.setUserInfo(user);
+        });
+      } else {
+        wx.showToast({ title: res.message, icon: 'none' });
+      }
+    }).catch(function () {
+      self.setData({ 'taskLoading.ad': false });
+      wx.showToast({ title: '领取失败，请重试', icon: 'none' });
+    });
   },
 
   onStartReview() {
     wx.navigateTo({ url: '/pages/wrong-questions/wrong-questions' });
-  },
-
-  onStartAd() {
-    wx.showToast({ title: '看广告功能即将上线', icon: 'none' });
   },
 
   onRankTap() {
