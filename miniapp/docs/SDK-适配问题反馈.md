@@ -93,6 +93,42 @@ SDK 的 `README.md` 是否已同步 v0.15.1 的变更待确认：
 
 ---
 
+## 五、后端 API 缺失字段清单（🟡 待后端补充）
+
+基于 2026-06-24 联调验证，以下字段后端返回中不存在或格式不匹配。
+
+### 5.1 `GET /auth/me` (auth.getProfile) — 缺失 `levelTitle`
+
+后端实际返回 `level: number`（如 `1`），但无 `levelTitle: string`。
+
+影响范围：
+- `pages/profile/profile.js` — 用户卡头衔展示
+- `pages/home/home.js` — 用户信息行头衔展示
+
+前端临时方案：内置 7 级等级头衔映射表（`Lv.1 入门学习者` ~ `Lv.7 智慧导师`），用 `level` 数字拼接头衔。
+
+需后端确认：是否在后端维护等级头衔映射？还是前端维护即可？
+
+### 5.2 其他待验证字段
+
+以下 API 前端已按 SDK 声明接入，但后端实际返回值待验证：
+
+| API | 假设字段 | 使用位置 |
+|-----|---------|---------|
+| `points.getDailyTasks()` | `checkinDone`, `checkinPoints`, `maxDailyPoints`, `earnedPoints` | task-service.js, home.js |
+| `challenge.getStatus()` | `completed`, `done`, `rewardPoints`, `available` | task-service.js, home.js |
+| `ad.getDailyCount()` | `remaining`, `pointsPerAd` | task-service.js, home.js |
+| `level.getMyLevel()` | `level`, `title`, `levelName` | home.js |
+| `review.getPendingCount()` | `count`, `pendingCount`, `total` | home.js |
+| `learning.getStats()` | `streakDays`, `quizAccuracy` | home.js, learn.js, profile.js |
+| `learning.getContinueLearning()` | `lastSubjectId`, `lastSubjectName`, `lastChapterOrder`, `lastChapterIndex`, `lastChapterTitle`, `totalLessonsCompleted`, `totalLessonsCount`, `estimatedMinutes` | home.js |
+| `knowledge.getStudyStats()` | `toLearn`, `toReview`, `mastered`, `accuracy` | home.js, learn.js |
+| `knowledge.getStudyProgress()` | `categoryId`, `categoryName`, `totalLessons`, `completedLessons` | home.js |
+| `knowledge.getRecommendations()` | `id`, `title`, `description`, `targetId` | home.js |
+| `stationery.getStats()` | `total`, `count`, `owned` | profile.js |
+| `achievement.getStats()` | `unlocked`, `completed`, `total` | profile.js |
+
+---
 ## 附：前端当前适配状态
 
 - `services/api-client.js` 已正确导出全部 17 个模块 ✅
@@ -101,5 +137,9 @@ SDK 的 `README.md` 是否已同步 v0.15.1 的变更待确认：
 - `services/auth-service.js` `uploadAvatar` 返回字段已双字段兼容 `fileUrl || url` ✅
 - `services/knowledge-api.js` 14 个方法全部与 SDK v0.15.1 API 匹配 ✅
 - `services/learning-api.js` 9 个方法全部与 SDK v0.15.1 API 匹配 ✅
+- `services/task-service.js` 签到/挑战/广告三个每日任务已接入真实 SDK ✅
+- `pages/home/home.js` 全部数据源已替换为真实 SDK API ✅
+- `pages/profile/profile.js` 等级头衔已内置映射表（`levelTitle` 后端缺失）✅
+- `pages/profile/profile.js` 连续天数/文具/成就已接入 real SDK ✅
 - `getLearningPath` 调用 **待问题二确认后调整**
 - `miniapp_npm/` 需在开发者工具中执行"构建 npm"生成
