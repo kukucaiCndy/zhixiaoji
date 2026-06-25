@@ -5,8 +5,10 @@
     "pages/auth/user-setup/user-setup",
     "pages/home/home",
     "pages/learn/learn",
-    "pages/learn/categories/categories",
+    "pages/learn/category-detail/category-detail",
     "pages/learn/knowledge-chapters/knowledge-chapters",
+    "pages/learn/subject-detail/subject-detail",
+    "pages/learn/lesson-content/lesson-content",
     "pages/practice/practice",
     "pages/profile/profile",
     "pages/profile/settings/settings",
@@ -14,6 +16,9 @@
     "pages/wrong-questions/wrong-questions",
     "pages/rank/rank",
     "pages/knowledge-card/knowledge-card",
+    "pages/quiz/quiz",
+    "pages/quiz/quiz-result",
+    "pages/quiz/quiz-challenge-result",
     "pages/agreement/agreement"
   ],
   "window": {

@@ -35,6 +35,7 @@ Page({
     isMultiple: false,
     selectedIndices: [],
     correctIndices: [],
+    optionStates: [],
     feedback: null,
     canConfirm: false,
     exitDialogVisible: false,
@@ -119,17 +120,35 @@ Page({
     var q = this.data.questions[index];
     if (!q) return;
 
+    var states = [];
+    for (var i = 0; i < (q.options || []).length; i++) {
+      states.push('');
+    }
+
     this.setData({
       currentIndex: index,
       currentQuestion: q,
       isMultiple: q.type === 'multiple_choice',
       selectedIndices: [],
       correctIndices: [],
+      optionStates: states,
       feedback: null,
       canConfirm: false,
       navTitle: '第' + (index + 1) + '/' + this.data.questions.length + '题',
       questionTypeLabel: TYPE_LABELS[q.type] || '单选'
     });
+  },
+
+  /** 计算各选项状态（未反馈时） */
+  _updateOptionStates() {
+    var q = this.data.currentQuestion;
+    if (!q || !q.options) return;
+    var selected = this.data.selectedIndices;
+    var states = [];
+    for (var i = 0; i < q.options.length; i++) {
+      states.push(selected.indexOf(i) !== -1 ? 'selected' : '');
+    }
+    this.setData({ optionStates: states });
   },
 
   /** 点击选项 */
@@ -157,6 +176,7 @@ Page({
         canConfirm: true
       });
     }
+    this._updateOptionStates();
   },
 
   /** 确认答案 / 下一题 */
@@ -197,6 +217,20 @@ Page({
       correctAnswerText = texts.join('；');
     }
 
+    // 计算反馈后各选项状态
+    var states = [];
+    for (var j = 0; j < q.options.length; j++) {
+      var isCorrectOpt = correctIdxs.indexOf(j) !== -1;
+      var isSelectedOpt = selectedIndices.indexOf(j) !== -1;
+      if (isCorrectOpt) {
+        states.push('correct');
+      } else if (isSelectedOpt) {
+        states.push('wrong');
+      } else {
+        states.push('');
+      }
+    }
+
     // 记录用户答案
     var answers = this.data.userAnswers.concat([{
       questionId: q.id,
@@ -211,7 +245,8 @@ Page({
         correctAnswerText: correctAnswerText,
         explanation: q.explanation || ''
       },
-      correctIndices: correctIdxs
+      correctIndices: correctIdxs,
+      optionStates: states
     });
   },
 
@@ -231,18 +266,23 @@ Page({
     var durationSeconds = Math.max(1, Math.round((Date.now() - this.data.startTime) / 1000));
 
     quizService.complete(this.data.sessionId, this.data.userAnswers, durationSeconds).then(function () {
-      wx.redirectTo({
-        url: '/pages/quiz/quiz-result?sessionId=' + that.data.sessionId
-          + '&mode=' + that.data.mode
-      });
+      that._navigateToResult();
     }).catch(function (err) {
       console.error('[Quiz] 完成会话失败:', err);
-      // 即使失败也跳转结果页（可能服务端已自动完成）
-      wx.redirectTo({
-        url: '/pages/quiz/quiz-result?sessionId=' + that.data.sessionId
-          + '&mode=' + that.data.mode
-      });
+      that._navigateToResult();
     });
+  },
+
+  /** 根据模式跳转不同结果页 */
+  _navigateToResult() {
+    var url;
+    if (this.data.mode === 'daily_challenge') {
+      url = '/pages/quiz/quiz-challenge-result?sessionId=' + this.data.sessionId;
+    } else {
+      url = '/pages/quiz/quiz-result?sessionId=' + this.data.sessionId
+        + '&mode=' + this.data.mode;
+    }
+    wx.redirectTo({ url: url });
   },
 
   /** 返回按钮 — 弹出退出确认 */

@@ -1,0 +1,49 @@
+<view class="cr-page" data-theme="{{theme}}">
+  <nav-bar title="每日挑战" showBack="{{true}}" customBack="{{true}}" bind:back="onBack"></nav-bar>
+
+  <!-- 虚线分隔 y=108 -->
+  <view class="dashed-line">
+    <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+  </view>
+
+  <!-- 结果卡片 y=128, w=343, h=220, r=[15,25,20,10] -->
+  <view class="result-wrap">
+    <view class="result-shadow"></view>
+    <view class="result-card">
+      <image class="result-icon" src="{{success ? '/assets/icons/quiz/icon-challenge-success.png' : '/assets/icons/quiz/icon-challenge-fail.png'}}" mode="aspectFit" />
+      <text class="result-title {{success ? 'result-title--success' : 'result-title--fail'}}">{{success ? '挑战成功' : '挑战失败'}}</text>
+      <text class="score-val">{{score}}分</text>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-val stat-val--green">{{correctCount}}</text>
+          <text class="stat-label">答对</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-val stat-val--red">{{wrongCount}}</text>
+          <text class="stat-label">答错</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-val stat-val--dark">{{durationText}}</text>
+          <text class="stat-label">总用时</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分结算卡片 y=368, w=343, h=56, r=[10,15,12,8] -->
+  <view class="reward-wrap" wx:if="{{rewardPoints > 0}}">
+    <view class="reward-shadow"></view>
+    <view class="reward-card">
+      <image class="reward-icon" src="/assets/icons/icon-star-red.png" mode="aspectFit" />
+      <text class="reward-text">获得 {{rewardPoints}} 积分</text>
+    </view>
+  </view>
+
+  <!-- 返回首页按钮 y=676 -->
+  <view class="btn-wrap" bindtap="onBackHome">
+    <view class="btn-shadow"></view>
+    <view class="btn-card">
+      <text class="btn-text">返回首页</text>
+    </view>
+  </view>
+</view>
