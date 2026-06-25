@@ -14,7 +14,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@zhixiaoji/api-sdk-wechat": "^0.14.5"
+    "@zhixiaoji/api-sdk-wechat": "^0.15.14"
   },
   "devDependencies": {
     "lucide": "^1.17.0",

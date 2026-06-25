@@ -1,0 +1,62 @@
+<view class="quiz-page" data-theme="{{theme}}">
+  <nav-bar title="{{navTitle}}" showBack="{{true}}" bind:back="onBack"></nav-bar>
+
+  <!-- 虚线分隔 y=108 -->
+  <view class="dashed-line">
+    <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+  </view>
+
+  <!-- 题目卡片 y=128, w=343, h=100, r=[15,25,20,10] -->
+  <view class="q-wrap">
+    <view class="q-shadow"></view>
+    <view class="q-card">
+      <text class="q-type">【{{questionTypeLabel}}】</text>
+      <text class="q-text">{{currentQuestion.content}}</text>
+    </view>
+  </view>
+
+  <!-- 选项列表 y=250起, 每项 h=44, gap=8 -->
+  <view class="opt-list">
+    <view wx:for="{{currentQuestion.options}}" wx:key="key" class="opt-wrap" bindtap="onOptionTap" data-index="{{index}}">
+      <view class="opt-shadow"></view>
+      <view class="opt-card {{!feedback && selectedIndices.indexOf(index) !== -1 ? 'opt-card--selected' : ''}} {{feedback && correctIndices.indexOf(index) !== -1 ? 'opt-card--correct' : ''}} {{feedback && selectedIndices.indexOf(index) !== -1 && correctIndices.indexOf(index) === -1 ? 'opt-card--wrong' : ''}}">
+        <view class="opt-circle {{!feedback && selectedIndices.indexOf(index) !== -1 ? 'opt-circle--selected' : ''}} {{feedback && correctIndices.indexOf(index) !== -1 ? 'opt-circle--correct' : ''}} {{feedback && selectedIndices.indexOf(index) !== -1 && correctIndices.indexOf(index) === -1 ? 'opt-circle--wrong' : ''}}">
+          <view wx:if="{{!feedback && selectedIndices.indexOf(index) !== -1}}" class="opt-dot"></view>
+          <text wx:if="{{feedback && correctIndices.indexOf(index) !== -1}}" class="opt-icon">✓</text>
+          <text wx:if="{{feedback && selectedIndices.indexOf(index) !== -1 && correctIndices.indexOf(index) === -1}}" class="opt-icon">✗</text>
+        </view>
+        <text class="opt-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 答案反馈卡片 -->
+  <view wx:if="{{feedback}}" class="feedback-wrap">
+    <view class="feedback-shadow"></view>
+    <view class="feedback-card {{feedback.correct ? 'feedback-card--correct' : 'feedback-card--wrong'}}">
+      <text class="feedback-title">{{feedback.correct ? '✓ 正确' : '✗ 错误'}}</text>
+      <text wx:if="{{!feedback.correct}}" class="feedback-answer">正确答案：{{feedback.correctAnswerText}}</text>
+      <text wx:if="{{feedback.explanation}}" class="feedback-explain">{{feedback.explanation}}</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 y=676, w=335, h=46, r=[16,4,16,4] -->
+  <view class="btn-wrap" bindtap="onConfirm">
+    <view class="btn-shadow"></view>
+    <view class="btn-card {{!canConfirm && !feedback ? 'btn-card--disabled' : ''}}">
+      <text class="btn-text">{{feedback ? '下一题' : '确认答案'}}</text>
+    </view>
+  </view>
+
+  <!-- 退出确认对话框 -->
+  <dialog
+    visible="{{exitDialogVisible}}"
+    title="退出答题"
+    content="{{exitDialogContent}}"
+    cancelText="继续答题"
+    confirmText="退出"
+    confirmType="danger"
+    bind:cancel="onExitCancel"
+    bind:confirm="onExitConfirm"
+  ></dialog>
+</view>

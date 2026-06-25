@@ -1,0 +1,332 @@
+/* ============================================
+   知晓记 · 答题页 (Quiz-L4) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: PakX2)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
+   ============================================ */
+
+.quiz-page {
+  position: relative;
+  min-height: 100vh;
+  background: #FDFBF7;
+  overflow: hidden;
+}
+
+/* ===== 虚线分隔 y=108, 20段 10×2px gap=8px ===== */
+.dashed-line {
+  display: flex;
+  justify-content: space-between;
+  width: 686rpx; /* 343px */
+  height: 4rpx;
+  margin-left: 32rpx; /* 16px */
+  margin-top: 32rpx; /* gap: 108-92=16px */
+}
+
+.dash {
+  width: 20rpx; /* 10px */
+  height: 4rpx; /* 2px */
+  background: #2D2D2D;
+  flex-shrink: 0;
+}
+
+/* ===== 题目卡片 y=128, w=343, min-h=100, r=[15,25,20,10] ===== */
+.q-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  min-height: 200rpx; /* 100px */
+  margin-left: 32rpx; /* 16px */
+  margin-top: 36rpx; /* gap: 128-110=18px */
+}
+
+/* 阴影 — QS: w=337, 偏移(+3,+4) */
+.q-shadow {
+  position: absolute;
+  top: 8rpx; /* +4px */
+  left: 6rpx; /* +3px */
+  width: 674rpx; /* 337px */
+  height: 100%;
+  background: #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx; /* [15,25,20,10]×2 */
+  z-index: 0;
+}
+
+/* 卡片主体 */
+.q-card {
+  position: relative;
+  width: 686rpx; /* 343px */
+  min-height: 200rpx; /* 100px */
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px */
+  border-radius: 30rpx 50rpx 40rpx 20rpx; /* [15,25,20,10]×2 */
+  padding: 32rpx; /* 16px */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx; /* 10px */
+  z-index: 1;
+}
+
+/* 题型标签 — Patrick Hand 11px #8D6E63 */
+.q-type {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 22rpx; /* 11px */
+  font-weight: normal;
+  color: #8D6E63;
+}
+
+/* 题目文字 — Patrick Hand 14px #2D2D2D, width=311 */
+.q-text {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 28rpx; /* 14px */
+  font-weight: normal;
+  color: #2D2D2D;
+  line-height: 1.5;
+}
+
+/* ===== 选项列表 ===== */
+.opt-list {
+  margin-left: 32rpx; /* 16px */
+  margin-top: 44rpx; /* gap: 250-228=22px */
+}
+
+/* 选项外套 — w=343, h=44, gap=8px between options */
+.opt-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  height: 88rpx; /* 44px */
+  margin-bottom: 16rpx; /* 8px gap */
+}
+
+.opt-wrap:last-child {
+  margin-bottom: 0;
+}
+
+/* 阴影 — O*S: w=337,h=44, 偏移(+3,+2) */
+.opt-shadow {
+  position: absolute;
+  top: 4rpx; /* +2px */
+  left: 6rpx; /* +3px */
+  width: 674rpx; /* 337px */
+  height: 88rpx; /* 44px */
+  background: #2D2D2D;
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6]×2 */
+  z-index: 0;
+}
+
+/* 选项卡片 — w=343, h=44, r=[8,12,10,6], padding=14, gap=10 */
+.opt-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx; /* 343px */
+  height: 88rpx; /* 44px */
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px */
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6]×2 */
+  padding: 0 28rpx; /* 14px */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 20rpx; /* 10px */
+  z-index: 1;
+}
+
+/* 选中态 — fill=#FFF9C4, stroke=#B5443A */
+.opt-card--selected {
+  background: #FFF9C4;
+  border-color: #B5443A;
+}
+
+/* 正确态 — fill=#E8F5E9, stroke=#9BB89C */
+.opt-card--correct {
+  background: #E8F5E9;
+  border-color: #9BB89C;
+}
+
+/* 错误态 — fill=#FFEBEE, stroke=#B5443A */
+.opt-card--wrong {
+  background: #FFEBEE;
+  border-color: #B5443A;
+}
+
+/* 选项圆圈 — w=18, h=18, r=9, stroke=2px */
+.opt-circle {
+  width: 36rpx; /* 18px */
+  height: 36rpx; /* 18px */
+  border-radius: 50%;
+  border: 4rpx solid #8D6E63; /* 2px */
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* 选中圆圈 — stroke=#B5443A */
+.opt-circle--selected {
+  border-color: #B5443A;
+}
+
+/* 正确圆圈 — 填充#9BB89C, 白字✓ */
+.opt-circle--correct {
+  border-color: #9BB89C;
+  background: #9BB89C;
+}
+
+/* 错误圆圈 — 填充#B5443A, 白字✗ */
+.opt-circle--wrong {
+  border-color: #B5443A;
+  background: #B5443A;
+}
+
+/* 选中圆点 — w=8, h=8, fill=#B5443A */
+.opt-dot {
+  width: 16rpx; /* 8px */
+  height: 16rpx; /* 8px */
+  border-radius: 50%;
+  background: #B5443A;
+}
+
+/* 正确/错误图标 — 白色 ✓/✗ */
+.opt-icon {
+  font-family: 'Kalam', Georgia, serif;
+  font-size: 24rpx; /* 12px */
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 选项文字 — Patrick Hand 13px #2D2D2D */
+.opt-text {
+  flex: 1;
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx; /* 13px */
+  font-weight: normal;
+  color: #2D2D2D;
+}
+
+/* ===== 答案反馈卡片 ===== */
+/* r=[10,15,12,8], padding=14, gap=6, 阴影偏移(3,4) */
+.feedback-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  margin-left: 32rpx; /* 16px */
+  margin-top: 24rpx; /* gap from last option */
+}
+
+/* 阴影 */
+.feedback-shadow {
+  position: absolute;
+  top: 8rpx; /* +4px */
+  left: 6rpx; /* +3px */
+  width: 674rpx; /* 337px */
+  height: 100%;
+  background: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx; /* [10,15,12,8]×2 */
+  z-index: 0;
+}
+
+/* 卡片主体 */
+.feedback-card {
+  position: relative;
+  width: 686rpx; /* 343px */
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px */
+  border-radius: 20rpx 30rpx 24rpx 16rpx; /* [10,15,12,8]×2 */
+  padding: 28rpx; /* 14px */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx; /* 6px */
+  z-index: 1;
+}
+
+/* 正确态边框 — 鼠尾草绿 */
+.feedback-card--correct {
+  border-color: #9BB89C;
+}
+
+/* 错误态边框 — 砖红 */
+.feedback-card--wrong {
+  border-color: #B5443A;
+}
+
+/* 反馈标题 — Kalam Bold 14px */
+.feedback-title {
+  font-family: 'Kalam', Georgia, serif;
+  font-size: 28rpx; /* 14px */
+  font-weight: 700;
+}
+
+.feedback-card--correct .feedback-title {
+  color: #9BB89C;
+}
+
+.feedback-card--wrong .feedback-title {
+  color: #B5443A;
+}
+
+/* 正确答案 — Patrick Hand 12px #B5443A */
+.feedback-answer {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx; /* 12px */
+  font-weight: normal;
+  color: #B5443A;
+}
+
+/* 解析 — Patrick Hand 12px #8D6E63 */
+.feedback-explain {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx; /* 12px */
+  font-weight: normal;
+  color: #8D6E63;
+  line-height: 1.5;
+}
+
+/* ===== 底部按钮 y=676, w=335, h=46, r=[16,4,16,4] ===== */
+.btn-wrap {
+  position: absolute;
+  left: 32rpx; /* 16px */
+  bottom: 180rpx; /* 90px to page bottom */
+  width: 670rpx; /* 335px */
+  height: 92rpx; /* 46px */
+}
+
+/* 阴影 — BtnS: w=335,h=46, 偏移(+4,+4) */
+.btn-shadow {
+  position: absolute;
+  top: 8rpx; /* +4px */
+  left: 8rpx; /* +4px */
+  width: 670rpx; /* 335px */
+  height: 92rpx; /* 46px */
+  background: #2D2D2D;
+  border-radius: 32rpx 8rpx 32rpx 8rpx; /* [16,4,16,4]×2 */
+  z-index: 0;
+}
+
+/* 按钮主体 — fill=#B5443A */
+.btn-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 670rpx; /* 335px */
+  height: 92rpx; /* 46px */
+  background: #B5443A;
+  border-radius: 32rpx 8rpx 32rpx 8rpx; /* [16,4,16,4]×2 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* 禁用态 */
+.btn-card--disabled {
+  background: #D4A09A;
+}
+
+/* 按钮文字 — Kalam Bold 15px #FFFFFF */
+.btn-text {
+  font-family: 'Kalam', Georgia, serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
+  color: #FFFFFF;
+}

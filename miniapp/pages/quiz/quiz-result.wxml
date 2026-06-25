@@ -1,0 +1,64 @@
+<view class="result-page" data-theme="{{theme}}">
+  <nav-bar title="答题结果" showBack="{{true}}" bind:back="onBack"></nav-bar>
+
+  <!-- 虚线分隔 y=108 -->
+  <view class="dashed-line">
+    <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+  </view>
+
+  <!-- 成绩卡片 y=128, w=343, h=180, r=[15,25,20,10] -->
+  <view class="score-wrap">
+    <view class="score-shadow"></view>
+    <view class="score-card">
+      <view class="score-header">
+        <image class="score-icon" src="/assets/icons/quiz/icon-quiz-target.png" mode="aspectFit" />
+        <text class="score-title">本轮成绩</text>
+      </view>
+      <text class="score-val">{{score}}分</text>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-val stat-val--green">{{correctCount}}</text>
+          <text class="stat-label">答对</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-val stat-val--red">{{wrongCount}}</text>
+          <text class="stat-label">答错</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-val stat-val--dark">{{durationText}}</text>
+          <text class="stat-label">总用时</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 错题分布标题 y=328 -->
+  <text class="err-title">错题分布（按科目）</text>
+
+  <!-- 错题分布卡片 y=354, w=343, h=72, r=[10,15,12,8] -->
+  <view class="err-wrap" wx:if="{{errorDistribution.length > 0}}">
+    <view class="err-shadow"></view>
+    <view class="err-card">
+      <view wx:for="{{errorDistribution}}" wx:key="name" class="err-row">
+        <text class="err-name">{{item.name}}</text>
+        <text class="err-count">{{item.count}}题</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 y=676 -->
+  <view class="btn-row">
+    <view class="btn-wrap btn-wrap--left" bindtap="onRetry">
+      <view class="btn-shadow btn-shadow--left"></view>
+      <view class="btn-card btn-card--outline">
+        <text class="btn-text btn-text--red">再来一次</text>
+      </view>
+    </view>
+    <view class="btn-wrap btn-wrap--right" bindtap="onViewWrong">
+      <view class="btn-shadow btn-shadow--right"></view>
+      <view class="btn-card btn-card--solid">
+        <text class="btn-text btn-text--white">查看错题 {{wrongCount}} 道</text>
+      </view>
+    </view>
+  </view>
+</view>
