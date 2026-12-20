@@ -269,7 +269,7 @@ Page({
       that._navigateToResult();
     }).catch(function (err) {
       console.error('[Quiz] 完成会话失败:', err);
-      that._navigateToResult();
+      wx.showToast({ title: '提交失败，请重试', icon: 'none' });
     });
   },
 

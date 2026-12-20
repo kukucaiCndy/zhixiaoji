@@ -1,9 +1,11 @@
 /* ============================================
    TabBar · V2.0 暖纸素描手绘风 · 4 Tab
-   设计稿：design.pen / Home-L1 (kb3Xu)
+   设计稿：design.pen / Profile-L1 (IRNZe)
+   项目使用 4 个 Tab：首页 / 学习 / 练习 / 我的
    TabBarBg: fill=#FFFFFF, stroke=#2D2D2D 2px, w=375 h=84
-   4 Tab: w=48 h=56, gap=4, 图标22x22, 标签 Patrick Hand 10px
+   每个 Tab: w=48 h=56, 图标 22x22, 标签 Patrick Hand 10px
    间距: 32(左) + 48 + 40 + 48 + 40 + 48 + 40 + 48 + 32 = 376≈375
+   图标方案：inactive/active 两套 PNG，直接切换
    ============================================ */
 
 .tab-bar {

@@ -1,29 +1,126 @@
+/* ============================================
+   知晓记 · 练习页 (Practice-L1) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: K81XRR)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
+   ============================================ */
+
 .practice-page {
-  width: 100vw;
+  position: relative;
   min-height: 100vh;
-  background-color: #FDFBF7;
-  overflow-x: hidden;
+  background: #FDFBF7;
 }
 
-.status-bar {
-  position: fixed;
+/* ===== 头部: 标题 + 虚线 ===== */
+.p-header {
+  background: #FDFBF7;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+}
+
+/* 页面标题 — Kalam Bold 24px, #2D2D2D, y=54(10px below statusBar) */
+.p-title {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 48rpx; /* 24px */
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+/* 虚线分隔 — 20段, 每段 10×2px, gap 8px, total 352px */
+.dashed-line {
+  display: flex;
+  justify-content: space-between;
+  width: 704rpx; /* 352px */
+  height: 4rpx;
+  margin-top: 7px; /* 14rpx → 7px */
+}
+
+.dash {
+  width: 20rpx; /* 10px */
+  height: 4rpx; /* 2px */
+  background: #2D2D2D;
+}
+
+/* ===== 6 入口卡片 2×3 网格 ===== */
+.entry-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  margin-top: 40rpx; /* 20px gap from Dashes */
+  row-gap: 24rpx; /* 12px between rows */
+}
+
+/* 卡片外套 (shadow + card) */
+.entry-wrap {
+  position: relative;
+  width: 336rpx; /* 168px */
+  height: 240rpx; /* 120px */
+}
+
+/* 阴影 — offset (3,3)px, same size */
+.entry-shadow {
+  position: absolute;
+  top: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 336rpx;
+  height: 240rpx;
+  background: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx; /* [10,15,12,8] px × 2 */
+  z-index: 0;
+}
+
+/* 卡片主体 */
+.entry-card {
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 88rpx;
-  background-color: #FDFBF7;
-  z-index: 200;
+  width: 336rpx;
+  height: 240rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px */
+  box-sizing: border-box;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  padding: 28rpx; /* 14px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx; /* 8px */
+  z-index: 1;
 }
 
-.practice-content {
+/* 图标容器 — 40×40, 圆角 12px */
+.entry-icon-box {
+  width: 80rpx; /* 40px */
+  height: 80rpx;
+  border-radius: 24rpx; /* 12px */
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 600rpx;
+  flex-shrink: 0;
 }
 
-.placeholder-text {
-  font-size: 30rpx;
-  font-family: 'Chalkboard SE', 'Comic Sans MS', cursive;
+/* 图标 — 22×22 */
+.entry-icon {
+  width: 44rpx; /* 22px */
+  height: 44rpx;
+}
+
+/* 卡片名称 — Kalam Bold 15px */
+.entry-name {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+/* 卡片描述 — Patrick Hand 11px */
+.entry-desc {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 22rpx; /* 11px */
+  font-weight: normal;
   color: #8D6E63;
 }

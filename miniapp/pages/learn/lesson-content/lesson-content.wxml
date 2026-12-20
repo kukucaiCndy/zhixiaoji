@@ -1,0 +1,84 @@
+<!-- webview 模式: 全屏 HTML -->
+<block wx:if="{{htmlUrl}}">
+  <web-view src="{{htmlUrl}}">
+    <!-- 顶部状态栏占位 + 返回按钮 -->
+    <cover-view class="cov-top">
+      <cover-view class="cov-status" style="height: {{statusBarHeight}}px"></cover-view>
+      <cover-view class="cov-nav">
+        <cover-view class="cov-back" bindtap="onWebviewBack">
+          <cover-image class="cov-back-icon" src="/assets/icons/icon-chevron-left.png"></cover-image>
+        </cover-view>
+        <cover-view class="cov-title">{{lessonTitle}}</cover-view>
+      </cover-view>
+    </cover-view>
+
+    <!-- 底部导航+操作按钮 -->
+    <cover-view class="cov-bottom">
+      <cover-view class="cov-nav-row">
+        <cover-view class="cov-nav-btn" bindtap="onPrev">
+          <cover-image class="cov-arrow" src="/assets/icons/icon-chevron-left.png"></cover-image>
+        </cover-view>
+        <cover-image class="cov-bookmark" src="/assets/icons/icon-bookmark-red.png" bindtap="onToggleBookmark"></cover-image>
+        <cover-view class="cov-nav-btn" bindtap="onNext">
+          <cover-image class="cov-arrow" src="/assets/icons/icon-chevron-right.png"></cover-image>
+        </cover-view>
+      </cover-view>
+      <cover-view class="cov-action-row">
+        <cover-view class="cov-action cov-action--primary" bindtap="onUnderstood">
+          <cover-view class="cov-action-text cov-action-text--white">理解了</cover-view>
+        </cover-view>
+        <cover-view class="cov-action cov-action--outline" bindtap="onHard">
+          <cover-view class="cov-action-text cov-action-text--red">有点难</cover-view>
+        </cover-view>
+      </cover-view>
+    </cover-view>
+  </web-view>
+</block>
+
+<!-- 兜底模式: 原文章卡片 -->
+<block wx:else>
+  <view class="lc-page" data-theme="{{theme}}">
+    <nav-bar title="{{lessonTitle}}"></nav-bar>
+
+    <view class="dashed-line">
+      <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+    </view>
+
+    <view class="article-wrap">
+      <view class="article-shadow"></view>
+      <view class="article-card">
+        <text class="article-h1">{{articleTitle}}</text>
+        <text class="article-p" wx:for="{{paragraphs}}" wx:key="index">{{item}}</text>
+        <text wx:if="{{codeSnippet}}" class="article-code">{{codeSnippet}}</text>
+      </view>
+    </view>
+
+    <view class="nav-btns-wrap">
+      <view class="nav-btns-shadow"></view>
+      <view class="nav-btns">
+        <view class="nav-prev" bindtap="onPrev">
+          <image class="nav-arrow" src="/assets/icons/icon-chevron-left.png" mode="aspectFit" />
+        </view>
+        <image class="nav-bookmark" src="/assets/icons/icon-bookmark-red.png" mode="aspectFit" bindtap="onToggleBookmark" />
+        <view class="nav-next" bindtap="onNext">
+          <image class="nav-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="action-btns">
+      <view class="action-wrap" bindtap="onUnderstood">
+        <view class="action-shadow"></view>
+        <view class="action-btn action-btn--primary">
+          <text class="action-text action-text--white">理解了</text>
+        </view>
+      </view>
+      <view class="action-wrap" bindtap="onHard">
+        <view class="action-shadow"></view>
+        <view class="action-btn action-btn--outline">
+          <text class="action-text action-text--red">有点难</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</block>

@@ -1,47 +1,60 @@
-/* ===== Page ===== */
+/* ============================================================
+ * Ranking-L2 — 精确还原设计稿 (375×812, layout:"none")
+ * 换算规则: px → rpx (×2)
+ * ============================================================ */
+
+/* ===== Page Base ===== */
 .rank-page {
   position: relative;
   min-height: 100vh;
   background: #FDFBF7;
   display: flex;
   flex-direction: column;
-  padding-bottom: 192rpx;
+  padding-bottom: 128rpx; /* space for fixed my-rank card */
 }
 
-/* ===== Dashed Separator ===== */
-.dash-sep {
+/* ===== Status Bar Placeholder (375×44px → 750×88rpx) ===== */
+.sb-placeholder {
   width: 100%;
-  height: 4rpx;
-  margin-top: 24rpx;
+  height: 88rpx;
+  background: #FDFBF7;
+}
+
+/* ===== Dashed Separator (20 dashes, 10×2px, 18px step, from x=16) ===== */
+/* Total span: 20 * 18px = 360px. Width = 360px - 8px(last gap) = 352px (20 dashes × 10px + 19 gaps × 8px) */
+.dash-sep {
+  width: 704rpx;         /* 352px */
+  height: 4rpx;          /* 2px */
+  margin: 32rpx 0 0 32rpx; /* NavBar→Dash gap: 16px, left: 16px */
   background-image: repeating-linear-gradient(
     to right,
-    #D0C8BF 0rpx,
-    #D0C8BF 20rpx,
+    #2D2D2D 0rpx,
+    #2D2D2D 20rpx,       /* dash width 10px */
     transparent 20rpx,
-    transparent 36rpx
+    transparent 36rpx     /* step 18px */
   );
 }
 
-/* ===== Category Tab Bar ===== */
+/* ===== Category Tab Bar (343×32px, gap 6px) ===== */
 .cat-bar {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12rpx;
-  margin: 40rpx auto 0;
-  width: 686rpx;
-  height: 64rpx;
+  gap: 12rpx;        /* 6px */
+  width: 686rpx;     /* 343px */
+  height: 64rpx;     /* 32px */
+  margin: 36rpx auto 0; /* Dashes→CatTabBar gap: 36rpx (18px) */
 }
 
 .cat-item {
-  width: 126rpx;
-  height: 56rpx;
+  width: 126rpx;     /* 63px */
+  height: 56rpx;     /* 28px */
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 28rpx 8rpx 28rpx 8rpx;
-  border: 3rpx solid #2D2D2D;
-  background: transparent;
+  border-radius: 28rpx 8rpx 28rpx 8rpx; /* [14,4,14,4]px */
+  border: 3rpx solid #2D2D2D;  /* strokeWidth 1.5px */
+  background: #FFFFFF;
   box-sizing: border-box;
 }
 
@@ -52,8 +65,8 @@
 
 .cat-label {
   font-family: "Kalam", cursive;
-  font-size: 22rpx;
-  font-weight: bold;
+  font-size: 22rpx;     /* 11px */
+  font-weight: 700;
   color: #2D2D2D;
 }
 
@@ -61,20 +74,25 @@
   color: #FFFFFF;
 }
 
-/* ===== Period Row ===== */
+/* "正确率" label is 10px → 20rpx (one exception) */
+.cat-item:nth-child(4) .cat-label {
+  font-size: 20rpx;     /* 10px */
+}
+
+/* ===== Period Label Row ===== */
 .period-row {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 32rpx;
-  height: 40rpx;
-  margin-top: 24rpx;
+  height: 56rpx;
+  margin-top: 24rpx;     /* CatTabBar→PeriodLabel gap: 24rpx (12px) */
 }
 
 .period-item {
   font-family: "Kalam", cursive;
-  font-size: 22rpx;
-  font-weight: bold;
+  font-size: 28rpx;      /* 14px */
+  font-weight: 700;
   color: #8D6E63;
   padding: 0 8rpx;
 }
@@ -83,239 +101,241 @@
   color: #B5443A;
 }
 
-/* ===== Podium ===== */
+/* ===== Podium Section (Top3, absolute positioning) ===== */
 .podium {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 20rpx;
-  margin: 20rpx 48rpx 0;
-  height: 312rpx;
   position: relative;
+  height: 280rpx;        /* enough to contain P1(182→314px range) */
+  margin-top: 40rpx;     /* PeriodLabel→P2Avatar gap: 40rpx (20px) */
 }
 
 .podium--empty {
-  height: 200rpx;
+  height: 240rpx;
 }
 
-.podium-col {
+.p-group {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 200rpx;
 }
 
-.podium-col--gold {
-  width: 220rpx;
+/* P2 (Silver/2nd) — avatar at (67,212), info at (67,272) */
+.p2-group {
+  left: 134rpx;          /* 67px */
+  top: 60rpx;            /* (212-182) = 30px */
 }
 
-/* Podium cards */
-.podium-card {
-  width: 170rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16rpx 16rpx 12rpx;
-  border-radius: 16rpx 24rpx 20rpx 12rpx;
-  border: 4rpx solid #2D2D2D;
-  background: #FFFFFF;
-  position: relative;
-  z-index: 1;
+/* P1 (Gold/1st) — avatar at (159,182), info at (159,250) */
+.p1-group {
+  left: 318rpx;          /* 159px */
+  top: 0;                /* (182-182) = 0 */
 }
 
-.podium-card--gold {
-  width: 190rpx;
-  background: #FFF8E1;
-  border-color: #E6B566;
+/* P3 (Bronze/3rd) — avatar at (255,212), info at (255,272) */
+.p3-group {
+  left: 510rpx;          /* 255px */
+  top: 60rpx;            /* (212-182) = 30px */
 }
 
-.podium-card--silver {
-  background: #F5F5F5;
-  border-color: #A8A8A8;
-}
-
-.podium-card--bronze {
-  background: #FFF1EB;
-  border-color: #C8956D;
-}
-
-.podium-card--empty {
-  justify-content: center;
-  min-height: 100rpx;
-}
-
-.podium-empty-text {
-  font-family: "Patrick Hand", cursive;
-  font-size: 22rpx;
-  color: #8D6E63;
-}
-
-/* Podium medals */
-.podium-medal {
-  width: 56rpx;
-  height: 56rpx;
+/* ===== Podium Avatar (ellipse) ===== */
+.p-avatar {
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 8rpx;
-  border: 3rpx solid #2D2D2D;
+  background: #E8C9A0;
+  position: relative;
 }
 
-.podium-medal--gold {
-  background: #E6B566;
+.p-avatar--gold {
+  width: 128rpx;         /* 64px */
+  height: 128rpx;
+  border: 8rpx solid #E6B566;  /* strokeWidth 4px */
 }
 
-.podium-medal--silver {
-  background: #A8A8A8;
+.p-avatar--silver {
+  width: 112rpx;         /* 56px */
+  height: 112rpx;
+  border: 8rpx solid #A8A8A8;
 }
 
-.podium-medal--bronze {
-  background: #C8956D;
+.p-avatar--bronze {
+  width: 112rpx;         /* 56px */
+  height: 112rpx;
+  border: 8rpx solid #C8956D;
 }
 
-.podium-medal-num {
+/* Podium avatar number — centered in the avatar ellipse */
+.p-num {
   font-family: "Kalam", cursive;
-  font-size: 28rpx;
-  font-weight: bold;
-  color: #FFFFFF;
-  text-shadow: 1rpx 1rpx 0 #2D2D2D;
+  font-size: 40rpx;      /* 20px */
+  font-weight: 700;
+  color: #8D6E63;
 }
 
-/* Podium name & score */
-.podium-name {
+/* ===== Podium Info (below avatar, layout=vertical, gap=4px) ===== */
+.p-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;             /* 4px */
+  margin-top: 8rpx;      /* gap from avatar bottom to info */
+  width: 100%;
+}
+
+.p-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;             /* 4px */
+}
+
+.p-name {
   font-family: "Patrick Hand", cursive;
-  font-size: 24rpx;
-  color: #2D2D2D;
-  text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 100%;
-  margin-top: 4rpx;
 }
 
-.podium-name--gold {
-  font-size: 26rpx;
-  font-weight: bold;
+.p-name--gold {
+  font-size: 26rpx;      /* 13px */
+  font-weight: normal;
+  color: #2D2D2D;
+  max-width: 80rpx;
+}
+
+.p-name--silver,
+.p-name--bronze {
+  font-size: 24rpx;      /* 12px */
+  font-weight: normal;
+  color: #2D2D2D;
+  max-width: 64rpx;
+}
+
+.p-lv {
+  font-family: "Patrick Hand", cursive;
+  font-size: 20rpx;      /* 10px */
+  font-weight: normal;
+}
+
+.p-lv--gold {
   color: #B5443A;
 }
 
-.podium-score {
-  font-family: "Kalam", cursive;
-  font-size: 26rpx;
-  font-weight: bold;
+.p-lv--silver,
+.p-lv--bronze {
   color: #8D6E63;
-  margin-top: 4rpx;
 }
 
-.podium-score--gold {
-  font-size: 30rpx;
-  color: #E6B566;
+.p-score {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
 }
 
-/* Podium platforms */
-.podium-platform {
-  width: 100%;
-  border-radius: 12rpx 12rpx 0 0;
-  border: 4rpx solid #2D2D2D;
-  border-bottom: none;
-  position: relative;
-  z-index: 0;
+.p-score--gold {
+  font-size: 30rpx;      /* 15px */
+  color: #B5443A;
 }
 
-.podium-platform--gold {
-  height: 120rpx;
-  background: #E6B566;
+.p-score--silver,
+.p-score--bronze {
+  font-size: 26rpx;      /* 13px */
+  color: #8D6E63;
 }
 
-.podium-platform--silver {
-  height: 80rpx;
-  background: #A8A8A8;
-}
-
-.podium-platform--bronze {
-  height: 56rpx;
-  background: #C8956D;
-}
-
-/* ===== Rank Scroll ===== */
-.rank-scroll {
-  flex: 1;
-  padding: 0 32rpx;
+/* ===== Podium Empty State ===== */
+.p-empty-text {
+  font-family: "Patrick Hand", cursive;
+  font-size: 22rpx;
+  color: #8D6E63;
   margin-top: 16rpx;
 }
 
-/* ===== Rank Card ===== */
-.rank-card-wrap {
-  position: relative;
-  margin-bottom: 28rpx;
-  height: 96rpx;
+/* ===== Rank Scroll Area ===== */
+.rank-scroll {
+  flex: 1;
+  padding: 0 32rpx;      /* 16px page margin */
+  margin-top: 48rpx;     /* Podium→R4 gap: 48rpx (24px) */
 }
 
+/* ===== Rank Card Wrapper (shadow + card) ===== */
+.rank-card-wrap {
+  position: relative;
+  height: 96rpx;         /* 48px */
+  margin-bottom: 16rpx;
+}
+
+/* Shadow — independent rect, offset (3,2)px from card body */
 .rank-card-shadow {
   position: absolute;
-  top: 4rpx;
-  left: 6rpx;
-  width: 674rpx;
-  height: 96rpx;
+  top: 4rpx;             /* 2px offset */
+  left: 6rpx;            /* 3px offset */
+  width: 674rpx;         /* 337px (343-2*3 offset) */
+  height: 96rpx;         /* 48px */
   background: #2D2D2D;
-  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6]px */
   z-index: 0;
 }
 
+/* Card body — white fill, stroke #2D2D2D 2px */
 .rank-card-body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 674rpx;
-  height: 96rpx;
+  width: 686rpx;         /* 343px */
+  height: 96rpx;         /* 48px */
   background: #FFFFFF;
-  border-radius: 16rpx 24rpx 20rpx 12rpx;
-  border: 4rpx solid #2D2D2D;
+  border: 4rpx solid #2D2D2D;  /* strokeWidth 2px */
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6]px */
   display: flex;
   align-items: center;
-  padding: 0 32rpx;
+  padding: 0 28rpx;      /* 14px */
+  gap: 20rpx;            /* 10px */
   box-sizing: border-box;
   z-index: 1;
 }
 
+/* Rank number — Kalam, 15px, 700, #8D6E63, text-align center */
 .rank-num {
   font-family: "Kalam", cursive;
-  font-size: 40rpx;
-  font-weight: bold;
-  color: #2D2D2D;
-  width: 80rpx;
+  font-size: 30rpx;      /* 15px */
+  font-weight: 700;
+  color: #8D6E63;
   text-align: center;
+  width: 60rpx;
   flex-shrink: 0;
 }
 
+/* Name — Patrick Hand, 13px, normal, #2D2D2D */
 .rank-name {
   flex: 1;
   font-family: "Patrick Hand", cursive;
-  font-size: 26rpx;
+  font-size: 26rpx;      /* 13px */
+  font-weight: normal;
   color: #2D2D2D;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-left: 16rpx;
 }
 
+/* Level — Patrick Hand, 11px, normal, #8D6E63 */
+.rank-lv {
+  font-family: "Patrick Hand", cursive;
+  font-size: 22rpx;      /* 11px */
+  font-weight: normal;
+  color: #8D6E63;
+  flex-shrink: 0;
+}
+
+/* Score — Kalam, 13px, 700, #2D2D2D */
 .rank-score {
   font-family: "Kalam", cursive;
-  font-size: 26rpx;
-  font-weight: bold;
-  color: #B5443A;
+  font-size: 26rpx;      /* 13px */
+  font-weight: 700;
+  color: #2D2D2D;
   flex-shrink: 0;
-  margin-left: 16rpx;
 }
 
-/* ===== Bottom spacer ===== */
-.bottom-space {
-  height: 40rpx;
-}
-
-/* ===== Empty state ===== */
+/* ===== Empty State ===== */
 .rank-empty {
   display: flex;
   align-items: center;
@@ -329,82 +349,91 @@
   color: #8D6E63;
 }
 
-/* ===== My Rank Card (fixed bottom) ===== */
+/* Bottom spacer so the last card isn't hidden by fixed my-rank */
+.bottom-space {
+  height: 128rpx;
+}
+
+/* ===== My Rank Card (Fixed Bottom) ===== */
 .my-rank-wrap {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 116rpx;
-  padding: 0 38rpx;
+  height: 128rpx;        /* card 96rpx + vertical padding */
   display: flex;
   align-items: center;
-  box-sizing: border-box;
+  justify-content: center;
   z-index: 20;
   background: #FDFBF7;
 }
 
+/* My rank shadow — independent rect, offset (3,2)px from card body */
 .my-rank-shadow {
   position: absolute;
-  top: 16rpx;
-  left: 44rpx;
-  width: 674rpx;
-  height: 96rpx;
-  background: #B5443A;
+  top: 20rpx;            /* card top(16rpx) + offset y(2px→4rpx) */
+  left: 38rpx;           /* card left(32rpx) + offset x(3px→6rpx) */
+  width: 674rpx;         /* 337px */
+  height: 96rpx;         /* 48px */
+  background: #2D2D2D;
   border-radius: 16rpx 24rpx 20rpx 12rpx;
   z-index: 0;
 }
 
 .my-rank-body {
   position: absolute;
-  top: 12rpx;
-  left: 38rpx;
-  width: 674rpx;
-  height: 96rpx;
+  top: 16rpx;            /* vertically centered in 128rpx wrapper */
+  left: 32rpx;           /* 16px page margin */
+  right: 32rpx;
+  height: 96rpx;         /* 48px */
   background: #FFF9C4;
-  border-radius: 16rpx 24rpx 20rpx 12rpx;
-  border: 4rpx solid #B5443A;
+  border: 4rpx solid #B5443A;  /* strokeWidth 2px */
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6]px */
   display: flex;
   align-items: center;
-  padding: 0 32rpx;
+  padding: 0 28rpx;      /* 14px */
+  gap: 20rpx;            /* 10px */
   box-sizing: border-box;
   z-index: 1;
 }
 
-.my-rank-label {
-  font-family: "Patrick Hand", cursive;
-  font-size: 24rpx;
-  color: #8D6E63;
-  width: 120rpx;
-  flex-shrink: 0;
-}
-
+/* My rank number — Kalam, 15px, 700, #B5443A, text-align center */
 .my-rank-num {
   font-family: "Kalam", cursive;
-  font-size: 40rpx;
-  font-weight: bold;
+  font-size: 30rpx;      /* 15px */
+  font-weight: 700;
   color: #B5443A;
-  width: 100rpx;
   text-align: center;
+  width: 60rpx;
   flex-shrink: 0;
 }
 
+/* My name "我" — Patrick Hand, 13px, fontWeight=700 (!), #B5443A */
 .my-rank-name {
   flex: 1;
   font-family: "Patrick Hand", cursive;
-  font-size: 26rpx;
-  color: #2D2D2D;
+  font-size: 26rpx;      /* 13px */
+  font-weight: 700;
+  color: #B5443A;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-left: 16rpx;
 }
 
-.my-rank-score {
-  font-family: "Kalam", cursive;
-  font-size: 30rpx;
-  font-weight: bold;
+/* My level — Patrick Hand, 11px, normal, #B5443A */
+.my-rank-lv {
+  font-family: "Patrick Hand", cursive;
+  font-size: 22rpx;      /* 11px */
+  font-weight: normal;
   color: #B5443A;
   flex-shrink: 0;
-  margin-left: 16rpx;
+}
+
+/* My score — Kalam, 13px, 700, #B5443A */
+.my-rank-score {
+  font-family: "Kalam", cursive;
+  font-size: 26rpx;      /* 13px */
+  font-weight: 700;
+  color: #B5443A;
+  flex-shrink: 0;
 }

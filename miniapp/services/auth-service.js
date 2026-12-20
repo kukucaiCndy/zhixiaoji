@@ -3,23 +3,9 @@
  * 封装用户认证相关 API 调用
  */
 
-const { auth, setToken, clearToken } = require('./api-client');
+const { auth, setToken, clearToken, profile } = require('./api-client');
 const storage = require('../utils/storage');
 const { STORAGE_KEYS } = require('../utils/constants');
-
-var UPLOAD_BASE = 'http://192.168.16.129:12302';
-
-function normalizeAvatarUrl(url) {
-  if (!url) return '';
-  if (/^https?:\/\//.test(url)) {
-    if (url.includes('localhost')) {
-      var uploadHost = UPLOAD_BASE.replace(/^https?:\/\//, '');
-      return url.replace(/https?:\/\/localhost(:\d+)?/, 'http://' + uploadHost);
-    }
-    return url;
-  }
-  return UPLOAD_BASE + (url[0] === '/' ? '' : '/') + url;
-}
 
 /**
  * 微信小程序登录
@@ -30,10 +16,6 @@ async function miniappLogin(code) {
     
     if (result.code === 0 && result.data) {
       const { accessToken, refreshToken, user } = result.data;
-
-      if (user) {
-        user.avatarUrl = normalizeAvatarUrl(user.avatarUrl);
-      }
       
       setToken(accessToken);
       storage.setSync(STORAGE_KEYS.USER_INFO, user);
@@ -77,6 +59,7 @@ async function refreshToken() {
     if (result.code === 0 && result.data) {
       const { accessToken, refreshToken: newRefreshToken } = result.data;
       setToken(accessToken);
+      storage.setToken(accessToken);  // 持久化到 storage（下次启动可用）
       storage.setSync(STORAGE_KEYS.REFRESH_TOKEN, newRefreshToken);
       return { success: true, data: result.data };
     }
@@ -89,20 +72,78 @@ async function refreshToken() {
 }
 
 /**
+ * 判断是否 401 未授权错误
+ */
+function is401Error(error) {
+  if (!error) return false;
+  if (error.statusCode === 401 || error.status === 401 || error.code === 401) return true;
+  var msg = error.message || '';
+  return msg.indexOf('401') !== -1;
+}
+
+/**
+ * 强制退出登录：清理本地凭据并跳转登录页
+ * 防并发重入
+ */
+var _isLoggingOut = false;
+function forceLogout() {
+  if (_isLoggingOut) return;
+  _isLoggingOut = true;
+  clearToken();
+  storage.clearTokens();
+  storage.clearUserInfo();
+  wx.reLaunch({
+    url: '/pages/auth/login-guide/login-guide',
+    complete: function () { _isLoggingOut = false; }
+  });
+}
+
+/**
+ * 检查错误是否为 401，是则强制登出
+ * 页面/service catch 中调用：if (authService.handle401OrLogout(err)) return;
+ * @returns {boolean} true=已处理(401) false=非401
+ */
+function handle401OrLogout(error) {
+  if (is401Error(error)) {
+    forceLogout();
+    return true;
+  }
+  return false;
+}
+
+/**
  * 获取当前用户信息
+ * 401 时自动刷新 token 并重试一次，刷新失败则跳转登录页
  */
 async function getCurrentUser() {
   try {
     const result = await auth.getProfile();
     
     if (result.code === 0 && result.data) {
-      result.data.avatarUrl = normalizeAvatarUrl(result.data.avatarUrl);
       storage.setSync(STORAGE_KEYS.USER_INFO, result.data);
       return { success: true, data: result.data };
     }
     
     return { success: false, data: null, message: result.message || '获取用户信息失败' };
   } catch (error) {
+    // 401: 尝试刷新 token 后重试一次
+    if (is401Error(error)) {
+      var refreshResult = await refreshToken();
+      if (refreshResult.success) {
+        try {
+          const retryResult = await auth.getProfile();
+          if (retryResult.code === 0 && retryResult.data) {
+            storage.setSync(STORAGE_KEYS.USER_INFO, retryResult.data);
+            return { success: true, data: retryResult.data };
+          }
+        } catch (retryErr) {
+          // 重试仍失败，跳转登录
+        }
+      }
+      // 刷新失败或重试失败 → 跳转登录页
+      forceLogout();
+      return { success: false, data: null, message: '登录已过期，请重新登录' };
+    }
     console.error('获取用户信息失败:', error);
     return { success: false, data: null, message: error.message || '网络错误' };
   }
@@ -126,7 +167,6 @@ async function updateUser(userId, data) {
     );
 
     if (result.code === 0) {
-      result.data.avatarUrl = normalizeAvatarUrl(result.data.avatarUrl);
       storage.setSync(STORAGE_KEYS.USER_INFO, result.data);
       return { success: true, data: result.data, message: '更新成功' };
     }
@@ -174,25 +214,23 @@ async function checkLoginStatus() {
 /**
  * 上传头像
  * @param {string} filePath - 图片临时路径
- * SDK 0.15.0+: uploadAvatar 不再需要 userId，通过 Token 自动识别用户
+ * SDK 0.15.15: 使用 profile.uploadAvatar 走 /me/avatar 端点
+ * @returns {Promise<{success: boolean, avatarUrl?: string, message?: string}>}
  */
 async function uploadAvatar(filePath) {
   try {
-    console.log('[Upload Avatar] 开始上传:', filePath);
-    const result = await auth.uploadAvatar(filePath);
-    console.log('[Upload Avatar] 上传响应:', result);
+    const result = await profile.uploadAvatar(filePath);
 
     if (result.code === 0 && result.data) {
-      // SDK 类型声明为 fileUrl，兼容后端实际可能返回 url 的情况
-      var avatarUrl = result.data.fileUrl || result.data.url;
+      var avatarUrl = result.data.fileUrl || result.data.url || result.data.avatarUrl;
       var userInfo = storage.getSync(STORAGE_KEYS.USER_INFO);
       if (userInfo) {
-        userInfo.avatarUrl = normalizeAvatarUrl(avatarUrl);
+        userInfo.avatarUrl = avatarUrl;
         storage.setSync(STORAGE_KEYS.USER_INFO, userInfo);
       }
       return {
         success: true,
-        data: result.data,
+        avatarUrl: avatarUrl,
         message: '上传成功'
       };
     }
@@ -218,5 +256,7 @@ module.exports = {
   logout,
   checkLoginStatus,
   uploadAvatar,
-  normalizeAvatarUrl
+  forceLogout,
+  is401Error,
+  handle401OrLogout
 };

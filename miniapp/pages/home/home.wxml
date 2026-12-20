@@ -9,10 +9,10 @@
   <view class="avatar">
     <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
   </view>
-  <text class="user-name">{{username || '小明'}} · Lv.{{userLevel || 3}}</text>
-  <text class="user-title">{{userTitle || '逻辑思考者'}} · 连续{{loginDays || 12}}天</text>
+  <text class="user-name">{{username || '小明'}} · Lv.{{userLevel != null ? userLevel : 3}}</text>
+  <text class="user-title">{{userTitle || '逻辑思考者'}} · 连续{{loginDays != null ? loginDays : 12}}天</text>
   <view class="pts-pill">
-    <text class="pts-text">{{points || 1280}}</text>
+    <text class="pts-text">{{points != null ? points : 1280}}</text>
   </view>
 
   <!-- ===== 虚线分隔 y=108 ===== -->
@@ -32,11 +32,11 @@
 
   <!-- ===== 积分区 y=266~324 ===== -->
   <text class="pts-section-title">今日可获积分</text>
-  <text class="pts-max">最高 +{{maxPoints || 170}}</text>
+  <text class="pts-max">最高 +{{maxPoints != null ? maxPoints : 170}}</text>
   <view class="prog-bg">
-    <view class="prog-fill" style="width: {{overallPercent || 20}}%;"></view>
+    <view class="prog-fill" style="width: {{overallPercent != null ? overallPercent : 20}}%;"></view>
   </view>
-  <text class="prog-text">已获 {{earnedPts || 35}} / {{maxPoints || 170}} ({{overallPercent || 20}}%)</text>
+  <text class="prog-text">已获 {{earnedPts != null ? earnedPts : 35}} / {{maxPoints != null ? maxPoints : 170}} ({{overallPercent != null ? overallPercent : 20}}%)</text>
 
   <!-- ===== 任务卡片行 y=336, 3列 w=113, h=76, r=[10,15,12,8] ===== -->
   <view class="task-card task-card-1" bindtap="onCheckin">
@@ -61,7 +61,7 @@
       <image class="bell-icon" src="/assets/icons/icon-bell.png" mode="aspectFit" />
     </view>
     <view class="review-text">
-      <text class="review-main">今日待复习 {{reviewCount || 3}} 个章节</text>
+      <text class="review-main">今日待复习 {{reviewCount != null ? reviewCount : 3}} 个章节</text>
       <text class="review-sub">完成复习提高文具掉落概率</text>
     </view>
     <image class="review-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
@@ -104,7 +104,7 @@
         </view>
         <view class="rec-text">
           <text class="rec-title">{{item.title}}</text>
-          <text class="rec-desc">{{item.desc}}</text>
+          <text class="rec-desc">{{item.description || item.desc}}</text>
         </view>
         <image class="rec-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
       </view>

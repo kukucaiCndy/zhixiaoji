@@ -1,0 +1,145 @@
+/* ============================================
+   通用对话框 · Dialog
+   风格: 手绘卡片 (Pencil design system)
+   背景 #FDFBF7, 黑边 #2D2D2D, 圆角 [16,4,16,4]
+   ============================================ */
+
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog-wrap {
+  position: relative;
+  width: 622rpx; /* 311px */
+}
+
+/* 阴影 — offset 4px */
+.dialog-shadow {
+  position: absolute;
+  top: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 610rpx;
+  bottom: -8rpx;
+  background: #2D2D2D;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
+  z-index: 0;
+}
+
+/* 卡片主体 */
+.dialog-card {
+  position: relative;
+  width: 622rpx;
+  background: #FDFBF7;
+  border: 4rpx solid #2D2D2D;
+  box-sizing: border-box;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
+  padding: 48rpx 40rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+/* 标题 — Kalam Bold 18px */
+.dialog-title {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+/* 内容 — Patrick Hand 14px */
+.dialog-content {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 28rpx;
+  color: #2D2D2D;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 36rpx;
+  word-break: break-all;
+}
+
+/* 按钮组 */
+.dialog-actions {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.dialog-actions--single {
+  justify-content: center;
+}
+
+/* 按钮 — 圆角 [16,4,16,4] */
+.dialog-btn {
+  flex: 1;
+  height: 88rpx; /* 44px */
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* 主按钮 — 红色实心 */
+.dialog-btn--primary {
+  background: #B5443A;
+}
+
+/* 取消按钮 — 白底黑边 */
+.dialog-btn--cancel {
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+}
+
+/* 危险按钮 — 黑色实心 */
+.dialog-btn--danger {
+  background: #2D2D2D;
+}
+
+/* 按钮文字 — Kalam Bold 15px */
+.dialog-btn-text {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.dialog-btn-text--primary {
+  color: #FFFFFF;
+}
+
+.dialog-btn-text--cancel {
+  color: #2D2D2D;
+}
+
+.dialog-btn-text--danger {
+  color: #FFFFFF;
+}
+
+/* 入场动画 */
+@keyframes dialogFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dialog-card {
+  animation: dialogFadeIn 0.2s ease-out;
+}

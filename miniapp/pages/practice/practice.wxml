@@ -1,7 +1,26 @@
-<view class="practice-page">
-  <view class="status-bar" style="height: {{safeTop}}rpx;"></view>
-  <view class="practice-content" style="margin-top: {{safeTop}}rpx;">
-    <text class="placeholder-text">练习页面 · 即将上线</text>
+<view class="practice-page" data-theme="{{theme}}">
+  <!-- 状态栏 + 页面标题 + 虚线 -->
+  <view class="p-header" style="padding-top: {{statusBarHeight}}px">
+    <text class="p-title">练习</text>
+    <view class="dashed-line">
+      <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+    </view>
   </view>
-  <tab-bar activeIndex="2" bind:change="onTabChange"></tab-bar>
+
+  <!-- 6 入口卡片 2×3 -->
+  <view class="entry-list">
+    <view wx:for="{{entries}}" wx:key="id" class="entry-wrap" bindtap="onEntryTap" data-index="{{index}}">
+      <view class="entry-shadow"></view>
+      <view class="entry-card">
+        <view class="entry-icon-box" style="background-color: {{item.iconBg}}">
+          <image class="entry-icon" src="{{item.iconSrc}}" mode="aspectFit" />
+        </view>
+        <text class="entry-name">{{item.name}}</text>
+        <text class="entry-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <tab-bar activeIndex="2"></tab-bar>
 </view>

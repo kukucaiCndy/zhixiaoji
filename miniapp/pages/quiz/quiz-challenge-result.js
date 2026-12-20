@@ -56,11 +56,11 @@ Page({
   },
 
   onBackHome() {
-    wx.switchTab({ url: '/pages/home/home' });
+    wx.reLaunch({ url: '/pages/home/home' });
   },
 
   onBack() {
-    wx.switchTab({ url: '/pages/home/home' });
+    wx.reLaunch({ url: '/pages/home/home' });
   }
 });
 

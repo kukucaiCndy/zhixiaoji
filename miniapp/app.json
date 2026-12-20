@@ -15,7 +15,6 @@
     "pages/profile/edit-profile/edit-profile",
     "pages/wrong-questions/wrong-questions",
     "pages/rank/rank",
-    "pages/knowledge-card/knowledge-card",
     "pages/quiz/quiz",
     "pages/quiz/quiz-result",
     "pages/quiz/quiz-challenge-result",

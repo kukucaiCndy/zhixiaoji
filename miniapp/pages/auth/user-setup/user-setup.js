@@ -1,5 +1,6 @@
 var STORAGE_KEYS = require('../../../utils/constants').STORAGE_KEYS;
 var theme = require('../../../utils/theme');
+var { preference } = require('../../../services/api-client');
 
 var TAG_DATA = [
   { name: 'Python', color: 'blue' },
@@ -224,8 +225,17 @@ Page({
     for (var k in this._selectedNames) {
       if (this._selectedNames[k]) sel.push(k);
     }
+    // 本地存储
     wx.setStorageSync(STORAGE_KEYS.USER_PREFERENCES, sel);
     wx.setStorageSync(STORAGE_KEYS.GUIDE_SHOWN, true);
+
+    // 上报兴趣偏好到后端
+    if (sel.length > 0) {
+      preference.update(null, null, null, null, null, sel).catch(function (err) {
+        console.error('[UserSetup] 偏好上报失败:', err);
+      });
+    }
+
     wx.reLaunch({ url: '/pages/home/home' });
   }
 });

@@ -1,0 +1,176 @@
+[自动热重载] 已开启代码文件保存后自动热重载
+nav-bar.js? [sm]:23 wx.getSystemInfoSync is deprecated.Please use wx.getSystemSetting/wx.getAppAuthorizeSetting/wx.getDeviceInfo/wx.getWindowInfo/wx.getAppBaseInfo instead.
+attached @ nav-bar.js? [sm]:23
+index.js? [sm]:98 [SDK Request] GET http://192.168.16.129:12301/api/v1/auth/me
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:106 [SDK Response] GET http://192.168.16.129:12301/api/v1/auth/me
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "id": "916a10c3-6153-4b76-b338-5e0f6076f6f5",
+    "nickname": "苦苦菜",
+    "avatarUrl": "http://localhost:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/d269e450-4639-49ff-93f8-f6eb061aa23a.jpeg",
+    "email": "sdf@163.com",
+    "address": "河北石家庄",
+    "bio": "测试me接口",
+    "gender": "female",
+    "birthday": "2022-01-12",
+    "name": "苦啊",
+    "status": "normal",
+    "createdAt": "2026-05-12T09:28:40.985Z",
+    "lastActiveAt": "2026-06-26T13:50:32.602Z"
+  },
+  "message": "ok"
+}
+[pages/profile/edit-profile/edit-profile] [Component] <wx-image>: 图片链接 http://192.168.16.129:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/d269e450-4639-49ff-93f8-f6eb061aa23a.jpeg 不再支持 HTTP 协议，请升级到 HTTPS
+VM175:1 [Event] 21 listeners of event WindowInfoChanged have been added, possibly causing memory leak.
+l @ VM175:1
+AA @ VM175:1
+(anonymous) @ VM175:1
+(anonymous) @ VM175:1
+(anonymous) @ VM175:1
+(anonymous) @ VM175:1
+(anonymous) @ VM175:1
+E @ VM175:1
+Promise.then (async)
+t.wasm_initialize @ VM175:1
+A.exports.wasm_initialize @ VM175:1
+K @ VM175:1
+async function (async)
+K @ VM175:1
+gA @ VM175:1
+edit-profile.js? [sm]:55 [EditProfile] onChooseAvatar triggered, tempPath: http://tmp/U-N8MdL7LKEo95a66feb4338bf22356368c7b5ebf1d5.jpg
+edit-profile.js? [sm]:61 [EditProfile] pendingAvatarPath set: http://tmp/U-N8MdL7LKEo95a66feb4338bf22356368c7b5ebf1d5.jpg
+edit-profile.js? [sm]:112 [EditProfile] onSave triggered, pendingAvatarPath: http://tmp/U-N8MdL7LKEo95a66feb4338bf22356368c7b5ebf1d5.jpg
+index.js? [sm]:98 [SDK Request] PATCH http://192.168.16.129:12301/api/v1/me
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:101 [SDK Body] {
+  "nickname": "苦苦菜",
+  "bio": "测试me接口",
+  "name": "苦啊"
+}
+[pages/profile/edit-profile/edit-profile] [Component] <wx-image>: 图片链接 http://192.168.16.129:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/139000c2-7c36-40e4-aad7-c618ab9187c8.jpg 不再支持 HTTP 协议，请升级到 HTTPS
+index.js? [sm]:106 [SDK Response] PATCH http://192.168.16.129:12301/api/v1/me
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "id": "916a10c3-6153-4b76-b338-5e0f6076f6f5",
+    "nickname": "苦苦菜",
+    "avatarUrl": "http://localhost:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/139000c2-7c36-40e4-aad7-c618ab9187c8.jpg",
+    "email": "sdf@163.com",
+    "address": "河北石家庄",
+    "bio": "测试me接口",
+    "gender": "female",
+    "birthday": "2022-01-12",
+    "name": "苦啊"
+  },
+  "message": "ok"
+}
+index.js? [sm]:98 [SDK Request] GET http://192.168.16.129:12301/api/v1/auth/me
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:106 [SDK Response] GET http://192.168.16.129:12301/api/v1/auth/me
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "id": "916a10c3-6153-4b76-b338-5e0f6076f6f5",
+    "nickname": "苦苦菜",
+    "avatarUrl": "http://localhost:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/139000c2-7c36-40e4-aad7-c618ab9187c8.jpg",
+    "email": "sdf@163.com",
+    "address": "河北石家庄",
+    "bio": "测试me接口",
+    "gender": "female",
+    "birthday": "2022-01-12",
+    "name": "苦啊",
+    "status": "normal",
+    "createdAt": "2026-05-12T09:28:40.985Z",
+    "lastActiveAt": "2026-06-26T13:50:32.602Z"
+  },
+  "message": "ok"
+}
+[自动热重载] 已开启代码文件保存后自动热重载
+index.js? [sm]:98 [SDK Request] GET http://192.168.16.129:12301/api/v1/me
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:98 [SDK Request] GET http://192.168.16.129:12302/api/v1/learning/stats
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:98 [SDK Request] GET http://192.168.16.129:12302/api/v1/stationery/stats
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:98 [SDK Request] GET http://192.168.16.129:12302/api/v1/achievements/stats
+index.js? [sm]:99 [SDK Headers] {
+  "Content-Type": "application/json",
+  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MTZhMTBjMy02MTUzLTRiNzYtYjMzOC01ZTBmNjA3NmY2ZjUiLCJ0eXBlIjoidXNlciIsImlhdCI6MTc4MjQ4MTgzMiwiZXhwIjoxNzgyNDg5MDMyfQ.dhCGOsgKHY1oP58JmKJcGYnCoZsla4zSg3_3BhawAoc"
+}
+index.js? [sm]:106 [SDK Response] GET http://192.168.16.129:12301/api/v1/me
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "id": "916a10c3-6153-4b76-b338-5e0f6076f6f5",
+    "nickname": "苦苦菜",
+    "avatarUrl": "http://localhost:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/139000c2-7c36-40e4-aad7-c618ab9187c8.jpg",
+    "email": "sdf@163.com",
+    "address": "河北石家庄",
+    "bio": "测试me接口",
+    "gender": "female",
+    "birthday": "2022-01-12",
+    "name": "苦啊",
+    "status": "normal",
+    "createdAt": "2026-05-12T09:28:40.985Z",
+    "lastActiveAt": "2026-06-26T13:50:32.602Z"
+  },
+  "message": "ok"
+}
+[pages/profile/profile] [Component] <wx-image>: 图片链接 http://localhost:12301/uploads/916a10c3-6153-4b76-b338-5e0f6076f6f5/avatars/139000c2-7c36-40e4-aad7-c618ab9187c8.jpg 不再支持 HTTP 协议，请升级到 HTTPS
+index.js? [sm]:106 [SDK Response] GET http://192.168.16.129:12302/api/v1/learning/stats
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "totalStudyDays": 3,
+    "totalLessonsCompleted": 11,
+    "totalQuizzesAnswered": 12,
+    "quizAccuracy": 33,
+    "streakDays": 0
+  },
+  "message": "ok"
+}
+index.js? [sm]:106 [SDK Response] GET http://192.168.16.129:12302/api/v1/stationery/stats
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "total": 3,
+    "byRarity": {
+      "common": 3,
+      "advanced": 0,
+      "high": 0,
+      "legend": 0
+    },
+    "placedCount": 0
+  },
+  "message": "ok"
+}
+index.js? [sm]:106 [SDK Response] GET http://192.168.16.129:12302/api/v1/achievements/stats
+index.js? [sm]:107 [SDK Result] {
+  "code": 0,
+  "data": {
+    "total": 18,
+    "unlocked": 3,
+    "progress": 17
+  },
+  "message": "ok"
+}

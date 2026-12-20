@@ -1,215 +1,202 @@
 /* ============================================
-   知晓记 · 编辑资料 — Pencil aV3zb 1:1 像素级复刻
-   设计稿 375px → 小程序 750rpx (×2)
-   颜色: 全部走 CSS 变量，支持 light/dark 切换
+   知晓记 · 编辑资料 (EditProfile-L2) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: xOBtV)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
    ============================================ */
 
 .edit-page {
   position: relative;
-  width: 100vw;
   min-height: 100vh;
+  background: #FDFBF7;
+  box-sizing: border-box;
 }
 
-.bg-page {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+/* ===== 虚线分隔 ===== */
+.dashed-line {
+  display: flex;
+  justify-content: space-between;
+  width: 704rpx;
+  height: 4rpx;
+  margin-left: 32rpx; /* x=16 */
+  margin-top: 32rpx; /* 16px gap from NavBar bottom */
 }
 
-/* ===== 装饰元素 ===== */
-.deco {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
+.dash {
+  width: 20rpx;
+  height: 4rpx;
+  background: #2D2D2D;
 }
-
-.deco-star { top: 150rpx; right: 46rpx; width: 24rpx; height: 24rpx; }
-.deco-dot  { top: 1200rpx; left: 60rpx; width: 10rpx; height: 10rpx; }
 
 /* ===== 头像区域 ===== */
 .avatar-section {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 48rpx;
+  width: 100%;
+  margin-top: 52rpx; /* 26px from dashed line bottom */
+}
+
+/* button 包裹头像 + 提示文字，整体可点击触发 chooseAvatar */
+.avatar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.avatar-btn::after {
+  border: none;
 }
 
 .avatar-wrap {
   position: relative;
-  width: 192rpx;
-  height: 192rpx;
-  border-radius: 96rpx;
-  background: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
+  width: 168rpx; /* 80px avatar + 4px shadow offset */
+  height: 168rpx;
+}
+
+.avatar-shadow {
+  position: absolute;
+  top: 8rpx; /* 4px offset */
+  left: 8rpx;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #2D2D2D;
+}
+
+.avatar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #E8C9A0;
+  border: 4rpx solid #2D2D2D;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .avatar-img {
   width: 100%;
   height: 100%;
-  border-radius: 96rpx;
 }
 
-.avatar-placeholder {
-  width: 80rpx;
-  height: 80rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.user-icon {
-  width: 80rpx;
-  height: 80rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.user-icon-head {
-  width: 28rpx;
-  height: 28rpx;
-  border-radius: 50%;
-  background: #FFFFFF;
-}
-
-.user-icon-body {
-  width: 44rpx;
-  height: 26rpx;
-  border-radius: 22rpx 22rpx 0 0;
-  background: #FFFFFF;
-  margin-top: 6rpx;
-}
-
-/* ===== 相机徽章 ===== */
-.camera-badge {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 28rpx;
-  background: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.camera-body {
-  width: 28rpx;
-  height: 20rpx;
-  border: 3rpx solid #FFFFFF;
-  border-radius: 5rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.camera-body::before {
-  content: '';
-  position: absolute;
-  top: -8rpx;
-  left: 9rpx;
-  width: 8rpx;
-  height: 4rpx;
-  background: var(--color-primary);
-  border: 2rpx solid #FFFFFF;
-  border-bottom: none;
-  border-radius: 2rpx 2rpx 0 0;
-}
-
-.camera-lens {
-  width: 10rpx;
-  height: 10rpx;
-  border: 2rpx solid #FFFFFF;
-  border-radius: 50%;
-}
-
-/* ===== 头像提示文字 ===== */
 .avatar-hint {
   display: block;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-tertiary);
-  text-align: center;
-  width: 310rpx;
-  margin-top: 16rpx;
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 22rpx;
+  color: #8D6E63;
+  margin-top: 8rpx; /* 4px from wrap bottom */
 }
 
-/* ===== 分区标题 ===== */
-.section-title {
-  display: block;
-  position: relative;
-  z-index: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin-top: 32rpx;
-  margin-left: 48rpx;
+.avatar-hint::after {
+  border: none;
 }
 
-/* ===== 表单 ===== */
+/* ===== 表单区域 ===== */
 .form {
-  position: relative;
-  z-index: 1;
-  margin: 16rpx 48rpx 0;
   display: flex;
   flex-direction: column;
-  gap: 32rpx;
+  gap: 16rpx; /* 8px between fields */
+  margin-left: 32rpx; /* x=16 */
+  margin-top: 40rpx; /* 20px from avatar hint bottom */
+  width: 686rpx; /* 343px */
+}
+
+.form-item-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  height: 112rpx; /* 56px */
+}
+
+.form-item-shadow {
+  position: absolute;
+  top: 4rpx; /* 2px down, centered horizontally */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 674rpx; /* 337px */
+  height: 112rpx;
+  background: #2D2D2D;
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6] px × 2 */
+  z-index: 0;
 }
 
 .form-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx;
+  height: 112rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px stroke */
+  box-sizing: border-box;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  padding: 28rpx; /* 14px */
   display: flex;
-  flex-direction: column;
-  gap: 8rpx;
-  padding: 32rpx;
-  border-radius: 24rpx;
-  background: var(--color-card);
-  box-shadow: var(--shadow-sm);
+  align-items: center;
+  gap: 20rpx; /* 10px */
+  z-index: 1;
 }
 
 .form-label {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-secondary);
-  line-height: 1.3;
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx; /* 13px */
+  color: #8D6E63;
 }
 
 .form-value {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 500;
-  color: var(--color-text);
-  line-height: 1.3;
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx; /* 13px */
+  color: #2D2D2D;
+}
+
+.arrow-icon {
+  width: 32rpx; /* 16px */
+  height: 32rpx;
 }
 
 /* ===== 保存按钮 ===== */
-.save-btn {
+.save-wrap {
   position: relative;
-  z-index: 1;
+  width: 686rpx; /* 343px */
+  height: 92rpx; /* 46px */
+  margin-left: 32rpx; /* x=16 */
+  margin-top: 504rpx; /* 252px gap from F2 bottom */
+}
+
+.save-shadow {
+  position: absolute;
+  top: 8rpx; /* 4px down, horizontally centered (width diff 8px → 4px each side) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 670rpx; /* 335px */
+  height: 92rpx; /* 46px */
+  background: #2D2D2D;
+  border-radius: 32rpx 8rpx 32rpx 8rpx; /* [16,4,16,4] px × 2 */
+}
+
+.save-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx; /* 343px */
+  height: 92rpx; /* 46px */
+  background: #B5443A;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 96rpx;
-  margin: 50rpx 48rpx 48rpx;
-  border-radius: 24rpx;
-  background: var(--color-primary);
-  box-shadow: var(--shadow-md);
 }
 
-.save-btn-text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 600;
+.save-text {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
   color: #FFFFFF;
 }

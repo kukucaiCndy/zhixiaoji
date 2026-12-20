@@ -1,4 +1,5 @@
 var authService = require('../../../services/auth-service');
+var { profile } = require('../../../services/api-client');
 var theme = require('../../../utils/theme');
 
 Page({
@@ -9,15 +10,12 @@ Page({
     name: '',
     bio: '',
     saving: false,
-    uploading: false,
-    statusBarHeight: 44,
-    navBarHeight: 48,
-    dashes: new Array(20).fill(0)
+    // 待上传的头像临时路径（用户选择后、提交前仅本地预览）
+    pendingAvatarPath: ''
   },
 
   onLoad() {
     this.setData({ theme: theme.getEffectiveTheme() });
-    this.initNavBar();
     this.loadUserInfo();
   },
 
@@ -27,17 +25,6 @@ Page({
 
   onThemeChange(effective) {
     this.setData({ theme: effective });
-  },
-
-  initNavBar() {
-    var systemInfo = wx.getSystemInfoSync();
-    var menuButton = wx.getMenuButtonBoundingClientRect();
-    var statusBarHeight = systemInfo.statusBarHeight || 44;
-    var navBarHeight = (menuButton.top - statusBarHeight) * 2 + menuButton.height;
-    this.setData({
-      statusBarHeight: statusBarHeight,
-      navBarHeight: navBarHeight || 48
-    });
   },
 
   loadUserInfo() {
@@ -62,35 +49,13 @@ Page({
     });
   },
 
-  onChooseAvatar() {
-    var that = this;
-    wx.chooseImage({
-      count: 1,
-      sizeType: ['compressed'],
-      sourceType: ['album', 'camera'],
-      success(chooseRes) {
-        var tempPath = chooseRes.tempFilePaths[0];
-        that.setData({ uploading: true });
-        wx.showLoading({ title: '上传中...', mask: true });
-        authService.uploadAvatar(tempPath).then(function (uploadRes) {
-          wx.hideLoading();
-          that.setData({ uploading: false });
-          if (uploadRes.success) {
-            getApp().loadUserInfo().then(function (user) {
-              if (user) {
-                that.setData({ avatarUrl: user.avatarUrl || '' });
-              }
-            });
-            wx.showToast({ title: '头像已更新', icon: 'success' });
-          } else {
-            wx.showToast({ title: uploadRes.message || '上传失败', icon: 'none' });
-          }
-        }).catch(function () {
-          wx.hideLoading();
-          that.setData({ uploading: false });
-          wx.showToast({ title: '头像上传失败', icon: 'none' });
-        });
-      }
+  // 仅选择头像，本地预览，不调用后端接口
+  onChooseAvatar(e) {
+    var tempPath = e.detail.avatarUrl;
+    if (!tempPath) return;
+    this.setData({
+      avatarUrl: tempPath,
+      pendingAvatarPath: tempPath
     });
   },
 
@@ -141,31 +106,52 @@ Page({
 
   onSave() {
     var that = this;
+    if (this.data.saving) return;
     this.setData({ saving: true });
     wx.showLoading({ title: '保存中...', mask: true });
-    var userInfo = getApp().globalData.userInfo || {};
-    var userId = userInfo.id || userInfo._id || userInfo.userId || '';
-    if (!userId) {
-      wx.hideLoading();
-      that.setData({ saving: false });
-      wx.showToast({ title: '用户信息异常，请重新登录', icon: 'none' });
+
+    // 1. 若用户更换了头像，先上传头像，再更新资料
+    if (this.data.pendingAvatarPath) {
+      authService.uploadAvatar(this.data.pendingAvatarPath).then(function (uploadRes) {
+        if (uploadRes.success && uploadRes.avatarUrl) {
+          // 上传成功，用后端返回的 URL 更新头像显示
+          that.setData({
+            avatarUrl: uploadRes.avatarUrl,
+            pendingAvatarPath: ''
+          });
+          that.updateProfile();
+        } else {
+          wx.hideLoading();
+          that.setData({ saving: false });
+          wx.showToast({ title: uploadRes.message || '头像上传失败', icon: 'none' });
+        }
+      }).catch(function () {
+        wx.hideLoading();
+        that.setData({ saving: false });
+        wx.showToast({ title: '头像上传失败', icon: 'none' });
+      });
       return;
     }
 
-    var data = {
-      nickname: that.data.nickname,
-      name: that.data.name,
-      bio: that.data.bio,
-      email: '',
-      address: '',
-      gender: '',
-      birthday: ''
-    };
+    // 2. 无头像变更，直接更新资料
+    this.updateProfile();
+  },
 
-    authService.updateUser(userId, data).then(function (res) {
+  updateProfile() {
+    var that = this;
+    // SDK profile.updateProfile() 无需传 userId，从 Token 自动获取
+    profile.updateProfile(
+      that.data.nickname,
+      null,   // email
+      null,   // address
+      that.data.bio,
+      null,   // gender
+      null,   // birthday
+      that.data.name
+    ).then(function (res) {
       wx.hideLoading();
       that.setData({ saving: false });
-      if (res.success) {
+      if (res.code === 0) {
         wx.showToast({ title: '保存成功', icon: 'success' });
         getApp().loadUserInfo().then(function () {
           wx.navigateBack();
@@ -178,9 +164,5 @@ Page({
       that.setData({ saving: false });
       wx.showToast({ title: '网络异常，请重试', icon: 'none' });
     });
-  },
-
-  onBack() {
-    wx.navigateBack();
   }
 });

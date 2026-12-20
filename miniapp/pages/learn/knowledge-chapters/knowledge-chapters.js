@@ -1,5 +1,4 @@
 var knowledgeApi = require('../../../services/knowledge-api');
-var progressStore = require('../../../utils/progress-store');
 var theme = require('../../../utils/theme');
 
 var CHAPTER_ICON_BG_COLORS = ['#EEF2FF', '#ECFEFF', '#FEF3C7', '#DCFCE7', '#F3E8FF', '#FCE7F3', '#FFF7ED', '#E0F2FE', '#F0FDF4', '#FEF2F2'];
@@ -37,37 +36,10 @@ Page({
 
   onShow: function () {
     this.setData({ theme: theme.getEffectiveTheme() });
-    if (!this._loaded) return;
-    this.refreshLocksAndProgress();
   },
 
   onThemeChange: function (effective) {
     this.setData({ theme: effective });
-  },
-
-  /**
-   * 从 webview 返回后刷新锁定状态和进度
-   */
-  refreshLocksAndProgress: function () {
-    var chapters = this.data.chapters;
-    if (!chapters || chapters.length === 0) return;
-
-    chapters = progressStore.computeChapterLocks(chapters);
-
-    for (var i = 0; i < chapters.length; i++) {
-      var ch = chapters[i];
-      if (ch.lessons && ch.lessons.length > 0 && !ch.lessonsLoading) {
-        var completedCount = 0;
-        for (var j = 0; j < ch.lessons.length; j++) {
-          ch.lessons[j].completed = progressStore.isLessonCompleted(ch.lessons[j].id);
-          if (ch.lessons[j].completed) completedCount++;
-        }
-        ch.lessons = progressStore.computeLessonLocks(ch.lessons);
-        ch.progressPercent = Math.round(completedCount / ch.lessons.length * 100);
-      }
-    }
-
-    this.setData({ chapters: chapters });
   },
 
   loadSubjectDetail: function (subjectId) {
@@ -75,16 +47,18 @@ Page({
     self.setData({ loading: true });
     knowledgeApi.getKnowledgeChapterDetail(subjectId).then(function (data) {
       var chapters = (data.chapters || []).map(function (ch) {
+        // 后端返回 status: 'completed'|'active'|'locked'
+        var status = ch.status || 'locked';
         return {
           id: ch.id,
           title: ch.title,
           sortOrder: ch.sortOrder,
-          unlockPoints: ch.unlockPoints || 0,
+          status: status,
+          locked: status === 'locked',
           expanded: false,
           lessons: [],
           lessonsLoading: false,
-          progressPercent: 0,
-          locked: false
+          progressPercent: 0
         };
       });
 
@@ -137,26 +111,25 @@ Page({
       ['chapters[' + index + '].lessonsLoading']: true
     });
 
-    knowledgeApi.listLessons({ chapterId: chapter.id }).then(function (lessons) {
+    knowledgeApi.listLessons(chapter.id).then(function (lessons) {
+      // 后端返回 status: 'completed'|'active'|'locked'
       var lessonsData = (lessons || []).map(function (ls, li) {
+        var status = ls.lessonStatus || 'locked';
         return {
           id: ls.id,
           title: ls.title,
           number: ls.number || (li + 1),
           sortOrder: ls.sortOrder,
-          unlockPoints: ls.unlockPoints || 0,
-          locked: false,
-          completed: false
+          status: status,
+          locked: status === 'locked',
+          completed: status === 'completed'
         };
       });
 
-      // 标记已完成 + 计算锁定
       var completedCount = 0;
       for (var i = 0; i < lessonsData.length; i++) {
-        lessonsData[i].completed = progressStore.isLessonCompleted(lessonsData[i].id);
         if (lessonsData[i].completed) completedCount++;
       }
-      lessonsData = progressStore.computeLessonLocks(lessonsData);
       var progressPercent = lessonsData.length > 0 ? Math.round(completedCount / lessonsData.length * 100) : 0;
 
       self.setData({
@@ -165,11 +138,6 @@ Page({
         ['chapters[' + index + '].progressPercent']: progressPercent,
         ['chapters[' + index + '].lessonCount']: lessonsData.length
       });
-
-      // 重新计算所有章节锁定状态
-      var chapters = self.data.chapters;
-      progressStore.computeChapterLocks(chapters);
-      self.setData({ chapters: chapters });
     }).catch(function (err) {
       console.error('[KnowledgeChapters] Failed to load lessons:', err);
       self.setData({
@@ -187,7 +155,7 @@ Page({
     if (!chapter) return;
 
     if (chapter.locked) {
-      wx.showToast({ title: '请先完成上一章', icon: 'none' });
+      wx.showToast({ title: '完成前一章节后解锁', icon: 'none' });
       return;
     }
 
@@ -226,13 +194,13 @@ Page({
     if (!lesson) return;
 
     if (lesson.locked) {
-      wx.showToast({ title: '请先完成前一节', icon: 'none' });
+      wx.showToast({ title: '完成前一节后解锁', icon: 'none' });
       return;
     }
 
     wx.navigateTo({
-      url: '/pages/knowledge-card/knowledge-card?chapterId=' + chapter.id
-        + '&currentLesson=' + lessonIndex
+      url: '/pages/learn/lesson-content/lesson-content?id=' + lesson.id
+        + '&title=' + encodeURIComponent(lesson.title || '')
     });
   }
 });

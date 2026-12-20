@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onActivated } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
@@ -483,24 +483,53 @@ const previewLoading = ref(false)
 function handlePreviewSection(sectionId: number) {
   previewLoading.value = true
   previewDialogVisible.value = true
-  try {
-    // Find section data from already-loaded chapters
-    for (const ch of chapters.value) {
-      const sec = ch.sections.find((s) => s.id === sectionId)
-      if (sec) {
-        previewSection.value = {
-          id: sectionId,
-          title: sec.title,
-          htmlContent: sec.htmlContent,
-          chapterId: 0,
-          chapterName: '',
-          knowledgePoint: sec.knowledgePoint,
-          sortOrder: sec.sortOrder
-        } as ISection
-        return
-      }
-    }
+  // Find section info from local data first (for title etc.)
+  let localSec: ISectionLocal | null = null
+  for (const ch of chapters.value) {
+    const found = ch.sections.find((s) => s.id === sectionId)
+    if (found) { localSec = found; break }
+  }
+  if (!localSec) {
     ElMessage.error('未找到小节数据')
+    previewLoading.value = false
+    return
+  }
+  // Set title immediately from local data
+  previewSection.value = {
+    id: sectionId,
+    title: localSec.title,
+    htmlContent: '',
+    chapterId: 0,
+    chapterName: '',
+    knowledgePoint: localSec.knowledgePoint,
+    sortOrder: localSec.sortOrder
+  } as ISection
+  // Fetch latest content from backend
+  fetchSectionContentForPreview(sectionId)
+}
+
+async function fetchSectionContentForPreview(sectionId: number) {
+  try {
+    const res = await knowledgeApi.getSection(sectionId)
+    if (res.code === 0 && res.data) {
+      const sec = res.data as ISection
+      previewSection.value = {
+        id: sectionId,
+        title: sec.title,
+        htmlContent: sec.htmlContent || '',
+        chapterId: 0,
+        chapterName: '',
+        knowledgePoint: sec.knowledgePoint,
+        sortOrder: sec.sortOrder
+      } as ISection
+      // Sync local cache
+      for (const ch of chapters.value) {
+        const found = ch.sections.find((s) => s.id === sectionId)
+        if (found) { found.htmlContent = sec.htmlContent || ''; break }
+      }
+    } else {
+      ElMessage.error('获取小节内容失败')
+    }
   } catch {
     ElMessage.error('获取小节内容失败')
   } finally {
@@ -511,6 +540,42 @@ function handlePreviewSection(sectionId: number) {
 // ==================== Lifecycle ====================
 
 onMounted(fetchData)
+
+// Refresh data when returning from edit pages (keep-alive activated)
+onActivated(() => {
+  if (subject.value) {
+    refreshSectionsContent()
+  }
+})
+
+async function refreshSectionsContent() {
+  try {
+    const chRes = await knowledgeApi.getChapters(subjectId.value)
+    const chList = (chRes.code === 0 ? chRes.data : []) as IChapter[]
+    if (chList.length > 0) {
+      const sectionResults = await Promise.all(
+        chList.map((ch) => knowledgeApi.getSections(ch.id))
+      )
+      chList.forEach((ch, i) => {
+        const secRes = sectionResults[i]
+        const secList = secRes.code === 0 ? (secRes.data as ISection[]) || [] : []
+        const localCh = chapters.value.find((c) => String(c.id) === String(ch.id))
+        if (localCh) {
+          secList.forEach((sec) => {
+            const localSec = localCh.sections.find((s) => s.id === sec.id)
+            if (localSec) {
+              localSec.htmlContent = sec.htmlContent || ''
+              if (sec.title) localSec.title = sec.title
+              if (sec.knowledgePoint) localSec.knowledgePoint = sec.knowledgePoint
+            }
+          })
+        }
+      })
+    }
+  } catch {
+    // Silent refresh, don't show error
+  }
+}
 </script>
 
 <template>

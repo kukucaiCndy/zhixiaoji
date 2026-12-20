@@ -1,83 +1,116 @@
-<view class="profile-page" data-theme="{{theme}}">
-  <!-- 页面背景 -->
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
+<view class="profile-page">
+  <!-- 状态栏背景：固定覆盖顶部安全区 -->
+  <view class="status-bar" style="height: {{safeTop}}rpx;"></view>
 
-  <!-- Header -->
-  <view class="header">
-    <image class="header-bg" src="/assets/images/{{theme}}/bg/bg_navbar.png" mode="aspectFill" />
-    <text class="title">我的</text>
-  </view>
+  <!-- 页面内容：向下偏移安全区超出设计稿的部分 -->
+  <view class="profile-content" style="margin-top: {{safeOffset}}rpx;">
+    <!-- 页面标题 x=16, y=54 -->
+    <text class="page-title">我的</text>
 
-  <!-- 装饰 -->
-  <image class="deco deco-wave" src="/assets/images/{{theme}}/deco/deco_wave.png" mode="aspectFit" />
-  <image class="deco deco-circle" src="/assets/images/{{theme}}/deco/deco_circle.png" mode="aspectFit" />
-  <image class="deco deco-star" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-  <image class="deco deco-dot" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
-
-  <scroll-view class="scroll-content" scroll-y enhanced show-scrollbar="{{false}}">
-    <view class="scroll-inner">
-
-      <!-- User Card -->
-      <view class="user-card" bindtap="onEditProfile">
-        <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_user_card.png" mode="aspectFill" />
-        <view class="avatar-wrap">
-          <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" />
-          <image wx:else class="avatar-placeholder" src="/assets/images/icons/icon_user_avatar.png" mode="aspectFit" />
-        </view>
-        <text class="user-name">{{userInfo.nickname || '学习者'}}</text>
-        <text class="user-id">ID: {{userInfo.userId || '8829301'}}</text>
-        <view class="user-score">
-          <text class="score-val">{{userInfo.points || '1,280'}}</text>
-        </view>
-      </view>
-
-      <!-- Menu List -->
-      <view class="menu-list">
-        <view class="menu-item" bindtap="onMenuItem" data-action="achievements">
-          <image class="menu-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-          <view class="menu-icon menu-icon-1">
-            <image src="/assets/images/icons/icon_trophy_new.png" mode="aspectFit" />
-          </view>
-          <text class="menu-label">我的成就</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-item" bindtap="onMenuItem" data-action="favorites">
-          <image class="menu-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-          <view class="menu-icon menu-icon-2">
-            <image src="/assets/images/icons/icon_bookmark_new.png" mode="aspectFit" />
-          </view>
-          <text class="menu-label">收藏内容</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-item" bindtap="onSetting" data-action="settings">
-          <image class="menu-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-          <view class="menu-icon menu-icon-3">
-            <image src="/assets/images/icons/icon_settings_new.png" mode="aspectFit" />
-          </view>
-          <text class="menu-label">设置</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-item" bindtap="onSetting" data-action="about">
-          <image class="menu-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-          <view class="menu-icon menu-icon-3">
-            <image src="/assets/images/icons/icon_info_new.png" mode="aspectFit" />
-          </view>
-          <text class="menu-label">关于</text>
-          <text class="menu-arrow">›</text>
-        </view>
-        <view class="menu-item" bindtap="onSetting" data-action="preferences">
-          <image class="menu-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-          <view class="menu-icon menu-icon-2">
-            <image src="/assets/images/icons/icon_sliders.png" mode="aspectFit" />
-          </view>
-          <text class="menu-label">学习偏好</text>
-          <text class="menu-arrow">›</text>
-        </view>
-      </view>
-
-      <view class="bottom-placeholder"></view>
+    <!-- 虚线分隔 y=96, 20 个短横线 -->
+    <view class="dash-line">
+      <view class="dash" wx:for="{{20}}" wx:key="*this"></view>
     </view>
-  </scroll-view>
+
+    <!-- 用户卡 x=16, y=118, w=340, h=130, r=[15,25,20,10] -->
+    <view class="user-card" bindtap="onEditProfile">
+      <view class="user-row">
+        <view class="user-avatar">
+          <image wx:if="{{userInfo.avatar}}" class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" />
+        </view>
+        <view class="user-info">
+          <text class="user-name">{{userInfo.nickname || '小明'}}</text>
+          <text class="user-title">{{userInfo.levelTitle || 'Lv.3 逻辑思考者'}}</text>
+        </view>
+      </view>
+      <view class="user-stats">
+        <view class="stat-col">
+          <text class="stat-val points">{{userInfo.points != null ? userInfo.points : '1,280'}}</text>
+          <text class="stat-label">积分</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-val streak">{{streakDays != null ? streakDays : '12'}}天</text>
+          <text class="stat-label">连续学习</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 2×2 -->
+    <!-- 我的书桌 x=16, y=266 -->
+    <view class="quick-card quick-card-desk" bindtap="onDesk">
+      <view class="quick-icon-wrap" style="background-color: #9BB89C;">
+        <image class="quick-icon" src="/assets/icons/icon-book-open.png" mode="aspectFit" />
+      </view>
+      <view class="quick-text">
+        <text class="quick-title">我的书桌</text>
+        <text class="quick-desc">{{stationeryCount != null ? stationeryCount : '23'}}件文具</text>
+      </view>
+    </view>
+
+    <!-- 我的成就 x=191, y=266 -->
+    <view class="quick-card quick-card-achievement" bindtap="onAchievement">
+      <view class="quick-icon-wrap" style="background-color: #E6B566;">
+        <image class="quick-icon" src="/assets/icons/icon-trophy.png" mode="aspectFit" />
+      </view>
+      <view class="quick-text">
+        <text class="quick-title">我的成就</text>
+        <text class="quick-desc">{{achievementProgress || '8/18'}}</text>
+      </view>
+    </view>
+
+    <!-- 积分明细 x=16, y=366 -->
+    <view class="quick-card quick-card-points" bindtap="onPoints">
+      <view class="quick-icon-wrap" style="background-color: #B5443A;">
+        <image class="quick-icon" src="/assets/icons/icon-star.png" mode="aspectFit" />
+      </view>
+      <view class="quick-text">
+        <text class="quick-title">积分明细</text>
+        <text class="quick-desc">收支记录</text>
+      </view>
+    </view>
+
+    <!-- 学习统计 x=191, y=366 -->
+    <view class="quick-card quick-card-stats" bindtap="onStats">
+      <view class="quick-icon-wrap" style="background-color: #A8C4D8;">
+        <image class="quick-icon" src="/assets/icons/icon-chart-column.png" mode="aspectFit" />
+      </view>
+      <view class="quick-text">
+        <text class="quick-title">学习统计</text>
+        <text class="quick-desc">详细数据</text>
+      </view>
+    </view>
+
+    <!-- 更多 -->
+    <text class="more-label">更多</text>
+
+    <!-- 菜单列表 -->
+    <view class="menu-item menu-rank" bindtap="onRank">
+      <image class="menu-icon" src="/assets/icons/icon-trophy-red.png" mode="aspectFit" />
+      <text class="menu-label">排行榜</text>
+      <image class="menu-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+    </view>
+
+    <view class="menu-item menu-invite" bindtap="onInvite">
+      <image class="menu-icon" src="/assets/icons/icon-gift-red.png" mode="aspectFit" />
+      <text class="menu-label">邀请好友</text>
+      <image class="menu-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+    </view>
+
+    <view class="menu-item menu-favorite" bindtap="onFavorite">
+      <image class="menu-icon" src="/assets/icons/icon-bookmark-red.png" mode="aspectFit" />
+      <text class="menu-label">我的收藏</text>
+      <image class="menu-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+    </view>
+
+    <view class="menu-item menu-settings" bindtap="onSettings">
+      <image class="menu-icon" src="/assets/icons/icon-settings-red.png" mode="aspectFit" />
+      <text class="menu-label">设置</text>
+      <image class="menu-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="page-spacer"></view>
+  </view>
 
   <tab-bar activeIndex="3" bind:change="onTabChange"></tab-bar>
 </view>

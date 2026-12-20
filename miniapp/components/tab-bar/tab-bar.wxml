@@ -1,18 +1,18 @@
 <view class="tab-bar">
   <view class="tab-item {{activeIndex === 0 ? 'active' : ''}}" bindtap="onTabTap" data-index="0">
-    <image class="tab-icon" src="/assets/icons/tab-home.png" mode="aspectFit" />
+    <image class="tab-icon" src="{{activeIndex === 0 ? '/assets/icons/tab-home-active.png' : '/assets/icons/tab-home.png'}}" mode="aspectFit" />
     <text class="tab-label">首页</text>
   </view>
   <view class="tab-item {{activeIndex === 1 ? 'active' : ''}}" bindtap="onTabTap" data-index="1">
-    <image class="tab-icon" src="/assets/icons/tab-learn.png" mode="aspectFit" />
+    <image class="tab-icon" src="{{activeIndex === 1 ? '/assets/icons/tab-learn-active.png' : '/assets/icons/tab-learn.png'}}" mode="aspectFit" />
     <text class="tab-label">学习</text>
   </view>
   <view class="tab-item {{activeIndex === 2 ? 'active' : ''}}" bindtap="onTabTap" data-index="2">
-    <image class="tab-icon" src="/assets/icons/tab-practice.png" mode="aspectFit" />
+    <image class="tab-icon" src="{{activeIndex === 2 ? '/assets/icons/tab-practice-active.png' : '/assets/icons/tab-practice.png'}}" mode="aspectFit" />
     <text class="tab-label">练习</text>
   </view>
   <view class="tab-item {{activeIndex === 3 ? 'active' : ''}}" bindtap="onTabTap" data-index="3">
-    <image class="tab-icon" src="/assets/icons/tab-profile.png" mode="aspectFit" />
+    <image class="tab-icon" src="{{activeIndex === 3 ? '/assets/icons/tab-profile-active.png' : '/assets/icons/tab-profile.png'}}" mode="aspectFit" />
     <text class="tab-label">我的</text>
   </view>
 </view>

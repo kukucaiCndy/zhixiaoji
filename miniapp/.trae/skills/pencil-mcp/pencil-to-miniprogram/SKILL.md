@@ -1,9 +1,21 @@
 ---
 name: "pencil-to-miniprogram"
-description: "Converts Pencil MCP .pen design files to WeChat Mini Program code (WXML+WXSS+JS) with precise 1:1 visual replication. Invoke when user needs to implement a page from a Pencil design稿."
+description: "Converts Pencil MCP .pen design files to WeChat Mini Program code (WXML+WXSS+JS) with precise 1:1 visual replication. Invoke when user needs to implement a page from a Pencil design file."
 ---
 
 # Pencil → 微信小程序 标准工作流
+
+## ⛔ 脑补禁令（最高优先级）
+
+> **设计稿是唯一事实来源。任何代码中的数值、颜色、文本、布局都必须能在设计稿数据中找到对应来源。如数据缺失或不完整，必须重新查询设计稿，禁止凭经验/习惯/审美补全。**
+
+违反禁令的典型行为：
+- 设计稿中某个区域的间距未读取到 → 自行估算一个值填进去 ❌
+- 某个图标的颜色数据不完整 → 使用常见默认色 ❌
+- 看到 `"..."` 截断标记 → 忽略它继续写代码 ❌
+- 某个文本节点的内容被截断 → 从截图猜测文字 ❌
+
+**正确做法**：数据不完整 → 提高 readDepth 重新查询 → 仍不完整 → 提高 searchDepth 重新查询 → 确认获取完整数据后才写代码。
 
 ## 前置条件
 
@@ -23,69 +35,197 @@ description: "Converts Pencil MCP .pen design files to WeChat Mini Program code 
 
 ## 流程总览
 
+> **⛔ 6 步必须按顺序执行，每步有明确的「进入条件」和「完成标志」。不得跳步、不得合并步骤、不得在数据未完整时进入下一步。**
+
 ```
-① 读取设计稿 → ② 提取信息 → ③ 编写 WXML → ④ 编写 WXSS → ⑤ 对接 JS → ⑥ 走查验证
-   editor_state    batch_get      结构还原      像素级样式     交互/数据      截图对比
-   +batch_get      +snapshot      +image标签     +rpx换算      +默认值       +坑点复查
-   +screenshot     +variables     +层级关系      +阴影换算
+① 读取设计稿数据
+   进入条件：Pencil MCP 已加载 .pen ✓
+   完成标志：所有 5 个调用返回 ✓ + 无 `"..."` 截断 ✓ + 截断检测通过 ✓
+       ↓
+② 提取关键信息
+   进入条件：① 完成标志全部满足
+   完成标志：提取表完整 ✓（文本/尺寸/颜色/字体/间距/效果/图标 7 类全有值）
+       ↓
+③ 编写 WXML
+   进入条件：② 完成标志全部满足
+   完成标志：每个设计稿区域都有对应的 WXML 结构 ✓
+       ↓
+④ 编写 WXSS
+   进入条件：③ 完成标志全部满足
+   完成标志：每个样式值都从 ② 提取表换算得来 ✓
+       ↓
+⑤ 对接 JS 和交互
+   进入条件：④ 完成标志全部满足
+   完成标志：事件绑定 + 默认数据处理完成 ✓
+       ↓
+⑥ 走查验证
+   进入条件：⑤ 完成标志全部满足
+   完成标志：3 遍走查全部通过 ✓
 ```
 
 ---
 
 ## ① 读取设计稿数据（不可缩减）
 
-**以下 5 个调用缺一不可，必须并行调用：**
+> **⛔ 以下 5 个调用缺一不可，必须并行发起。调用完成后，必须先通过「截断检测」和「完整性验证」才能进入 ②。**
+
+### 1.1 并行发起 5 个调用
 
 ```javascript
 // 1. 确认文件状态和获取顶层节点 ID
 mcp__pencil__get_editor_state({ include_schema: true })
 
-// 2. 读取目标页面完整节点树（⚠️ resolveVariables: true 必须开启）
+// 2. 读取目标页面完整节点树
 mcp__pencil__batch_get({
-  filePath: ".../new.pen",
-  nodeIds: ["RweGQ"],
-  readDepth: 6,          // ⚠️ 最小 4，推荐 6：深入到叶子节点才能拿到 gap/padding/justifyContent/fontSize 等布局属性
-  resolveVariables: true  // ⚠️ 必须：获取解析后的 hex 值，否则拿到的可能是 $primary 引用
+  filePath: ".../design.pen",
+  nodeIds: ["目标页面FrameID"],
+  readDepth: 8,           // ⚠️ 强制最小 8，不设上限。页面的多层嵌套必须全部展开
+  resolveVariables: true   // ⚠️ 必须：获取解析后的 hex 值
 })
 
 // 3. 获取精确布局（用于间距计算）
 mcp__pencil__snapshot_layout({
-  filePath: ".../new.pen",
-  parentId: "RweGQ",
-  maxDepth: 4             // 足够看到所有区域层
+  filePath: ".../design.pen",
+  parentId: "目标页面FrameID",
+  maxDepth: 6              // ⚠️ 强制最小 6，确保穿透所有区域层
 })
 
-// 4. 获取截图（⚠️ 第一步就获取，全程对照，不是最后才看）
+// 4. 获取截图（第一步就获取，全程对照）
 mcp__pencil__get_screenshot({
-  filePath: ".../new.pen",
-  nodeId: "RweGQ"
+  filePath: ".../design.pen",
+  nodeId: "目标页面FrameID"
 })
 
-// 5. 获取设计变量（确保 token 值一致）
-mcp__pencil__get_variables({ filePath: ".../new.pen" })
+// 5. 获取设计变量
+mcp__pencil__get_variables({ filePath: ".../design.pen" })
 ```
 
-**⚠️ 常见错误：**
-- `resolveVariables: true` 忘了传 → 拿到 `"$primary"` 字符串而非 `"#2D3E5F"`
-- `readDepth` 设太浅（<4）→ 遗漏深层 gap/padding/fontSize，拿到 `"..."` 截断
-- 截图放在最后才获取 → 应该第一步获取，写入代码时随时对照
-- 用 demo.pen（风格样图）替代 design.pen → demo 只有简化结构，design 才是精确 1:1 像素稿
+### 1.2 截断检测（强制，调用返回后立即执行）
+
+> **关键**：`batch_get` 返回的节点属性中，如果值显示为 `"..."` 字符串，说明 readDepth 不够深，该节点的内部属性被截断了。**必须立即重新查询，不得带着截断数据进入 ②。**
+
+**检测方法**：逐节点检查 batch_get 返回结果中每个子节点的以下属性：
+- `children`：是否为 `"..."` → 子节点被截断
+- `fontSize`、`fontFamily`、`fontWeight`：是否为 `"..."` → 文本样式被截断
+- `padding`、`gap`：是否为 `"..."` → 布局属性被截断
+- 任何属性值为 `"..."` → **截断确认**
+
+**截断处理流程**：
+
+```
+检测到任何 "..." 截断
+       ↓
+提高 readDepth：当前值 × 2（如 8→16）
+       ↓
+重新调用 batch_get（保持其他参数不变）
+       ↓
+再次截断检测
+       ↓ 仍有截断
+继续提高 readDepth（不设上限，直到无截断）
+       ↓ 无截断
+进入 1.3 完整性验证
+```
+
+### 1.3 完整性验证（截断检测通过后执行）
+
+> **确认获取了页面的所有信息，没有任何遗漏。**
+
+| 验证项 | 检查方法 | 不通过处理 |
+|--------|---------|-----------|
+| 所有 texto 节点的 `content` 可读 | 逐 text 节点检查无截断 | 提高 readDepth 重新查询 |
+| 所有 frame 节点的 `width`/`height` 可读 | 逐 frame 节点检查尺寸为具体数值 | 提高 readDepth 重新查询 |
+| 所有颜色值为具体 hex（非 `$primary` 等引用） | `resolveVariables: true` 确保了解析 | 确认参数后重新查询 |
+| 所有 icon 节点的 `icon` 和 `library` 可读 | 逐 icon 节点检查 | 提高 readDepth 重新查询 |
+| 所有 effect 节点的 shadow 属性完整 | 逐 effect 检查 blur/color/offset | 提高 readDepth 重新查询 |
+| snapshot_layout 返回了所有区域的坐标 | 对比 batch_get 的 frame 数量与 snapshot 的矩形数量 | 提高 maxDepth 重新查询 |
+
+> **⛔ 完整性验证不通过 → 回到 1.2 重新查询。全部通过后才能进入 ②。**
 
 ---
 
-## ② 提取关键信息（防止遗漏）
+## ② 提取关键信息（防止遗漏，禁止脑补）
 
-### 必须提取的六类信息
+> **⛔ 本步骤的目标：将第 ① 步返回的所有设计稿数据整理为结构化的提取表。表中每个值都必须能从设计稿数据中找到来源行。本步骤不写任何代码，只产出提取表。**
 
-| 类别 | 提取内容 | 用途 |
-|------|---------|------|
-| **文本** | 所有 `text` 节点的 `content` | 确保 WXML 无遗漏 |
-| **尺寸** | `width`, `height`, `x`, `y` | 换算 rpx，计算间距 |
-| **颜色** | `fill`, `color`, `stroke` | WXSS 精确还原 |
-| **字体** | `fontFamily`, `fontSize`, `fontWeight` | 字体栈 + rpx 换算 |
-| **间距** | `padding`, `gap`, `layout` | flex 布局参数 |
-| **效果** | `cornerRadius`, `effect`(shadow) | 圆角 + 阴影换算 |
-| **图标** | `icon`, `library`, `fill` | 导出 PNG 或映射替代方案 |
+### 2.0 先输出提取表，后写代码
+
+> **顺序铁律**：在开始编写 WXML 之前，必须先把以下 7 张提取表全部输出。表中任何一个「—」空值都是未提取完成的信号，不得进入 ③。
+
+> **⛔ 强制确认机制**：提取表输出后，**必须暂停并等待用户确认**。话术：
+> "以上是设计稿数据提取表，请核对数值是否与设计稿一致。确认无误后回复「确认」，我将开始编写代码。"
+>
+> **不得在同一轮回复中连续输出提取表和代码。** 用户回复「确认」或「无误」后，才进入 §③。
+
+### 2.1 必须提取的七类信息
+
+| 类别 | 提取内容 | 用途 | 缺失处理 |
+|------|---------|------|---------|
+| **文本** | 所有 `text` 节点的 `content` | 确保 WXML 无遗漏 | 提高 readDepth 重新 batch_get |
+| **尺寸** | `width`, `height`, `x`, `y` | 换算 rpx，计算间距 | 用 snapshot_layout 补全 |
+| **颜色** | `fill`, `color`, `stroke` | WXSS 精确还原 | 提高 readDepth 重新 batch_get |
+| **字体** | `fontFamily`, `fontSize`, `fontWeight` | 字体栈 + rpx 换算 | 提高 readDepth 重新 batch_get |
+| **间距** | `padding`, `gap`, `layout` | flex 布局参数 | 提高 readDepth 重新 batch_get |
+| **效果** | `cornerRadius`, `effect`(shadow) | 圆角 + 阴影换算 | 提高 readDepth 重新 batch_get |
+| **图标** | `icon`, `library`, `fill` | 导出 PNG 或映射替代方案 | 提高 readDepth 重新 batch_get |
+
+> **⛔ 以上 7 类的任何缺失都不是跳过该类的理由，而是重新查询设计稿的命令。**
+
+### 2.2 提取表输出格式（模板）
+
+提取完成后，必须以下列格式输出。**每行标注数据来源（batch_get 节点路径 或 snapshot_layout 坐标）。**
+
+```
+=== 页面：[页面名称] (FrameID: xxx) ===
+
+## 文本提取表
+| 节点路径 | 文本内容 | 用途（标题/按钮/标签/描述） |
+|---------|---------|-------------------------|
+| Header/Title | "我的学习" | 页面标题 |
+
+## 尺寸提取表
+| 节点路径 | W(px) | H(px) | X(px) | Y(px) | 数据来源 |
+|---------|-------|-------|-------|-------|---------|
+| PageFrame | 375 | 812 | 0 | 0 | snapshot_layout |
+
+## 颜色提取表
+| 节点路径 | 属性 | Hex 值 | 用途 |
+|---------|------|--------|------|
+| Header | fill | #FFFFFF | 导航栏背景 |
+
+## 字体提取表
+| 节点路径 | fontFamily | fontSize(px) | fontWeight | 数据来源 |
+|---------|-----------|-------------|------------|---------|
+| HeroCard/Title | Inter | 18 | 600 | batch_get readDepth:8 |
+
+## 间距提取表
+| 父节点路径 | 属性 | 值(px) | 影响子节点 |
+|-----------|------|--------|-----------|
+| QuickActionsRow | gap | 12 | actionBtn1, actionBtn2... |
+
+## 效果提取表
+| 节点路径 | cornerRadius(px) | shadow blur(x,y,color) | 数据来源 |
+|---------|-----------------|----------------------|---------|
+| HeroCard | 16 | (0,6,20,#2D3E5F25) | batch_get readDepth:8 |
+
+## 图标提取表
+| 节点路径 | library | icon | fill | 处理方案 |
+|---------|---------|------|------|---------|
+| QuickActions/Btn1 | lucide | trophy | #2D3E5F | export_nodes→PNG |
+```
+
+### 2.3 提取表完整性检查
+
+> **输出提取表后，逐项检查以下条件。任何一项不满足 → 不得进入 ③。**
+
+| # | 条件 | 不满足则 |
+|---|------|---------|
+| 1 | 每个文本节点都有内容且无 `"..."` | 提高 readDepth 重新 batch_get |
+| 2 | 每个 frame 节点都有 width/height 数值 | 用 snapshot_layout 补全 |
+| 3 | 所有颜色值都是 hex（非 `$primary` 引用） | 检查 resolveVariables，重新 batch_get |
+| 4 | 所有字体值都是具体数值 | 提高 readDepth 重新 batch_get |
+| 5 | 所有 gap/padding 都是具体 px 数值 | 提高 readDepth 重新 batch_get |
+| 6 | 每个 icon 节点都有 library+icon+fill | 提高 readDepth 重新 batch_get |
+| 7 | 间距交叉计算表已生成（见下方） | 补充计算 |
 
 ### 间距交叉计算表（⚠️ 必须执行）
 
@@ -247,9 +387,51 @@ Hex alpha 最后两位 → rgba 小数：
      .actions { position: absolute; bottom: 0; left: 0; right: 0; height: 136rpx; }
      ```
 
+5. **布局策略决策树（⚠️ 高频出错点）**：
+
+> **关键**：设计稿父节点的 `layout` 属性决定了 WXSS 的布局策略。选择错误的布局策略是页面对不齐、溢出的根源。
+
+```
+设计稿父节点 layout 属性？
+├── "vertical" / "horizontal"
+│   → 子元素用流式布局
+│   → WXSS: display:flex; flex-direction:column/row; gap:Nrpx
+│   → 子元素 margin 由父 gap 控制，不得自行加 margin
+│
+└── "none"（绝对定位，每个子元素有精确 x/y）
+    ├── 整个 page 都是 layout: "none"
+    │   → 所有子元素用 position: absolute; top/left 精确还原
+    │   → ⛔ 禁止给父容器加 display:flex / align-items:center
+    │   → ⛔ 禁止依赖 margin 模拟间距（设计稿无 margin 概念）
+    │   → 子元素 top = y × 2 rpx, left = x × 2 rpx
+    │
+    └── 仅部分装饰元素是绝对定位
+        → 主体用流式布局，装饰元素用 position: absolute
+        → 装饰元素添加 pointer-events: none
+```
+
+**⛔ layout: "none" 的常见错误**：
+
+| 错误做法 | 为什么错 | 正确做法 |
+|---------|---------|---------|
+| 给父容器加 `display:flex` + `align-items:center` | 设计稿是绝对定位，x/y 坐标表达了精确位置；flex 居中会覆盖 x 坐标，元素全部居中偏移 | 父容器 `position: relative`，子元素逐个 `position: absolute; top; left` |
+| 用 `margin-top` 模拟子元素间距 | 设计稿无 margin 概念，间距来自 y 坐标差；margin 依赖流式布局，绝对定位下无效 | 间距 = 相邻子元素的 `(y₂ - y₁ - h₁)`，通过 top 差自然表达 |
+| 忽略 x 坐标，默认子元素 `left: 0` | 设计稿 x=16 的元素会错位到左边缘 | 逐元素提取 x 坐标，设置 `left: x×2 rpx` |
+
 ---
 
 ## ④ 编写 WXSS
+
+### 全局规则（必须写在页面级样式最前面）
+
+```css
+/* 所有元素统一盒模型 */
+* {
+  box-sizing: border-box;
+}
+```
+
+> **⛔ box-sizing 铁律**：有 `border` 或 `padding` 的元素必须设置 `box-sizing: border-box`。否则实际渲染宽度 = 声明宽度 + border-left + border-right + padding-left + padding-right，会超出声明宽度导致溢出屏幕。
 
 ### 逐属性对照表
 
@@ -270,6 +452,35 @@ Hex alpha 最后两位 → rgba 小数：
 | Playfair Display | `'Times New Roman', 'Georgia', serif` |
 | Inter | `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` |
 
+### 阴影结构决策树（⚠️ 高频出错点）
+
+> **关键**：设计稿中的阴影有两种实现方式，对应完全不同的 DOM 结构。
+
+```
+设计稿阴影来源？
+├── effect.shadow 属性（box-shadow 类型）
+│   → WXSS: box-shadow: offset×2rpx offset×2rpx blur×2rpx color;
+│   → 阴影是本元素的 CSS 属性，无需额外 DOM 节点
+│
+└── 独立矩形节点（fill #2D2D2D / 深色，与本体有 x/y 偏移）
+    → 阴影是独立于本体的兄弟节点
+    → ⚠️ 必须做成兄弟结构，不可做成父子包含
+    → DOM 结构：
+      <view class="save-btn-wrap">
+        <view class="save-btn-shadow" />  <!-- 阴影在下 -->
+        <view class="save-btn">保存</view>  <!-- 主体在上 -->
+      </view>
+    → 阴影 z-index 低于主体，靠偏移量产生手绘错位效果
+    → 阴影偏移 = (shadow.x - body.x, shadow.y - body.y) × 2 rpx
+```
+
+**⛔ 阴影结构的常见错误**：
+
+| 错误做法 | 为什么错 | 正确做法 |
+|---------|---------|---------|
+| 把阴影做成主体父节点，主体是子节点 | 阴影 fill 盖在按钮上，按钮文字/背景不可见 | 阴影和主体是兄弟关系，共用一个 wrap 父容器 |
+| 阴影和主体同级但阴影在上（z-index 更高） | 阴影会遮盖按钮文字 | 阴影 `z-index: 0`，主体 `z-index: 1` |
+
 ---
 
 ## ⑤ 对接 JS 和交互
@@ -289,48 +500,65 @@ Hex alpha 最后两位 → rgba 小数：
 
 ## ⑥ 走查验证（不可跳过）
 
+> **⛔ 走查的每一项必须引用设计稿数据源。对照不是"看看像不像"，而是"逐行核对每个值是否与提取表一致"。**
+
 ### 三遍走查法
 
-**第 1 遍：WXML 核对**
-- [ ] 所有设计稿中的文本段落都在 WXML 中有对应
-- [ ] 容器嵌套层次与设计稿一致
-- [ ] `<image>` 标签已替代所有 WXSS background-image
-- [ ] 所有图标节点已正确处理（lucide 导出 PNG / image fill 直接引用）
-- [ ] 条件渲染逻辑正确
+**第 1 遍：WXML vs 提取表 — 结构一致性**
 
-**第 2 遍：WXSS 核对**
-- [ ] 每个 `background-color` 都从设计稿精确提取
-- [ ] `border-radius` 精确换算为 rpx
-- [ ] `box-shadow` 按规则换算（offset×2, blur×2, 颜色透明度查表）
-- [ ] 所有 px 值都已换算为 rpx
-- [ ] 没有遗漏的 `background-image` 在 WXSS 中
-- [ ] **区域间距已与交叉计算表核对**（最容易出错）
-- [ ] **装饰元素位置已与 snapshot_layout 坐标核对**
+对照 ② 的文本提取表、图标提取表：
 
-**第 3 遍：截图对照**
-- [ ] 打开微信开发者工具预览
-- [ ] 对照 `design-screenshot.png` 检查：
-  - 背景图是否正确显示
-  - 颜色氛围是否一致
-  - 各区域间距是否合理
-  - 字体大小层级是否正确
-  - **图标是否与设计稿一致**（不是通用替代图）
-  - 装饰元素是否可见
+| # | 检查项 | 数据源 | 核对方式 |
+|---|--------|--------|---------|
+| 1.1 | 每个文本提取表中的「文本内容」在 WXML 中都有对应 | 文本提取表 | 逐行对比，确认无遗漏 |
+| 1.2 | 容器嵌套层次与 batch_get 返回的 children 顺序一致 | batch_get 节点树 | 对比 children 数组 |
+| 1.3 | 所有 icon 提取表中的节点已处理（lucide→导出PNG / image fill→直接引用） | 图标提取表 | 逐行确认处理方案已执行 |
+| 1.4 | `<image>` 标签已替代所有 WXSS background-image | 颜色/效果提取表 | 逐区检查 |
+| 1.5 | scroll-view 内 padding 放在 inner 容器上 | batch_get 节点属性 | 检查 scroll-view 的 padding 值 |
+
+**第 2 遍：WXSS vs 提取表 — 数值换算一致性**
+
+对照 ② 的尺寸/颜色/字体/间距/效果提取表：
+
+| # | 检查项 | 数据源 | 换算规则 | 核对方式 |
+|---|--------|--------|---------|---------|
+| 2.1 | 每个 `background-color` 值与颜色提取表一致 | 颜色提取表 hex 值 | 直接使用 | 逐色值对比 |
+| 2.2 | 每个 `width`/`height` 值为提取表尺寸 × 2 rpx | 尺寸提取表 | px×2 | 逐尺寸对比 |
+| 2.3 | 每个 `font-size` 值为提取表 fontSize × 2 rpx | 字体提取表 | px×2 | 逐字体对比 |
+| 2.4 | 每个 `border-radius` 值为提取表 cornerRadius × 2 rpx | 效果提取表 | px×2 | 逐圆角对比 |
+| 2.5 | 每个 `box-shadow` 按规则换算 | 效果提取表 shadow 值 | offset×2, blur×2 | 逐阴影对比 |
+| 2.6 | 区域间距与交叉计算表的 gap(rpx) 列一致 | 交叉计算表 | 直接使用 | 逐间距对比 |
+| 2.7 | 父容器有 `gap` 时子元素无 margin（防止叠加） | 间距提取表 | — | 逐区检查 |
+
+**第 3 遍：截图对照 — 视觉效果一致性**
+
+| # | 检查项 | 核对方式 |
+|---|--------|---------|
+| 3.1 | 背景图是否正确显示 | 对照第 ① 步获取的截图 |
+| 3.2 | 颜色氛围是否一致 | 对照截图，重点检查卡片/导航栏/按钮主色 |
+| 3.3 | 字体大小层级是否正确 | 对照截图，检查标题/正文/辅助文字的比例 |
+| 3.4 | 图标是否与设计稿一致（非通用替代图） | 逐个图标对照截图 |
+| 3.5 | 装饰元素是否可见且位置正确 | 对照截图检查 deco 元素坐标 |
 
 ### 高频缺陷自查清单
 
-| # | 缺陷 | 检查方法 |
-|---|------|---------|
-| 1 | lucide 图标被 deco 通用图替代 | 每个 icon 节点确认是否已导出 PNG |
-| 2 | 区域间距使用估算值非精确计算 | 对照交叉计算表的 gap 列 |
-| 3 | resolveVariables 未开启导致颜色偏差 | 确认 hex 值不是 $primary 引用 |
-| 4 | 阴影透明度 hex→rgba 转换不精确 | 对照换算表 |
-| 5 | snapshot_layout 数据未使用 | 间距以 batch_get 的 x/y 为准（可能有偏移）|
-| 6 | TabBar 等共享组件未按设计更新 | 组件文件也需走读设计稿对应区域 |
-| 7 | **父 gap + 子 margin 双重叠加** | 检查父容器是否有 `gap`；若有，子元素必须移除 margin |
-| 8 | **装饰元素插入位置错误** | 对照设计稿子节点列表确认顺序（如：金线是第3个子节点还是第2个） |
-| 9 | **readDepth 过浅导致漏读内部属性** | 确认 `readDepth ≥ 4`，确保拿到了 gap/padding/fontSize，而非 `"..."` 截断 |
-| 10 | **scroll-view 用 `flex:1` 或 `calc(vh-rpx)` 高度失效** | 小程序 scroll-view 对 flex:1 支持不可靠，calc 混用 vh/rpx 也不可靠；底部按钮被裁掉不可见。改用**绝对定位**：scroll-view `position:absolute; top:头高度; bottom:尾高度;`，按钮 `position:absolute; bottom:0;` |
+| # | 缺陷 | 检查方法 | 数据源 |
+|---|------|---------|--------|
+| 1 | lucide 图标被 deco 通用图替代 | 每个 icon 节点确认已导出 PNG | 图标提取表 |
+| 2 | 区域间距使用估算值非精确计算 | 对照交叉计算表的 gap 列 | 交叉计算表 |
+| 3 | resolveVariables 未开启导致颜色偏差 | 确认 hex 值不是 $primary 引用 | 颜色提取表 |
+| 4 | 阴影透明度 hex→rgba 转换不精确 | 对照换算表 | 效果提取表 |
+| 5 | snapshot_layout 数据未使用 | 间距以 batch_get 的 x/y 为准（有偏移） | snapshot_layout |
+| 6 | TabBar 等共享组件未按设计更新 | 组件文件也需走读设计稿对应区域 | batch_get 节点树 |
+| 7 | 父 gap + 子 margin 双重叠加 | 检查父容器是否有 gap；若有则子元素须移除 margin | 间距提取表 |
+| 8 | 装饰元素插入位置错误 | 对照 design 稿子节点列表确认顺序 | batch_get children 数组 |
+| 9 | readDepth 过浅导致漏读内部属性 | 确认 readDepth ≥ 8 且无 "..." 截断 | 1.2 截断检测 |
+| 10 | scroll-view 用 flex:1 或 calc(vh-rpx) 高度失效 | 改用绝对定位方案 | 见 §③.4 |
+| 11 | **代码中的数值在提取表中找不到来源** | 逐个代码值回查提取表 | 所有提取表 |
+| 12 | **截断数据未重新查询直接脑补** | 检查 1.2 截断检测是否全部通过 | 截断检测日志 |
+| 13 | **元素实际宽度溢出屏幕/父容器** | 逐元素计算 `margin-left + width + border + padding ≤ 750rpx` | 尺寸提取表 + 效果提取表 border |
+| 14 | **有 border/padding 未设 box-sizing: border-box** | 搜索 css 中 `border:` 声明，确认同选择器有 `box-sizing: border-box` | WXSS 文件 |
+| 15 | **layout: none 页面误用 align-items:center** | 对照设计稿 x 坐标，确认非居中布局（x≠0 的元素）未用 flex 居中 | 尺寸提取表 x 列 |
 
 ---
 
@@ -347,6 +575,9 @@ Hex alpha 最后两位 → rgba 小数：
 | **父容器 gap + 子 margin 叠加** | 间距比设计稿大一倍 | 父用 `gap` 后，子禁用 margin；用交叉计算表逐区核对 |
 | **子节点顺序与设计稿不一致** | 装饰元素卡在错误的位置 | 对照 batch_get 返回的 children 数组顺序放置元素 |
 | **scroll-view 用 flex:1 / calc(vh-rpx) 高度失效** | 底部按钮被裁掉不可见、内容区出现大片留白 | 小程序 scroll-view 不支持 flex:1，calc 混用 vh/rpx 也不可靠；改用**绝对定位**方案 |
+| **有 border 未设 box-sizing** | 元素实际宽度超声明宽度，溢出屏幕 | 添加全局 `* { box-sizing: border-box; }`，见 §④ |
+| **独立矩形阴影做成父子结构** | 阴影 fill 盖在按钮上，按钮文字不可见 | 阴影和主体是兄弟节点，wrap > shadow + body，shadow z-index < body z-index |
+| **layout:none 页面误用 flex 居中** | 子元素全部居中偏移，x 坐标失效，溢出屏幕 | 绝对定位页面用 position:absolute + top/left 精确还原，禁止加 display:flex / align-items:center |
 
 ---
 
@@ -449,3 +680,5 @@ pages/{page}/
 > **间距永远用计算值，不用估算值。** snapshot_layout 给出精确坐标，交叉计算表给出精确 gap，直接填入 margin。目测必出错。
 
 > **5 个工具调用缺一不可。** editor_state + batch_get(resolveVariables=true) + snapshot_layout + screenshot + variables，并行调用不省任何一个。
+
+> **设计稿数据是唯一事实来源。任何代码中的值都必须在提取表中有对应行。** 提取表有空值 → 重新查询设计稿 → 不得脑补。看到 `"..."` 截断 → 提高 readDepth → 不得猜测。这是 1:1 像素级还原的基础，不可妥协。

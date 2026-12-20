@@ -1,55 +1,55 @@
 <view class="edit-page" data-theme="{{theme}}">
-  <!-- 页面背景 -->
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
-
-  <!-- 装饰元素 -->
-  <image class="deco deco-star" src="/assets/images/{{theme}}/deco/deco_star.png" mode="aspectFit" />
-  <image class="deco deco-dot" src="/assets/images/{{theme}}/deco/deco_dot.png" mode="aspectFit" />
-
-  <!-- 导航栏 -->
   <nav-bar title="编辑资料"></nav-bar>
 
-  <!-- 头像区域 -->
-  <view class="avatar-section" bindtap="onChooseAvatar">
-    <view class="avatar-wrap">
-      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
-      <view wx:else class="avatar-placeholder">
-        <view class="user-icon">
-          <view class="user-icon-head"></view>
-          <view class="user-icon-body"></view>
-        </view>
-      </view>
-      <!-- 相机徽章 -->
-      <view class="camera-badge">
-        <view class="camera-body">
-          <view class="camera-lens"></view>
-        </view>
-      </view>
-    </view>
-    <text class="avatar-hint">点击更换头像</text>
+  <view class="dashed-line">
+    <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
   </view>
 
-  <!-- 分区标题 -->
-  <text class="section-title">个人信息</text>
+  <view class="avatar-section">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <view class="avatar-wrap">
+        <view class="avatar-shadow"></view>
+        <view class="avatar">
+          <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+        </view>
+      </view>
+      <text class="avatar-hint">点击更换头像</text>
+    </button>
+  </view>
 
-  <!-- 表单 -->
   <view class="form">
-    <view class="form-item" bindtap="onEditNickname" data-field="nickname">
-      <text class="form-label">昵称</text>
-      <text class="form-value">{{nickname || '学习者'}}</text>
+    <view class="form-item-wrap" bindtap="onEditNickname">
+      <view class="form-item-shadow"></view>
+      <view class="form-item">
+        <text class="form-label">昵称</text>
+        <text class="form-value">{{nickname || '小明'}}</text>
+        <image class="arrow-icon" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+      </view>
     </view>
-    <view class="form-item" bindtap="onEditBio" data-field="bio">
-      <text class="form-label">个人简介</text>
-      <text class="form-value">{{bio || '热爱学习，不断进步'}}</text>
+
+    <view class="form-item-wrap" bindtap="onEditName">
+      <view class="form-item-shadow"></view>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <text class="form-value">{{name || '张三'}}</text>
+        <image class="arrow-icon" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+      </view>
     </view>
-    <view class="form-item">
-      <text class="form-label">手机号</text>
-      <text class="form-value">138****8888</text>
+
+    <view class="form-item-wrap" bindtap="onEditBio">
+      <view class="form-item-shadow"></view>
+      <view class="form-item">
+        <text class="form-label">个性签名</text>
+        <text class="form-value">{{bio || '学习者'}}</text>
+        <image class="arrow-icon" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
+      </view>
     </view>
   </view>
 
-  <!-- 保存按钮 -->
-  <view class="save-btn" bindtap="onSave">
-    <text class="save-btn-text">保存</text>
+  <view class="save-wrap" bindtap="onSave">
+    <view class="save-shadow"></view>
+    <view class="save-btn">
+      <text class="save-text">保存</text>
+    </view>
   </view>
 </view>

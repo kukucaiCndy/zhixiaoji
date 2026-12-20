@@ -83,6 +83,14 @@ Page({
         myRank = myRankRes.data;
       }
 
+      // 如果自己在 Top3 中，从 rankList 中移除自己，且不显示底部 my-rank 卡片
+      if (myRank && myRank.rank != null && myRank.rank <= 3) {
+        rankList = rankList.filter(function (item) {
+          return item.userId !== myRank.userId;
+        });
+        myRank = null;
+      }
+
       self.setData({
         topList: topList,
         rankList: rankList,
@@ -90,10 +98,8 @@ Page({
         loading: false
       });
     }).catch(function (err) {
+      console.error('[Rank] _loadData failed:', err);
       self.setData({ loading: false });
-      if (err && err.message && err.message.indexOf('auth') === -1) {
-        wx.showToast({ title: '加载失败', icon: 'none' });
-      }
     });
   },
 

@@ -245,7 +245,7 @@
             }
         },
         "meta": {
-            "footer": "知小记设计系统 · 配色方案 V1.0 · 温暖橙黄",
+            "footer": "知晓记设计系统 · 配色方案 V1.0 · 温暖橙黄",
             "totalColors": 11,
             "totalGradients": 2
         },
@@ -287,7 +287,7 @@
                 "usage": "背景渐变浅色端"
             }
         },
-        "schema": "知小记设计系统 · 配色方案 V1.0",
+        "schema": "知晓记设计系统 · 配色方案 V1.0",
         "shadows": {
             "cardShadow": "0px 2px 8px rgba(0, 0, 0, 0.06)"
         },

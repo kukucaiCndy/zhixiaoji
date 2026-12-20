@@ -1,0 +1,210 @@
+/* ============================================
+   知晓记 · 分类详情 (CategoryDetail-L3) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: udhkP)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
+   ============================================ */
+
+.cd-page {
+  position: relative;
+  min-height: 100vh;
+  background: #FDFBF7;
+}
+
+/* ===== 虚线分隔 ===== */
+.dashed-line {
+  display: flex;
+  justify-content: space-between;
+  width: 704rpx;
+  height: 4rpx;
+  margin-left: 32rpx;
+  margin-top: 32rpx; /* gap from NavBar: 16px */
+}
+
+.dash {
+  width: 20rpx;
+  height: 4rpx;
+  background: #2D2D2D;
+}
+
+/* ===== 分类描述 ===== */
+.subtitle {
+  display: block;
+  margin-left: 32rpx;
+  margin-top: 36rpx; /* gap from Dashes: 18px */
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx; /* 12px */
+  color: #8D6E63;
+}
+
+/* ===== 科目列表 ===== */
+.subject-list {
+  margin-left: 32rpx;
+  margin-top: 26rpx; /* gap from Subtitle: 13px */
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx; /* gap between cards: 12px */
+}
+
+/* ===== 科目卡片 ===== */
+.card-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  height: 240rpx; /* 120px */
+}
+
+.card-shadow {
+  position: absolute;
+  top: 8rpx; /* 4px down, centered (width diff 6px → 3px each side) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 674rpx; /* 337px */
+  height: 240rpx;
+  background: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx; /* [10,15,12,8] px × 2 */
+  z-index: 0;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx;
+  height: 240rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px stroke */
+  box-sizing: border-box;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  padding: 28rpx; /* 14px */
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx; /* 8px between rows */
+  z-index: 1;
+}
+
+/* ===== 行1: 卡片头部 ===== */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx; /* 10px */
+}
+
+.icon-box {
+  width: 64rpx; /* 32px */
+  height: 64rpx;
+  border-radius: 16rpx; /* 8px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-box--active {
+  background: #B5443A;
+}
+
+.icon-box--locked {
+  background: #A89878;
+}
+
+.icon-box-img {
+  width: 36rpx; /* 18px */
+  height: 36rpx;
+}
+
+.icon-box-emoji {
+  font-size: 32rpx;
+  line-height: 64rpx;
+}
+
+.card-title {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+.lock-icon {
+  width: 32rpx; /* 16px */
+  height: 32rpx;
+  flex-shrink: 0;
+}
+
+/* ===== 行2: 卡片元信息 ===== */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 24rpx; /* 12px */
+}
+
+.meta-chapters {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx; /* 12px */
+  color: #8D6E63;
+}
+
+.meta-progress--dark {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx;
+  color: #2D2D2D;
+}
+
+.meta-progress--muted {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx;
+  color: #8D6E63;
+}
+
+/* ===== 行3: 卡片底部 ===== */
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 20rpx; /* 10px */
+}
+
+.footer-status--green {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx; /* 12px */
+  color: #9BB89C;
+}
+
+.footer-status--red {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx;
+  color: #B5443A;
+}
+
+/* ===== 操作按钮 ===== */
+.action-btn {
+  width: 120rpx; /* 60px */
+  height: 56rpx; /* 28px */
+  border-radius: 28rpx 8rpx 28rpx 8rpx; /* [14,4,14,4] px × 2 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.action-btn--outline {
+  background: #FFFFFF;
+  border: 3rpx solid #B5443A; /* 1.5px stroke */
+}
+
+.action-btn--solid {
+  background: #B5443A;
+  border: 3rpx solid transparent;
+}
+
+.action-btn-text {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 24rpx; /* 12px */
+  font-weight: 700;
+}
+
+.action-btn-text--red {
+  color: #B5443A;
+}
+
+.action-btn-text--white {
+  color: #FFFFFF;
+}

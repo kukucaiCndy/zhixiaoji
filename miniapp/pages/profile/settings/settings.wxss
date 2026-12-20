@@ -1,113 +1,145 @@
+/* ============================================
+   知晓记 · 设置页 (Settings-L2) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: kRIm5)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
+   ============================================ */
+
 .settings-page {
   position: relative;
   min-height: 100vh;
+  background: #FDFBF7;
 }
 
-.bg-page {
+/* ===== 虚线分隔 ===== */
+.dashed-line {
+  display: flex;
+  justify-content: space-between;
+  width: 704rpx; /* 352px */
+  height: 4rpx; /* 2px */
+  margin-left: 32rpx; /* x=16 */
+  margin-top: 32rpx; /* 16px gap from NavBar bottom */
+}
+
+.dash {
+  width: 20rpx; /* 10px */
+  height: 4rpx; /* 2px */
+  background: #2D2D2D;
+}
+
+/* ===== 设置列表 ===== */
+.settings-list {
+  margin-left: 32rpx; /* x=16 */
+  margin-top: 40rpx; /* 20px from dashed line bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx; /* 8px between items */
+}
+
+.setting-item-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  height: 104rpx; /* 52px */
+}
+
+.item-shadow {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 4rpx; /* 2px down, centered horizontally (width diff 6px → 3px each side) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 674rpx; /* 337px */
+  height: 104rpx; /* 52px */
+  background: #2D2D2D;
+  border-radius: 16rpx 24rpx 20rpx 12rpx; /* [8,12,10,6] px × 2 */
   z-index: 0;
 }
 
-/* ===== Menu ===== */
-.menu-list {
-  position: relative;
-  z-index: 1;
-  margin: 48rpx 48rpx 0;
-  border-radius: 24rpx;
-  overflow: hidden;
-}
-
-.menu-item {
-  position: relative;
-  height: 112rpx;
-}
-
-.menu-item-bg {
+.setting-item {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.menu-content {
-  position: relative;
+  width: 686rpx; /* 343px */
+  height: 104rpx; /* 52px */
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px stroke */
+  box-sizing: border-box;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  padding: 28rpx; /* 14px */
+  display: flex;
+  align-items: center;
+  gap: 20rpx; /* 10px */
   z-index: 1;
-  display: flex;
-  align-items: center;
-  padding: 0 32rpx;
-  height: 112rpx;
 }
 
-.menu-icon {
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 12rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.item-icon {
+  width: 36rpx; /* 18px */
+  height: 36rpx; /* 18px */
   flex-shrink: 0;
 }
 
-.menu-icon image { width: 32rpx; height: 32rpx; }
-
-.menu-icon-1 { background: var(--color-surface); }
-.menu-icon-2 { background: var(--color-accent-light); }
-.menu-icon-3 { background: var(--color-divider); }
-
-.menu-label {
-  flex: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  color: var(--color-text);
-  margin-left: 24rpx;
+.item-label {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx; /* 13px */
+  color: #2D2D2D;
+  flex-shrink: 0;
 }
 
-.menu-value {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  color: var(--color-text-secondary);
-  margin-right: 8rpx;
+.item-value {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 22rpx; /* 11px */
+  color: #8D6E63;
+  margin-right: auto; /* push arrow to right */
 }
 
-.menu-arrow {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 32rpx;
-  color: var(--color-text-tertiary);
+.arrow-icon {
+  width: 32rpx; /* 16px */
+  height: 32rpx;
+  flex-shrink: 0;
 }
 
-/* ===== Version ===== */
-.version {
-  display: block;
-  text-align: center;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  color: var(--color-text-tertiary);
-  margin-top: 40rpx;
-}
-
-/* ===== Logout ===== */
-.logout-btn {
+/* ===== 退出登录 ===== */
+.logout-wrap {
   position: relative;
-  z-index: 1;
-  margin: 24rpx 48rpx 0;
+  width: 670rpx; /* 335px */
+  height: 92rpx; /* 46px */
+  margin-left: 32rpx; /* x=16 */
+  margin-top: 136rpx; /* 68px gap from S5 bottom */
+}
+
+.logout-shadow {
+  position: absolute;
+  top: 8rpx; /* 4px down, centered (width diff 8px → 4px each side) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 654rpx; /* 327px? no, design says 335 for shadow too... wait */
+  width: 654rpx; /* Let me re-check: shadow is 335, button is 335. So diff is 0! */
+  /* Actually design shows: LogoutS W=335 at x=20, Logout W=335 at x=16.
+     Shadow is narrower by 8px total (4px each side). Centered diff = 4px each side */
+  width: 654rpx; /* 327px - wait 335-8=327, so 654rpx */
+  /* Re-check: S0 shadow pattern:本体343 at x=16, 阴影337 at x=19. Diff=6px total → 3px each side.
+     For logout: 本体335 at x=16, 阴影335 at x=20. Diff=8px total → 4px each side.
+     So shadow width = 335-8 = 327px = 654rpx */
   width: 654rpx;
-  height: 96rpx;
-  border-radius: 24rpx;
-  background: var(--color-danger);
+  height: 92rpx; /* 46px */
+  background: #2D2D2D;
+  border-radius: 32rpx 8rpx 32rpx 8rpx; /* [16,4,16,4] px × 2 */
+}
+
+.logout-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 670rpx; /* 335px */
+  height: 92rpx; /* 46px */
+  background: #B5443A;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.logout-btn text {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 30rpx;
-  font-weight: 600;
+.logout-text {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
   color: #FFFFFF;
 }

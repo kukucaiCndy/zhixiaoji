@@ -1,0 +1,320 @@
+/* ============================================
+   知晓记 · 科目详情 (SubjectDetail-L3) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: A9SR6)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
+   ============================================ */
+
+.sd-page {
+  position: relative;
+  min-height: 100vh;
+  background: #FDFBF7;
+}
+
+/* ===== 虚线分隔 ===== */
+.dashed-line {
+  display: flex;
+  justify-content: space-between;
+  width: 704rpx;
+  height: 4rpx;
+  margin-left: 32rpx;
+  margin-top: 32rpx;
+}
+
+.dash {
+  width: 20rpx;
+  height: 4rpx;
+  background: #2D2D2D;
+}
+
+/* ===== 概览卡片 ===== */
+.ov-wrap {
+  position: relative;
+  width: 686rpx;
+  height: 180rpx;
+  margin-left: 32rpx;
+  margin-top: 36rpx;
+}
+
+.ov-shadow {
+  position: absolute;
+  top: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 674rpx;
+  height: 180rpx;
+  background: #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
+  z-index: 0;
+}
+
+.ov-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx;
+  height: 180rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  box-sizing: border-box;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  z-index: 1;
+}
+
+.ov-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.ov-icon-box {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: #B5443A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ov-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.ov-emoji {
+  font-size: 36rpx;
+  line-height: 72rpx;
+}
+
+.ov-name {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+.ov-progress {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx;
+  color: #B5443A;
+}
+
+.ov-bar-bg {
+  width: 622rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #F0E6D8;
+  overflow: hidden;
+}
+
+.ov-bar-fill {
+  height: 100%;
+  background: #B5443A;
+  border-radius: 6rpx;
+}
+
+/* ===== 未解锁提示 ===== */
+.locked-tip {
+  margin: 48rpx 32rpx;
+  text-align: center;
+}
+
+.locked-tip-text {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx;
+  color: #8D6E63;
+}
+
+/* ===== 章节列表 ===== */
+.chapter-list {
+  margin-left: 32rpx;
+  margin-top: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.ch-wrap {
+  position: relative;
+  width: 686rpx;
+}
+
+.ch-shadow {
+  position: absolute;
+  top: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 674rpx;
+  background: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  z-index: 0;
+  bottom: 0;
+}
+
+.ch-card {
+  position: relative;
+  width: 686rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  box-sizing: border-box;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ===== 章节头部 ===== */
+.ch-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx;
+  height: 104rpx;
+  box-sizing: border-box;
+}
+
+.ch-no {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ch-no--completed { color: #8D6E63; }
+.ch-no--active { color: #8D6E63; }
+.ch-no--locked { color: #A89878; }
+
+.ch-title {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  flex: 1;
+}
+
+.ch-title--completed { color: #2D2D2D; }
+.ch-title--active { color: #2D2D2D; }
+.ch-title--locked { color: #A89878; }
+
+.ch-check {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+}
+
+.ch-toggle {
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
+}
+
+.ch-lock {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+}
+
+/* ===== 分隔线 ===== */
+.ch-divider {
+  width: 100%;
+  height: 2rpx;
+  background: #E8E4DC;
+}
+
+/* ===== 折叠时的章节信息 ===== */
+.ch-info {
+  padding: 28rpx;
+  min-height: 92rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.ch-info-text {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx;
+}
+
+.ch-info-text--completed { color: #8D6E63; }
+.ch-info-text--active { color: #8D6E63; }
+.ch-info-text--locked { color: #B5443A; }
+
+/* ===== 课程行 ===== */
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx;
+  height: 94rpx;
+  box-sizing: border-box;
+}
+
+.lesson-no {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.lesson-no--completed { color: #8D6E63; }
+.lesson-no--active { color: #8D6E63; }
+.lesson-no--locked { color: #A89878; }
+
+.lesson-title {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx;
+  flex: 1;
+}
+
+.lesson-title--completed { color: #2D2D2D; }
+.lesson-title--active { color: #B5443A; }
+.lesson-title--locked { color: #A89878; }
+
+.lesson-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-shrink: 0;
+}
+
+.lesson-check {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.lesson-tag {
+  padding: 4rpx 14rpx;
+  border-radius: 6rpx;
+  background: #FFF9C4;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lesson-tag-text {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 20rpx;
+  color: #B5443A;
+}
+
+.lesson-lock {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.lesson-hint {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 20rpx;
+  color: #A89878;
+}
+
+.lesson-arrow {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.lesson-arrow--completed { filter: none; }
+.lesson-arrow--active { filter: none; }

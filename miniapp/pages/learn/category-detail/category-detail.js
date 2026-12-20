@@ -1,22 +1,21 @@
 var knowledgeApi = require('../../../services/knowledge-api');
 var theme = require('../../../utils/theme');
+var iconHelper = require('../../../utils/icon-helper');
 
 Page({
   data: {
     theme: 'light',
-    statusBarHeight: 44,
-    navBarHeight: 48,
-    dashes: new Array(20).fill(0),
     categoryId: '',
     categoryName: '分类详情',
     categoryDesc: '',
     subjects: [],
-    loading: true
+    loading: true,
+    unlockDialogVisible: false,
+    unlockSubjectData: null
   },
 
   onLoad(options) {
     this.setData({ theme: theme.getEffectiveTheme() });
-    this.initNavBar();
 
     var categoryId = options.id || '';
     var categoryName = options.name ? decodeURIComponent(options.name) : '分类详情';
@@ -35,31 +34,27 @@ Page({
     this.setData({ theme: effective });
   },
 
-  initNavBar() {
-    var systemInfo = wx.getSystemInfoSync();
-    var menuButton = wx.getMenuButtonBoundingClientRect();
-    var statusBarHeight = systemInfo.statusBarHeight || 44;
-    var navBarHeight = (menuButton.top - statusBarHeight) * 2 + menuButton.height;
-    this.setData({
-      statusBarHeight: statusBarHeight,
-      navBarHeight: navBarHeight || 48
-    });
-  },
-
   loadCategoryDetail(categoryId) {
     var that = this;
     that.setData({ loading: true });
 
-    knowledgeApi.getCategoryDetail(categoryId).then(function (data) {
-      var subjects = (data.subjects || []).map(function (subj) {
-        var locked = subj.status !== 'published';
-        var unlockPoints = 200;
+    knowledgeApi.getCategoryDetail(categoryId).then(function (category) {
+      var subjects = category.subjects || [];
+
+      var mapped = subjects.map(function (subj) {
+        var locked = !subj.unlocked;
+        var unlockPoints = subj.unlockPoints || 0;
+        var iconType = iconHelper.iconType(subj.icon);
+        var iconDataUri = iconType === 'svg' && subj.icon ? iconHelper.svgToDataUri(subj.icon) : '';
 
         return {
           id: subj.id,
           title: subj.name,
-          icon: subj.icon || null,
+          icon: subj.icon || '',
+          iconType: iconType,
+          iconDataUri: iconDataUri,
           difficulty: subj.difficulty || '',
+          chapterCount: subj.chapterCount || 0,
           locked: locked,
           progressText: locked ? '尚未解锁' : '难度: ' + (subj.difficulty || '初级'),
           statusText: locked ? ('解锁需 ' + unlockPoints + ' 积分') : '点击查看详情',
@@ -69,9 +64,9 @@ Page({
       });
 
       that.setData({
-        categoryName: data.name || that.data.categoryName,
-        categoryDesc: data.description || '',
-        subjects: subjects,
+        categoryName: category.name || that.data.categoryName,
+        categoryDesc: category.description || '',
+        subjects: mapped,
         loading: false
       });
     }).catch(function (err) {
@@ -87,7 +82,7 @@ Page({
     if (!subject) return;
 
     if (subject.locked) {
-      wx.showToast({ title: '解锁需 ' + subject.unlockPoints + ' 积分', icon: 'none' });
+      this._unlockSubject(index, subject);
       return;
     }
 
@@ -98,7 +93,39 @@ Page({
     });
   },
 
-  onBack() {
-    wx.navigateBack();
+  /** 弹出解锁对话框 */
+  _unlockSubject(index, subject) {
+    this._unlockIndex = index;
+    this.setData({
+      unlockDialogVisible: true,
+      unlockSubjectData: subject
+    });
+  },
+
+  onUnlockCancel() {
+    this.setData({ unlockDialogVisible: false });
+  },
+
+  onUnlockConfirm() {
+    var that = this;
+    var index = this._unlockIndex;
+    var subject = this.data.unlockSubjectData;
+    if (!subject) return;
+
+    this.setData({ unlockDialogVisible: false });
+
+    knowledgeApi.unlockSubject(subject.id).then(function (data) {
+      wx.showToast({ title: '解锁成功', icon: 'success' });
+      var subjects = that.data.subjects;
+      subjects[index].locked = false;
+      subjects[index].buttonText = '进入';
+      subjects[index].statusText = '点击查看详情';
+      subjects[index].progressText = '难度: ' + (subjects[index].difficulty || '初级');
+      that.setData({ subjects: subjects });
+    }).catch(function (err) {
+      console.error('[CategoryDetail] 解锁失败:', err);
+      wx.showToast({ title: '积分不足或解锁失败', icon: 'none' });
+    });
   }
+
 });

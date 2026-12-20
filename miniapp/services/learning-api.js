@@ -68,11 +68,12 @@ function toggleBookmark(lessonId) {
 /**
  * 获取收藏列表（分页）
  * @param {object} [params] - 查询参数 { page?, pageSize? }
- * SDK: learning.listBookmarks(params)
+ * SDK: learning.listBookmarks(page, pageSize)
  * 返回: BookmarkListData { items, total, page, pageSize }
  */
 function listBookmarks(params) {
-  return learning.listBookmarks(params).then(function (res) {
+  var p = params || {};
+  return learning.listBookmarks(p.page, p.pageSize).then(function (res) {
     if (res.code === 0 && res.data) return res.data;
     throw new Error('Invalid response: ' + JSON.stringify(res));
   });
@@ -93,13 +94,28 @@ function getCalendar(month) {
 
 /**
  * 获取学习路径
- * @param {string} pathType - 路径类型: 'quick' | 'interest' | 'weakness'
+ * @param {string} pathType - 路径类型: 'main' | 'target' | 'free'
  * SDK: learning.getLearningPath(pathType)
  * 返回: PathLessonItem[]
  */
 function getLearningPath(pathType) {
   return learning.getLearningPath(pathType).then(function (res) {
     if (res.code === 0 && res.data) return res.data;
+    throw new Error('Invalid response: ' + JSON.stringify(res));
+  });
+}
+
+/**
+ * 记录课程难度反馈（理解了 / 有点难）
+ * @param {string} lessonId - 课程 ID
+ * @param {string} feedback - 反馈类型: 'understood' | 'hard'
+ * @param {number} [studyDuration] - 学习时长（秒，可选）
+ * SDK v0.15.0: learning.recordLessonFeedback(lessonId, feedback, studyDuration)
+ * 业务：understood 等价 markLearned 触发下一节解锁；hard 记录薄弱点
+ */
+function recordLessonFeedback(lessonId, feedback, studyDuration) {
+  return learning.recordLessonFeedback(lessonId, feedback, studyDuration).then(function (res) {
+    if (res.code === 0) return res.data;
     throw new Error('Invalid response: ' + JSON.stringify(res));
   });
 }
@@ -112,5 +128,6 @@ module.exports = {
   toggleBookmark: toggleBookmark,
   listBookmarks: listBookmarks,
   getCalendar: getCalendar,
-  getLearningPath: getLearningPath
+  getLearningPath: getLearningPath,
+  recordLessonFeedback: recordLessonFeedback
 };

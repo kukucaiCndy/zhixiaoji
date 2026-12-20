@@ -1,15 +1,23 @@
-var knowledgeApi = require('../../services/knowledge-api');
+var { wrongQuestion } = require('../../services/api-client');
 var theme = require('../../utils/theme');
 
 Page({
   data: {
     theme: 'light',
+    dashes: (function () { var a = []; for (var i = 0; i < 20; i++) a.push(i); return a; })(),
+    filters: [
+      { label: '全部', value: 'all', active: true },
+      { label: '待复习', value: 'pending', active: false },
+      { label: '已复习', value: 'mastered', active: false }
+    ],
     currentFilter: 'all',
     wrongQuestions: [],
-    pendingCount: 0
+    totalWrong: 0,
+    pendingCount: 0,
+    masteredCount: 0
   },
 
-  _allQuestions: [],
+  _allItems: [],
 
   onLoad() {
     this.setData({ theme: theme.getEffectiveTheme() });
@@ -25,74 +33,73 @@ Page({
   },
 
   loadWrongQuestions() {
-    knowledgeApi.getWrongQuestions().then(function (questions) {
-      var list = Array.isArray(questions) ? questions : (questions.list || []);
-      this._allQuestions = list;
-      this.setData({
-        totalWrong: list.length
-      });
-      this.applyFilter('all');
-    }.bind(this)).catch(function (err) {
+    var self = this;
+    wrongQuestion.list().then(function (res) {
+      if (res.code === 0 && res.data) {
+        var items = (res.data.items || []).map(function (q) {
+          return {
+            id: q.id,
+            questionId: q.questionId,
+            content: q.content,
+            type: q.type,
+            category: q.category || q.type,
+            status: q.status,
+            timeLabel: formatTimeAgo(q.createdAt)
+          };
+        });
+        self._allItems = items;
+        self.setData({ totalWrong: res.data.total || items.length });
+        self.applyFilter('all');
+      }
+    }).catch(function (err) {
       console.error('[WrongQuestions] Failed to load:', err);
     });
   },
 
   applyFilter(filter) {
-    var questions = this._allQuestions;
+    var all = this._allItems;
+    var filtered;
+
     if (filter === 'pending') {
-      questions = this._allQuestions.filter(function (q) { return !q.practiced; });
+      filtered = all.filter(function (q) { return q.status === 'active'; });
     } else if (filter === 'mastered') {
-      questions = this._allQuestions.filter(function (q) { return q.practiced; });
-    } else if (filter !== 'all') {
-      questions = this._allQuestions.filter(function (q) { return q.category === filter; });
+      filtered = all.filter(function (q) { return q.status === 'mastered'; });
+    } else {
+      filtered = all;
     }
-    var pending = questions.filter(function (q) { return !q.practiced; }).length;
-    var mastered = questions.filter(function (q) { return q.practiced; }).length;
-    var newWrong = this._allQuestions.filter(function (q) { return !q.practiced && !q.retryCount; }).length;
+
+    var pending = all.filter(function (q) { return q.status === 'active'; }).length;
+    var mastered = all.filter(function (q) { return q.status === 'mastered'; }).length;
+
+    var filters = this.data.filters.map(function (f) {
+      return { label: f.label, value: f.value, active: f.value === filter };
+    });
+
     this.setData({
-      wrongQuestions: questions,
+      wrongQuestions: filtered,
       pendingCount: pending,
       masteredCount: mastered,
-      newWrongCount: newWrong
+      currentFilter: filter,
+      filters: filters
     });
   },
 
   onFilter(e) {
     var filter = e.currentTarget.dataset.filter;
-    this.setData({ currentFilter: filter });
     this.applyFilter(filter);
   },
 
-  onWeaknessAnalysis() {
-    wx.navigateTo({
-      url: '/pages/weakness-analysis/weakness-analysis'
-    });
-  },
-
-  onBack() {
-    wx.navigateBack({
-      delta: 1,
-      fail: function () {
-        wx.switchTab({ url: '/pages/home/home' });
-      }
-    });
-  },
-
   onRetryQuestion(e) {
-    var id = e.currentTarget.dataset.id;
-    wx.showToast({
-      title: '开始练习',
-      icon: 'none'
-    });
+    var index = e.currentTarget.dataset.index;
+    var question = this.data.wrongQuestions[index];
+    if (!question) return;
+    wx.showToast({ title: '开始练习', icon: 'none' });
   },
 
   onStartRetry() {
-    var pending = this.data.wrongQuestions.filter(function (q) { return !q.practiced; });
+    var pending = this._allItems.filter(function (q) { return q.status === 'active'; });
     if (pending.length === 0) {
-      wx.showToast({
-        title: '没有待练习的错题',
-        icon: 'none'
-      });
+      wx.showToast({ title: '没有待练习的错题', icon: 'none' });
       return;
     }
     wx.showToast({
@@ -101,3 +108,20 @@ Page({
     });
   }
 });
+
+/**
+ * 计算相对时间文案
+ */
+function formatTimeAgo(dateStr) {
+  if (!dateStr) return '';
+  var now = Date.now();
+  var then = new Date(dateStr).getTime();
+  if (isNaN(then)) return dateStr;
+  var diffDays = Math.floor((now - then) / (1000 * 60 * 60 * 24));
+  if (diffDays < 0) return '刚刚';
+  if (diffDays === 0) return '今天';
+  if (diffDays === 1) return '1天前';
+  if (diffDays <= 30) return diffDays + '天前';
+  if (diffDays <= 365) return Math.floor(diffDays / 30) + '个月前';
+  return Math.floor(diffDays / 365) + '年前';
+}

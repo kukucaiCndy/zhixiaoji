@@ -1,5 +1,5 @@
 <view class="quiz-page" data-theme="{{theme}}">
-  <nav-bar title="{{navTitle}}" showBack="{{true}}" bind:back="onBack"></nav-bar>
+  <nav-bar title="{{navTitle}}" showBack="{{true}}" customBack="{{true}}" bind:back="onBack"></nav-bar>
 
   <!-- 虚线分隔 y=108 -->
   <view class="dashed-line">
@@ -19,11 +19,11 @@
   <view class="opt-list">
     <view wx:for="{{currentQuestion.options}}" wx:key="key" class="opt-wrap" bindtap="onOptionTap" data-index="{{index}}">
       <view class="opt-shadow"></view>
-      <view class="opt-card {{!feedback && selectedIndices.indexOf(index) !== -1 ? 'opt-card--selected' : ''}} {{feedback && correctIndices.indexOf(index) !== -1 ? 'opt-card--correct' : ''}} {{feedback && selectedIndices.indexOf(index) !== -1 && correctIndices.indexOf(index) === -1 ? 'opt-card--wrong' : ''}}">
-        <view class="opt-circle {{!feedback && selectedIndices.indexOf(index) !== -1 ? 'opt-circle--selected' : ''}} {{feedback && correctIndices.indexOf(index) !== -1 ? 'opt-circle--correct' : ''}} {{feedback && selectedIndices.indexOf(index) !== -1 && correctIndices.indexOf(index) === -1 ? 'opt-circle--wrong' : ''}}">
-          <view wx:if="{{!feedback && selectedIndices.indexOf(index) !== -1}}" class="opt-dot"></view>
-          <text wx:if="{{feedback && correctIndices.indexOf(index) !== -1}}" class="opt-icon">✓</text>
-          <text wx:if="{{feedback && selectedIndices.indexOf(index) !== -1 && correctIndices.indexOf(index) === -1}}" class="opt-icon">✗</text>
+      <view class="opt-card {{optionStates[index] === 'selected' ? 'opt-card--selected' : ''}} {{optionStates[index] === 'correct' ? 'opt-card--correct' : ''}} {{optionStates[index] === 'wrong' ? 'opt-card--wrong' : ''}}">
+        <view class="opt-circle {{optionStates[index] === 'selected' ? 'opt-circle--selected' : ''}} {{optionStates[index] === 'correct' ? 'opt-circle--correct' : ''}} {{optionStates[index] === 'wrong' ? 'opt-circle--wrong' : ''}}">
+          <view wx:if="{{optionStates[index] === 'selected'}}" class="opt-dot"></view>
+          <text wx:if="{{optionStates[index] === 'correct'}}" class="opt-icon">✓</text>
+          <text wx:if="{{optionStates[index] === 'wrong'}}" class="opt-icon">✗</text>
         </view>
         <text class="opt-text">{{item.text}}</text>
       </view>

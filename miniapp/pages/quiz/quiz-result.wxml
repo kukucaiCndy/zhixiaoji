@@ -1,5 +1,5 @@
 <view class="result-page" data-theme="{{theme}}">
-  <nav-bar title="答题结果" showBack="{{true}}" bind:back="onBack"></nav-bar>
+  <nav-bar title="答题结果" showBack="{{true}}" customBack="{{true}}" bind:back="onBack"></nav-bar>
 
   <!-- 虚线分隔 y=108 -->
   <view class="dashed-line">

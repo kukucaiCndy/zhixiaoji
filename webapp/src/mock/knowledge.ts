@@ -590,7 +590,7 @@ export const knowledgeMock = {
   colorSchemes: [
     {
       id: 'default-bluegreen',
-      schema: '知小记设计系统 · 配色方案 V1.0',
+      schema: '知晓记设计系统 · 配色方案 V1.0',
       theme: '清新蓝绿（默认主题）',
       description: '清新、专注、知性，适合知识学习场景。以靛蓝为主色调，搭配青色为辅助色，营造安静、专业的沉浸式学习氛围。',
       colors: {
@@ -631,7 +631,7 @@ export const knowledgeMock = {
           divider: { color: '#E2E8F0', text: '分割线' },
         },
       },
-      meta: { footer: '知小记设计系统 · 配色方案 V1.0 · 清新蓝绿', totalColors: 11, totalGradients: 2 },
+      meta: { footer: '知晓记设计系统 · 配色方案 V1.0 · 清新蓝绿', totalColors: 11, totalGradients: 2 },
       workflowInput: {
         primary: { hex: '#4F46E5', rgba: 'rgba(79, 70, 229, 1)' },
         secondary: { hex: '#06B6D4', rgba: 'rgba(6, 182, 212, 1)' },
@@ -653,7 +653,7 @@ export const knowledgeMock = {
     },
     {
       id: 'theme-warm-orange',
-      schema: '知小记设计系统 · 配色方案 V1.0',
+      schema: '知晓记设计系统 · 配色方案 V1.0',
       theme: '温暖橙黄（活力主题）',
       description: '温暖、活力、亲和，适合轻松学习氛围。以橙红色为主色调，搭配明黄为辅助色，营造温暖积极的学习氛围，激发学习动力。',
       colors: {
@@ -694,7 +694,7 @@ export const knowledgeMock = {
           divider: { color: '#E7E5E4', text: '分割线' },
         },
       },
-      meta: { footer: '知小记设计系统 · 配色方案 V1.0 · 温暖橙黄', totalColors: 11, totalGradients: 2 },
+      meta: { footer: '知晓记设计系统 · 配色方案 V1.0 · 温暖橙黄', totalColors: 11, totalGradients: 2 },
       workflowInput: {
         primary: { hex: '#F97316', rgba: 'rgba(249, 115, 22, 1)' },
         secondary: { hex: '#FBBF24', rgba: 'rgba(251, 191, 36, 1)' },
@@ -716,7 +716,7 @@ export const knowledgeMock = {
     },
     {
       id: 'theme-dark-purple',
-      schema: '知小记设计系统 · 配色方案 V1.0',
+      schema: '知晓记设计系统 · 配色方案 V1.0',
       theme: '深邃紫靛（深色主题）',
       description: '深邃、专业、沉浸，适合夜间学习和专注模式。以淡紫为明亮主色，搭配紫罗兰辅助色，在暗色背景上营造静谧专注的沉浸式学习体验。',
       colors: {
@@ -757,7 +757,7 @@ export const knowledgeMock = {
           divider: { color: '#334155', text: '分割线' },
         },
       },
-      meta: { footer: '知小记设计系统 · 配色方案 V1.0 · 深邃紫靛', totalColors: 11, totalGradients: 2 },
+      meta: { footer: '知晓记设计系统 · 配色方案 V1.0 · 深邃紫靛', totalColors: 11, totalGradients: 2 },
       workflowInput: {
         primary: { hex: '#818CF8', rgba: 'rgba(129, 140, 248, 1)' },
         secondary: { hex: '#C084FC', rgba: 'rgba(192, 132, 252, 1)' },

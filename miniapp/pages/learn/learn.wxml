@@ -20,26 +20,26 @@
       <!-- 进度行：68% + 12天 -->
       <view class="prog-row">
         <view class="prog-left">
-          <text class="prog-pct">{{overallPct || 68}}%</text>
+          <text class="prog-pct">{{overallPct != null ? overallPct : 68}}%</text>
           <text class="prog-pct-label">总体完成率</text>
         </view>
         <view class="prog-right">
-          <text class="streak-val">{{streakDays || 12}} 天</text>
+          <text class="streak-val">{{streakDays != null ? streakDays : 12}} 天</text>
           <text class="streak-label">连续学习</text>
         </view>
       </view>
       <!-- 统计行：待学习 / 已掌握 / 正确率 -->
       <view class="stats-row">
         <view class="stat-item">
-          <text class="stat-val">{{pendingCount || 24}}</text>
+          <text class="stat-val">{{pendingCount != null ? pendingCount : 24}}</text>
           <text class="stat-label">待学习</text>
         </view>
         <view class="stat-item">
-          <text class="stat-val">{{masteredCount || 56}}</text>
+          <text class="stat-val">{{masteredCount != null ? masteredCount : 56}}</text>
           <text class="stat-label">已掌握</text>
         </view>
         <view class="stat-item">
-          <text class="stat-val">{{accuracy || 82}}%</text>
+          <text class="stat-val">{{accuracy != null ? accuracy : 82}}%</text>
           <text class="stat-label">正确率</text>
         </view>
       </view>
@@ -68,12 +68,12 @@
           <text class="cat-name">{{item.name}}</text>
         </view>
         <!-- 进度文字 / 待开始 -->
-        <text class="cat-progress" wx:if="{{item.started}}">{{item.progress}}/{{item.total}} 科</text>
+        <text class="cat-progress" wx:if="{{item.started}}">已解锁 {{item.progress}}/{{item.total}} 科</text>
         <text class="cat-progress cat-new" wx:else>待开始</text>
         <!-- 进度条 / 开始按钮 -->
         <block wx:if="{{item.started}}">
           <view class="cat-bar-bg">
-            <view class="cat-bar-fill" style="width: {{item.percent || 20}}%; background-color: {{item.color}};"></view>
+            <view class="cat-bar-fill" style="width: {{item.percent != null ? item.percent : 20}}%; background-color: {{item.color}};"></view>
           </view>
         </block>
         <text class="cat-start" wx:else>点击开始 →</text>

@@ -1,0 +1,25 @@
+<view class="dialog-mask" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="dialog-wrap" catch:tap="noop">
+    <view class="dialog-shadow"></view>
+    <view class="dialog-card">
+      <!-- 标题 -->
+      <text class="dialog-title" wx:if="{{title}}">{{title}}</text>
+
+      <!-- 内容 -->
+      <text class="dialog-content" wx:if="{{content}}">{{content}}</text>
+
+      <!-- slot 自定义内容 -->
+      <slot></slot>
+
+      <!-- 按钮组 -->
+      <view class="dialog-actions {{showCancel ? '' : 'dialog-actions--single'}}">
+        <view class="dialog-btn dialog-btn--cancel" wx:if="{{showCancel}}" bindtap="onCancel">
+          <text class="dialog-btn-text dialog-btn-text--cancel">{{cancelText}}</text>
+        </view>
+        <view class="dialog-btn dialog-btn--{{confirmType}}" wx:if="{{showConfirm}}" bindtap="onConfirm">
+          <text class="dialog-btn-text dialog-btn-text--{{confirmType}}">{{confirmText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

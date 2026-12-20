@@ -1,15 +1,16 @@
 var knowledgeApi = require('../../../services/knowledge-api');
-var progressStore = require('../../../utils/progress-store');
 var theme = require('../../../utils/theme');
+var iconHelper = require('../../../utils/icon-helper');
 
 Page({
   data: {
     theme: 'light',
-    statusBarHeight: 44,
-    navBarHeight: 48,
-    dashes: new Array(20).fill(0),
     subjectId: '',
     subjectTitle: '科目详情',
+    subjectIcon: '',
+    subjectIconType: '',
+    subjectIconDataUri: '',
+    subjectUnlocked: true,
     learnedCount: 0,
     totalChapters: 0,
     progressPercent: 0,
@@ -19,7 +20,6 @@ Page({
 
   onLoad(options) {
     this.setData({ theme: theme.getEffectiveTheme() });
-    this.initNavBar();
 
     var subjectId = options.id || '';
     var subjectTitle = options.title ? decodeURIComponent(options.title) : '科目详情';
@@ -32,86 +32,85 @@ Page({
 
   onShow() {
     this.setData({ theme: theme.getEffectiveTheme() });
+    if (this.data.subjectId && !this.data.loading) {
+      this.loadSubjectDetail(this.data.subjectId, this.data.subjectTitle);
+    }
   },
 
   onThemeChange(effective) {
     this.setData({ theme: effective });
   },
 
-  initNavBar() {
-    var systemInfo = wx.getSystemInfoSync();
-    var menuButton = wx.getMenuButtonBoundingClientRect();
-    var statusBarHeight = systemInfo.statusBarHeight || 44;
-    var navBarHeight = (menuButton.top - statusBarHeight) * 2 + menuButton.height;
-    this.setData({
-      statusBarHeight: statusBarHeight,
-      navBarHeight: navBarHeight || 48
-    });
-  },
-
   loadSubjectDetail(subjectId, fallbackTitle) {
     var that = this;
     that.setData({ loading: true });
 
-    knowledgeApi.getKnowledgeChapterDetail(subjectId).then(function (data) {
-      var chapters = (data.chapters || []).map(function (ch) {
-        // 检查本地学习进度
-        var learnedCount = 0;
-        var hasActive = false;
-        var expanded = false;
+    knowledgeApi.getSubjectWithProgress(subjectId).then(function (data) {
+      var unlocked = data.unlocked !== false;
 
-        var lessons = [];
-        if (ch.lessons) {
-          lessons = ch.lessons.map(function (ls) {
-            var completed = progressStore.isLessonCompleted(ls.id);
-            if (completed) learnedCount++;
-            var locked = false;
-            // 第一课未完成且之前没有活跃的课程 = 当前学习位置
-            var isLearning = !completed && !hasActive;
-            if (isLearning) hasActive = true;
-            return {
-              id: ls.id,
-              title: ls.title,
-              number: ls.number || null,
-              status: completed ? 'completed' : (locked ? 'locked' : (isLearning ? 'learning' : 'pending'))
-            };
-          });
-          // 计算锁定状态
-          var prevCompleted = true;
-          for (var i = 0; i < lessons.length; i++) {
-            if (!prevCompleted) lessons[i].status = 'locked';
-            if (lessons[i].status !== 'completed') prevCompleted = false;
-          }
-        }
+      var chapters = (data.chapters || []).map(function (ch, idx) {
+        // 后端返回 chapterStatus（不是 status）
+        var status = ch.chapterStatus || ch.status || 'locked';
 
-        var chapterCompleted = lessons.length > 0 && lessons.every(function (l) { return l.status === 'completed'; });
-        var status = chapterCompleted ? 'completed' : (lessons.length > 0 && lessons.some(function (l) { return l.status === 'completed' || l.status === 'learning'; }) ? 'active' : 'locked');
+        var lessons = (ch.lessons || []).map(function (ls) {
+          var lessonStatus = ls.lessonStatus || 'locked';
+          return {
+            id: ls.id,
+            title: ls.title,
+            number: ls.sortOrder != null ? ls.sortOrder + 1 : (idx + 1),
+            label: '第' + (ls.sortOrder != null ? ls.sortOrder + 1 : idx + 1) + '节',
+            status: lessonStatus,
+            unlockHint: ls.unlockHint || ''
+          };
+        });
 
-        // 默认展开第一个 active 或第一个非 locked 的章节
-        if (!expanded && status === 'active' && !that._hasExpanded) {
-          expanded = true;
-          that._hasExpanded = true;
-        }
-        if (!expanded && status !== 'locked' && !that._hasExpanded) {
-          expanded = true;
-          that._hasExpanded = true;
+        var infoText;
+        if (status === 'locked') {
+          infoText = ch.unlockCondition || '完成上一章后解锁';
+        } else if (status === 'completed') {
+          infoText = (ch.lessonCount || lessons.length) + ' 节课 · 已学完';
+        } else {
+          infoText = (ch.learnedLessons || 0) + '/' + (ch.lessonCount || lessons.length) + ' 节课';
         }
 
         return {
           id: ch.id,
           title: ch.title,
           status: status,
-          expanded: expanded,
-          infoText: lessons.length + ' 节课',
+          expanded: false,
+          infoText: infoText,
           lessons: lessons
         };
       });
 
+      // 默认展开第一个非 locked 章节
+      for (var i = 0; i < chapters.length; i++) {
+        if (chapters[i].status !== 'locked') {
+          chapters[i].expanded = true;
+          break;
+        }
+      }
+
+      var iconType = iconHelper.iconType(data.icon);
+      var iconDataUri = '';
+      if (iconType === 'svg' && data.icon) {
+        iconDataUri = iconHelper.svgToDataUri(data.icon);
+      }
+
+      var learnedCount = 0;
+      for (var j = 0; j < chapters.length; j++) {
+        if (chapters[j].status === 'completed') learnedCount++;
+      }
+
       that.setData({
         subjectTitle: data.name || fallbackTitle,
-        learnedCount: 0,
+        subjectIcon: data.icon || '',
+        subjectIconType: iconType,
+        subjectIconDataUri: iconDataUri,
+        subjectUnlocked: unlocked,
+        learnedCount: learnedCount,
         totalChapters: chapters.length,
-        progressPercent: 0,
+        progressPercent: chapters.length > 0 ? Math.round(learnedCount / chapters.length * 100) : 0,
         chapters: chapters,
         loading: false
       });
@@ -133,7 +132,6 @@ Page({
       return;
     }
 
-    // 切换展开/折叠
     var willExpand = !chapter.expanded;
     for (var i = 0; i < chapters.length; i++) {
       if (i !== index) chapters[i].expanded = false;
@@ -157,14 +155,10 @@ Page({
       return;
     }
 
-    // 跳转到课程内容页
     wx.navigateTo({
       url: '/pages/learn/lesson-content/lesson-content?id=' + lesson.id
         + '&title=' + encodeURIComponent(lesson.title)
     });
   },
 
-  onBack() {
-    wx.navigateBack();
-  }
 });

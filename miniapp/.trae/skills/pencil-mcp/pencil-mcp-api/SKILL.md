@@ -313,25 +313,25 @@ a flat decorative background of {装饰描述}, {风格}, {色彩}, {分辨率},
 
 | 要素 | 取值说明 |
 |------|---------|
-| 风格 | `flat 2D vector illustration style` |
-| 色彩 | `soft pastel colors, low saturation` |
+| 风格 | **从设计系统提取**，填入与当前 App 风格匹配的背景装饰描述。例如手绘风 → `hand-drawn sketch style with crayon texture, warm and playful`；极简扁平 → `flat 2D vector illustration style`；插画风 → `soft watercolor illustration style` |
+| 色彩 | **从设计系统提取**，使用设计系统的配色方案。例如暖色调 → `soft warm pastel colors, low saturation, warm beige and cream tones`；冷色调 → `cool pastel colors, soft blue and mint tones` |
 | 分辨率 | **动态计算**，见 §1.2 规范 |
-| 硬性要求 | `decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, clean crisp edges for background removal` |
+| 硬性要求 | `decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, NO 3D effects, clean crisp edges for background removal` |
 
-**完整示例**（1080×1920 页面背景）：
+**完整示例**（手绘风格，1080×1920 页面背景）：
 ```
-a flat decorative background of cute baby items and stars, flat 2D vector illustration style, soft pastel colors, low saturation, aspect ratio 9:16, resolution 1080x1920 pixels, decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, clean crisp edges for background removal
+a flat decorative background of cute baby items and stars, hand-drawn sketch style with crayon texture, warm and playful, soft warm pastel colors, low saturation, warm beige and cream tones, aspect ratio 9:16, resolution 1080x1920 pixels, decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, NO 3D effects, clean crisp edges for background removal
 ```
 
 ---
 
-##### 1.4 公式三：场景插画（Illustration）
+##### 1.5 公式三：场景插画（Illustration）
 
-**公式**：`风格 + 色彩 + 硬性要求`
+**公式**：`风格 + 色彩 + 分辨率（动态） + 硬性要求`
 
 **模板**：
 ```
-a flat illustration of {场景描述}, {风格}, {色彩}, {硬性要求}
+a flat illustration of {场景描述}, {风格}, {色彩}, {分辨率}, {硬性要求}
 ```
 
 | 要素 | 取值说明 |
@@ -348,7 +348,7 @@ a flat illustration of a nanny holding a baby, soft rounded flat 2D vector illus
 
 ---
 
-##### 1.5 JS 调用示例
+##### 1.6 JS 调用示例
 
 ```js
 // 公式一：图标生成（S5 风格，64x64 正方形示例）
@@ -356,9 +356,9 @@ Generate("iconNodeId", "ai",
   "a single flat icon of a baby bottle, soft rounded flat 2D vector icon style, gentle and warm, single solid #EA580C warm orange color, aspect ratio 1:1, resolution 64x64 pixels, square canvas, no background container, no border box, solid #FFFFFF pure white background filling entire canvas, centered with minimal padding, NO shadow, NO drop shadow, NO glow, NO gradient, clean crisp edges for background removal"
 )
 
-// 公式二：背景装饰生成（1080x1920 页面背景）
+// 公式二：背景装饰生成（手绘风格，1080x1920 页面背景）
 Generate("bgNodeId", "ai",
-  "a flat decorative background of cute baby items and stars, flat 2D vector illustration style, soft pastel colors, low saturation, aspect ratio 9:16, resolution 1080x1920 pixels, decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, clean crisp edges for background removal"
+  "a flat decorative background of cute baby items and stars, hand-drawn sketch style with crayon texture, warm and playful, soft warm pastel colors, low saturation, warm beige and cream tones, aspect ratio 9:16, resolution 1080x1920 pixels, decorative elements filling all four borders and edges of the entire canvas, center area left empty, background not too busy, solid #FFFFFF pure white background filling entire canvas, NO drop shadow, NO rounded frame, NO border, NO 3D effects, clean crisp edges for background removal"
 )
 
 // 公式三：场景插画生成（S5 风格，240x200 示例）
@@ -369,7 +369,7 @@ Generate("illNodeId", "ai",
 
 ---
 
-##### 1.6 提示词禁止项说明
+##### 1.7 提示词禁止项说明
 
 | 禁止项 | 提示词中的约束指令 | 适用公式 | 原因 |
 |--------|-------------------|---------|------|
@@ -381,7 +381,7 @@ Generate("illNodeId", "ai",
 
 > **注意**：图标本身的圆角是**允许的**，不需要在提示词中禁止。圆角问题应通过**去除父容器的 cornerRadius** 来解决，而非通过提示词约束 AI。
 
-##### 1.7 父容器圆角设置规范
+##### 1.8 父容器圆角设置规范
 
 > **关键**：AI 生成的图片本身是方形的，圆角问题来源于**承载图片的父控件设置了 cornerRadius**。因此素材页中的图片父容器**必须设置 cornerRadius: 0**，不可设置圆角。
 
@@ -406,7 +406,7 @@ Generate("illNodeId", "ai",
 
 > **前置检查**：导出前必须确认所有图片父容器的 `cornerRadius` 为 0。父容器有圆角会导致导出的 PNG 也带圆角白边。如步骤 1 中已设置 `cornerRadius: 0` 可跳过；否则先批量 Update。
 
-1. 使用 `export_nodes` 将节点导出为 PNG 文件到 `doc/images/` 目录
+1. 使用 `export_nodes` 将节点导出为 PNG 文件到 `doc/UXDesign/images/` 目录
 2. 使用通用去背景脚本去除白色背景，生成带 alpha 通道的透明 PNG
 3. 使用裁剪补偿脚本去除抠图残留的边缘伪影（黑灰边框）
 
@@ -560,8 +560,8 @@ project/
 │   │   └── images/                 # 图片素材目录
 │   │       ├── icon-xxx.png
 │   │       ├── icon-xxx-transparent.png
-│   │       ├── bg_xxx.png
-│   │       └── deco_xxx.png
+│   │       ├── bg-xxx.png
+│   │       └── deco-xxx.png
 │   └── interaction-design.md       # 交互设计文稿
 ```
 

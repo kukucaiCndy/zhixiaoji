@@ -1,131 +1,206 @@
+/* ============================================
+   知晓记 · 错题本 (WrongBook-L2) — 1:1 像素级复刻
+   设计稿: docs/UXDesign/design.pen (FrameID: wa2Xh)
+   尺寸基准: 375px × 812px → 750rpx × 1624rpx (×2)
+   ============================================ */
+
 .wrong-page {
   position: relative;
   min-height: 100vh;
+  background: #FDFBF7;
   display: flex;
   flex-direction: column;
 }
 
-.bg-page {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.card-bg, .stat-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* ===== Stats ===== */
-.stats-row {
-  position: relative;
-  z-index: 1;
+/* ===== 虚线分隔 ===== */
+.dashed-line {
   display: flex;
-  gap: 24rpx;
-  margin: 24rpx 48rpx;
+  justify-content: space-between;
+  width: 686rpx; /* 343px */
+  height: 4rpx;
+  margin-left: 32rpx;
+  margin-top: 32rpx; /* 16px */
 }
 
-.stat-card {
-  position: relative;
-  flex: 1;
-  height: 160rpx;
-  border-radius: 28rpx;
-  overflow: hidden;
+.dash {
+  width: 20rpx; /* 10px */
+  height: 4rpx;
+  background: #2D2D2D;
+}
+
+/* ===== 统计文案 — Kalam 15px 700 ===== */
+.stat-text {
+  display: block;
+  margin-left: 32rpx;
+  margin-top: 36rpx; /* 18px */
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
+  color: #2D2D2D;
+}
+
+/* ===== 筛选标签 ===== */
+.filter-tabs {
   display: flex;
-  flex-direction: column;
+  gap: 12rpx; /* 6px */
+  margin-left: 32rpx;
+  margin-top: 30rpx; /* 15px */
+}
+
+.filter-tab {
+  width: 214rpx; /* 107px */
+  height: 64rpx; /* 32px */
+  border-radius: 32rpx 8rpx 32rpx 8rpx; /* [16,4,16,4] */
+  display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 32rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D; /* 2px */
   box-sizing: border-box;
 }
 
-.stat-num {
-  position: relative;
-  z-index: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 48rpx;
+.filter-tab--active {
+  background: #B5443A;
+  border-color: #B5443A;
+}
+
+.filter-tab-text {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 24rpx; /* 12px */
   font-weight: 700;
+  color: #2D2D2D;
 }
 
-.stat-label {
-  position: relative;
-  z-index: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 24rpx;
-  margin-top: 8rpx;
+.filter-tab--active .filter-tab-text {
+  color: #FFFFFF;
 }
 
-.stat-card--red .stat-num { color: var(--color-danger); }
-.stat-card--red .stat-label { color: var(--color-text-secondary); }
-.stat-card--amber .stat-num { color: var(--color-warning); }
-.stat-card--amber .stat-label { color: var(--color-text-secondary); }
-
-/* ===== Section Title ===== */
-.section-title {
-  position: relative;
-  z-index: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin: 8rpx 48rpx 16rpx;
-}
-
-/* ===== List ===== */
-.list-scroll {
-  position: relative;
-  z-index: 1;
+/* ===== 错题列表 ===== */
+.question-list {
   flex: 1;
-  padding: 0 48rpx;
+  padding: 0 32rpx;
+  margin-top: 16rpx; /* 8px */
 }
 
-.bottom-placeholder { height: 40rpx; }
-
-.wrong-card {
-  position: relative;
-  border-radius: 28rpx;
-  overflow: hidden;
-  margin-bottom: 20rpx;
-  box-shadow: var(--shadow-sm);
+.bottom-placeholder {
+  height: 32rpx;
 }
 
-.card-inner {
+/* 题目卡片外套 */
+.q-wrap {
   position: relative;
+  width: 686rpx; /* 343px */
+  height: 136rpx; /* 68px */
+  margin-bottom: 24rpx; /* 12px gap between cards */
+}
+
+.q-wrap:last-child {
+  margin-bottom: 0;
+}
+
+/* 阴影 */
+.q-shadow {
+  position: absolute;
+  top: 8rpx; /* 4px */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 674rpx; /* 337px */
+  height: 136rpx;
+  background: #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx; /* [10,15,12,8] px */
+  z-index: 0;
+}
+
+/* 卡片主体 */
+.q-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx;
+  height: 136rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  box-sizing: border-box;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  padding: 28rpx; /* 14px */
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx; /* 6px */
   z-index: 1;
-  padding: 32rpx;
 }
 
-.card-question {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--color-text);
-  line-height: 1.5;
-}
-
-.card-meta {
+/* 题目标题行 — space-between */
+.q-row {
   display: flex;
   align-items: center;
-  gap: 16rpx;
-  margin-top: 16rpx;
+  justify-content: space-between;
 }
 
-.card-tag {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 22rpx;
-  color: var(--color-text-secondary);
-  background: var(--color-bg);
-  padding: 4rpx 16rpx;
-  border-radius: 8rpx;
+.q-text {
+  flex: 1;
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 26rpx; /* 13px */
+  font-weight: normal;
+  color: #2D2D2D;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.card-date {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 22rpx;
-  color: var(--color-text-tertiary);
+.q-arrow {
+  width: 36rpx; /* 18px */
+  height: 36rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+/* 元信息 — Patrick Hand 11px #8D6E63 */
+.q-meta {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  font-size: 22rpx; /* 11px */
+  font-weight: normal;
+  color: #8D6E63;
+}
+
+/* ===== 底部按钮 ===== */
+.btn-wrap {
+  position: relative;
+  width: 686rpx; /* 343px */
+  height: 92rpx; /* 46px */
+  margin: 0 auto;
+  margin-top: 32rpx; /* 16px */
+  margin-bottom: 40rpx;
+}
+
+.btn-shadow {
+  position: absolute;
+  top: 8rpx; /* 4px */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 670rpx; /* 335px */
+  height: 92rpx;
+  background: #2D2D2D;
+  border-radius: 32rpx 8rpx 32rpx 8rpx; /* [16,4,16,4] */
+  z-index: 0;
+}
+
+.btn-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 686rpx;
+  height: 92rpx;
+  background: #B5443A;
+  border-radius: 32rpx 8rpx 32rpx 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.btn-text {
+  font-family: 'Kalam', Georgia, 'Times New Roman', serif;
+  font-size: 30rpx; /* 15px */
+  font-weight: 700;
+  color: #FFFFFF;
 }

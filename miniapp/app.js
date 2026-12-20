@@ -42,7 +42,22 @@ App({
 
   onLaunch() {
     var that = this;
-    var systemInfo = wx.getSystemInfoSync();
+    // 优先使用新版 API，旧版 fallback 到 getSystemInfoSync
+    var systemInfo;
+    try {
+      if (typeof wx.getWindowInfo === 'function') {
+        systemInfo = Object.assign(
+          {},
+          wx.getWindowInfo(),
+          (typeof wx.getDeviceInfo === 'function') ? wx.getDeviceInfo() : {},
+          (typeof wx.getAppBaseInfo === 'function') ? wx.getAppBaseInfo() : {}
+        );
+      } else {
+        systemInfo = wx.getSystemInfoSync();
+      }
+    } catch (e) {
+      systemInfo = wx.getSystemInfoSync();
+    }
     that.globalData.systemInfo = systemInfo;
 
     // 初始化主题
@@ -73,13 +88,21 @@ App({
       // 如果还有超过 5 分钟有效期，直接返回
       if (expiresIn > 300) return Promise.resolve();
 
-      console.log('[App] Token 即将过期 (剩余' + expiresIn + 's)，提前刷新...');
+      // token 即将过期或已过期，尝试刷新
+      console.log('[App] Token 即将过期/已过期 (剩余' + expiresIn + 's)，刷新中...');
       var refreshTokenVal = storage.getRefreshToken();
-      if (!refreshTokenVal) return Promise.resolve();
+      if (!refreshTokenVal) {
+        console.log('[App] 无刷新令牌，跳转登录页');
+        authService.forceLogout();
+        return Promise.resolve();
+      }
 
       return authService.refreshToken().then(function (res) {
         if (res.success) {
-          console.log('[App] Token 提前刷新成功');
+          console.log('[App] Token 刷新成功');
+        } else {
+          console.log('[App] Token 刷新失败，跳转登录页');
+          authService.forceLogout();
         }
       });
     } catch (e) {

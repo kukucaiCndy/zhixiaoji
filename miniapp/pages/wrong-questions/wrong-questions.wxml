@@ -1,38 +1,41 @@
 <view class="wrong-page" data-theme="{{theme}}">
-  <image class="bg-page" src="/assets/images/{{theme}}/bg/bg_page.png" mode="aspectFill" />
-
-  <!-- Nav -->
   <nav-bar title="错题本"></nav-bar>
 
-  <!-- Stats -->
-  <view class="stats-row">
-    <view class="stat-card stat-card--red">
-      <image class="stat-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-      <text class="stat-num">{{totalWrong || 23}}</text>
-      <text class="stat-label">累计错题</text>
-    </view>
-    <view class="stat-card stat-card--amber">
-      <image class="stat-bg" src="/assets/images/{{theme}}/bg/bg_rec_card.png" mode="aspectFill" />
-      <text class="stat-num">{{pendingCount || 5}}</text>
-      <text class="stat-label">待复习</text>
+  <!-- 虚线分隔 -->
+  <view class="dashed-line">
+    <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+  </view>
+
+  <!-- 统计文案 -->
+  <text class="stat-text">累计 {{totalWrong}} 道错题 · {{pendingCount}} 道待复习</text>
+
+  <!-- 筛选标签 -->
+  <view class="filter-tabs">
+    <view wx:for="{{filters}}" wx:key="value" class="filter-tab {{item.active ? 'filter-tab--active' : ''}}" bindtap="onFilter" data-filter="{{item.value}}">
+      <text class="filter-tab-text">{{item.label}}</text>
     </view>
   </view>
 
-  <!-- Section title -->
-  <text class="section-title">错题记录</text>
-
-  <!-- List -->
-  <scroll-view class="list-scroll" scroll-y enhanced show-scrollbar="{{false}}">
-    <view class="wrong-card" wx:for="{{wrongQuestions}}" wx:key="id">
-      <image class="card-bg" src="/assets/images/{{theme}}/bg/bg_progress_card.png" mode="aspectFill" />
-      <view class="card-inner">
-        <text class="card-question">{{item.question}}</text>
-        <view class="card-meta">
-          <text class="card-tag">{{item.tag || 'JavaScript'}}</text>
-          <text class="card-date">{{item.date}}</text>
+  <!-- 错题列表 -->
+  <scroll-view class="question-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{wrongQuestions}}" wx:key="id" class="q-wrap" bindtap="onRetryQuestion" data-index="{{index}}">
+      <view class="q-shadow"></view>
+      <view class="q-card">
+        <view class="q-row">
+          <text class="q-text">{{item.content}}</text>
+          <image class="q-arrow" src="/assets/icons/icon-chevron-right.png" mode="aspectFit" />
         </view>
+        <text class="q-meta">{{item.category || item.type}} · {{item.timeLabel}}</text>
       </view>
     </view>
     <view class="bottom-placeholder"></view>
   </scroll-view>
+
+  <!-- 底部操作按钮 -->
+  <view class="btn-wrap" bindtap="onStartRetry">
+    <view class="btn-shadow"></view>
+    <view class="btn-card">
+      <text class="btn-text">开始错题重练</text>
+    </view>
+  </view>
 </view>

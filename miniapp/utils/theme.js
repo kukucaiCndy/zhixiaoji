@@ -22,7 +22,10 @@ const storage = require('./storage');
  */
 function getSystemTheme() {
   try {
-    var info = wx.getSystemInfoSync();
+    // 优先使用新版 API（getAppBaseInfo），旧版 fallback 到 getSystemInfoSync
+    var info = (typeof wx.getAppBaseInfo === 'function')
+      ? wx.getAppBaseInfo()
+      : wx.getSystemInfoSync();
     // 新版本用 theme，旧版本 fallback 到亮色
     if (info && (info.theme === 'dark' || info.theme === 'light')) {
       return info.theme;

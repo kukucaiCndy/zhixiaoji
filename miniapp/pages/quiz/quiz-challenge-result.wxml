@@ -39,6 +39,12 @@
     </view>
   </view>
 
+  <!-- 再接再厉提示（仅失败时显示）y=430 -->
+  <view class="notice-wrap" wx:if="{{!success}}">
+    <image class="notice-ill" src="/assets/icons/quiz/ill-notice-keepgoing.png" mode="aspectFit" />
+    <text class="notice-text">再接再厉，明天继续！</text>
+  </view>
+
   <!-- 返回首页按钮 y=676 -->
   <view class="btn-wrap" bindtap="onBackHome">
     <view class="btn-shadow"></view>

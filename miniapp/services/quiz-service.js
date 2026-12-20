@@ -1,6 +1,6 @@
 /**
  * 答题系统服务层
- * SDK: @zhixiaoji/api-sdk-wechat v0.15.14 QuizApi
+ * SDK: @zhixiaoji/api-sdk-wechat v0.15.15 QuizApi
  *
  * v0.15.14 变更：
  * - 移除 quiz.answer()，题目数据 QuizQuestion 直接包含 correctAnswer 和 explanation

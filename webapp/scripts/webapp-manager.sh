@@ -65,6 +65,31 @@ install_deps() {
 # 命令实现
 # ============================================
 
+cmd_clean() {
+  echo "🧹 清理缓存..."
+  local cleaned=false
+  if [ -d "node_modules/.vite" ]; then
+    rm -rf node_modules/.vite
+    echo "   ✅ 已删除 node_modules/.vite (Vite 预构建缓存)"
+    cleaned=true
+  fi
+  if [ -d "node_modules/.cache" ]; then
+    rm -rf node_modules/.cache
+    echo "   ✅ 已删除 node_modules/.cache (构建缓存)"
+    cleaned=true
+  fi
+  if [ -d "dist" ]; then
+    rm -rf dist
+    echo "   ✅ 已删除 dist/ (构建产物)"
+    cleaned=true
+  fi
+  if $cleaned; then
+    echo "✅ 缓存清理完成"
+  else
+    echo "ℹ️  没有找到需要清理的缓存"
+  fi
+}
+
 cmd_start() {
   if is_running; then
     echo "⚠️  应用已在运行中（PID: $(get_pid), 端口: $PORT）"
@@ -137,6 +162,8 @@ cmd_restart() {
   echo "🔄 重启应用..."
   cmd_stop
   sleep 2
+  cmd_clean
+  sleep 1
   cmd_start
 }
 
@@ -264,6 +291,9 @@ case "${1:-}" in
   logs)
     cmd_logs
     ;;
+  clean)
+    cmd_clean
+    ;;
   build)
     bash "$SCRIPT_DIR/build.sh"
     ;;
@@ -278,14 +308,17 @@ case "${1:-}" in
     echo "命令:"
     echo "  start     启动开发服务器"
     echo "  stop      停止开发服务器"
-    echo "  restart   重启开发服务器"
+    echo "  restart   重启开发服务器（会自动清缓存）"
     echo "  status    查看服务状态"
     echo "  logs      查看实时日志"
+    echo "  clean     清理缓存（Vite预构建缓存、构建缓存、dist产物）"
     echo "  build     生产构建"
     echo "  debug     启动调试模式"
     echo ""
     echo "示例:"
     echo "  bash scripts/webapp-manager.sh start"
+    echo "  bash scripts/webapp-manager.sh restart  # 重启前自动清缓存"
+    echo "  bash scripts/webapp-manager.sh clean    # 手动清理缓存"
     echo "  bash scripts/webapp-manager.sh status"
     echo "  bash scripts/webapp-manager.sh logs"
     echo "  bash scripts/webapp-manager.sh build"

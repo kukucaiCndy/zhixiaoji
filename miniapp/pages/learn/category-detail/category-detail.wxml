@@ -1,0 +1,56 @@
+<view class="cd-page" data-theme="{{theme}}">
+  <nav-bar title="{{categoryName}}"></nav-bar>
+
+  <!-- 虚线分隔 -->
+  <view class="dashed-line">
+    <view wx:for="{{dashes}}" wx:key="index" class="dash"></view>
+  </view>
+
+  <!-- 分类描述 -->
+  <text class="subtitle">{{categoryDesc}}</text>
+
+  <!-- 科目列表 -->
+  <view class="subject-list">
+    <view wx:for="{{subjects}}" wx:key="id" class="card-wrap">
+      <view class="card-shadow"></view>
+      <view class="card" bindtap="onSubjectTap" data-index="{{index}}">
+        <!-- 行1: 图标 + 标题 (+ 锁图标) -->
+        <view class="card-header">
+          <view class="icon-box {{item.locked ? 'icon-box--locked' : 'icon-box--active'}}">
+            <image wx:if="{{item.iconType === 'svg'}}" class="icon-box-img" src="{{item.iconDataUri}}" mode="aspectFit" />
+            <text wx:elif="{{item.iconType === 'emoji'}}" class="icon-box-emoji">{{item.icon}}</text>
+            <image wx:else class="icon-box-img" src="/assets/icons/icon-book-open-white.png" mode="aspectFit" />
+          </view>
+          <text class="card-title">{{item.title}}</text>
+          <image wx:if="{{item.locked}}" class="lock-icon" src="/assets/icons/icon-lock.png" mode="aspectFit" />
+        </view>
+
+        <!-- 行2: 章节数 + 进度/状态 -->
+        <view class="card-meta">
+          <text class="meta-chapters">{{item.chapterCount}} 章节</text>
+          <text class="meta-progress {{item.locked ? 'meta-progress--muted' : 'meta-progress--dark'}}">{{item.progressText}}</text>
+        </view>
+
+        <!-- 行3: 状态文字 + 按钮 -->
+        <view class="card-footer">
+          <text class="footer-status {{item.locked ? 'footer-status--red' : 'footer-status--green'}}">{{item.statusText}}</text>
+          <view class="action-btn {{item.locked ? 'action-btn--solid' : 'action-btn--outline'}}">
+            <text class="action-btn-text {{item.locked ? 'action-btn-text--white' : 'action-btn-text--red'}}">{{item.buttonText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 解锁学科对话框 -->
+  <dialog
+    visible="{{unlockDialogVisible}}"
+    title="解锁学科"
+    content="解锁需消耗 {{unlockSubjectData.unlockPoints}} 积分，确认解锁吗？"
+    cancelText="取消"
+    confirmText="解锁"
+    confirmType="primary"
+    bind:cancel="onUnlockCancel"
+    bind:confirm="onUnlockConfirm"
+  ></dialog>
+</view>

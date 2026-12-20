@@ -1,214 +1,269 @@
+/* ============================================
+   Profile-L1 · V2.0 暖纸素描手绘风 — 1:1 精确复刻
+   设计稿：design.pen / Profile-L1 (IRNZe)
+   布局模式：layout:none 绝对定位
+   换算规则：1px = 2rpx
+   阴影方案：box-shadow 6rpx 6rpx 0 0 #2D2D2D
+   ============================================ */
+
 .profile-page {
-  position: relative;
+  width: 100vw;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  background-color: #FDFBF7;
+  overflow-x: hidden;
 }
 
-.bg-page {
-  position: absolute;
+/* ===== StatusBar: 固定覆盖顶部安全区 ===== */
+.status-bar {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  z-index: 0;
+  z-index: 200;
+  background-color: #FDFBF7;
 }
 
-.card-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.scroll-content {
-  flex: 1;
+/* ===== 内容容器: position:relative 作绝对定位容器 ===== */
+.profile-content {
   position: relative;
-  z-index: 1;
-}
-
-.scroll-inner {
-  position: relative;
-  padding: 8rpx 48rpx 0;
-}
-
-.bottom-placeholder { height: 168rpx; }
-
-/* ===== Header ===== */
-.header {
-  position: relative;
-  z-index: 2;
   width: 100%;
-  height: 192rpx;
-  overflow: hidden;
+  min-height: 1624rpx; /* 设计稿高度 812px */
 }
 
-.header-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
+.page-spacer {
   width: 100%;
-  height: 100%;
-  z-index: 0;
+  height: 168rpx;
+  flex-shrink: 0;
 }
 
-.title {
+/* ===== 页面标题 x=16, y=54, Kalam 24px 700 ===== */
+.page-title {
   position: absolute;
-  left: 48rpx;
-  top: 54rpx;
-  font-family: 'Times New Roman', Georgia, serif;
+  left: 32rpx;
+  top: 108rpx;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 48rpx;
   font-weight: 700;
-  color: var(--color-text);
+  color: #2D2D2D;
+  line-height: 1.2;
 }
 
-/* ===== User Card ===== */
-.user-card {
-  position: relative;
-  width: 100%;
-  height: 320rpx;
-  border-radius: 32rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.avatar-wrap {
+/* ===== 虚线分隔 y=96, 20 个 10×2px 短横，间隔 8px ===== */
+.dash-line {
   position: absolute;
-  left: 40rpx;
-  top: 56rpx;
-  width: 112rpx;
-  height: 112rpx;
-  border-radius: 56rpx;
-  background: var(--color-surface);
+  left: 32rpx;
+  top: 192rpx;
   display: flex;
+  flex-direction: row;
+  gap: 16rpx;
+}
+
+.dash {
+  width: 20rpx;
+  height: 4rpx;
+  background-color: #2D2D2D;
+  flex-shrink: 0;
+}
+
+/* ===== 用户卡 x=16, y=118, w=340, h=130, r=[15,25,20,10] ===== */
+.user-card {
+  position: absolute;
+  left: 32rpx;
+  top: 236rpx;
+  width: 680rpx;
+  height: 260rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 30rpx 50rpx 40rpx 20rpx;
+  box-shadow: 6rpx 6rpx 0 0 #2D2D2D;
+  padding: 32rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.user-row {
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
+  gap: 24rpx;
+}
+
+.user-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background-color: #E8C9A0;
+  border: 4rpx solid #2D2D2D;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .avatar-img {
   width: 100%;
   height: 100%;
-  border-radius: 56rpx;
+  border-radius: 50%;
 }
 
-.avatar-placeholder {
-  width: 48rpx;
-  height: 48rpx;
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
 }
 
 .user-name {
-  position: absolute;
-  left: 184rpx;
-  top: 64rpx;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--color-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  line-height: 1.3;
 }
 
-.user-id {
-  position: absolute;
-  left: 184rpx;
-  top: 116rpx;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.user-title {
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Script', cursive;
   font-size: 24rpx;
-  color: var(--color-text-secondary);
+  color: #8D6E63;
+  line-height: 1.2;
 }
 
-.user-score {
+.user-stats {
+  display: flex;
+  flex-direction: row;
+  gap: 48rpx;
+}
+
+.stat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.stat-val {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-val.points { color: #B5443A; }
+.stat-val.streak { color: #E6B566; }
+
+.stat-label {
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Script', cursive;
+  font-size: 22rpx;
+  color: #8D6E63;
+  line-height: 1.2;
+}
+
+/* ===== 快捷入口卡片 x=16/191, y=266/366, w=168, h=88, r=[10,15,12,8] ===== */
+.quick-card {
   position: absolute;
-  right: 38rpx;
-  top: 76rpx;
-  width: 136rpx;
-  height: 64rpx;
-  border-radius: 32rpx;
-  background: var(--color-accent-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.score-val {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--color-warning);
-}
-
-/* ===== Menu ===== */
-.menu-list {
-  width: 100%;
-}
-
-.menu-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 112rpx;
-  padding-left: 32rpx;
-  padding-right: 32rpx;
+  width: 336rpx;
+  height: 176rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 20rpx 30rpx 24rpx 16rpx;
+  box-shadow: 6rpx 6rpx 0 0 #2D2D2D;
+  padding: 28rpx;
   box-sizing: border-box;
-  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20rpx;
 }
 
-.menu-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
+.quick-card-desk { left: 32rpx; top: 532rpx; }
+.quick-card-achievement { left: 382rpx; top: 532rpx; }
+.quick-card-points { left: 32rpx; top: 732rpx; }
+.quick-card-stats { left: 382rpx; top: 732rpx; }
 
-.menu-icon {
-  position: relative;
-  z-index: 1;
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 12rpx;
+.quick-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.menu-icon image { width: 32rpx; height: 32rpx; }
+.quick-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
 
-.menu-icon-1 { background: var(--color-accent-light); }
-.menu-icon-2 { background: var(--color-surface); }
-.menu-icon-3 { background: var(--color-divider); }
+.quick-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.quick-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  line-height: 1.2;
+}
+
+.quick-desc {
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Script', cursive;
+  font-size: 22rpx;
+  color: #8D6E63;
+  line-height: 1.2;
+}
+
+/* ===== 更多标签 x=16, y=470, Kalam 15px 700 ===== */
+.more-label {
+  position: absolute;
+  left: 32rpx;
+  top: 940rpx;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2D2D2D;
+  line-height: 1.2;
+}
+
+/* ===== 菜单项 x=16, y=502/554/606/658, w=335, h=44, r=[8,12,10,6] ===== */
+.menu-item {
+  position: absolute;
+  width: 670rpx;
+  height: 88rpx;
+  background-color: #FFFFFF;
+  border: 4rpx solid #2D2D2D;
+  border-radius: 16rpx 24rpx 20rpx 12rpx;
+  box-shadow: 6rpx 6rpx 0 0 #2D2D2D;
+  padding: 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.menu-rank { left: 32rpx; top: 1004rpx; }
+.menu-invite { left: 32rpx; top: 1108rpx; }
+.menu-favorite { left: 32rpx; top: 1212rpx; }
+.menu-settings { left: 32rpx; top: 1316rpx; }
+
+.menu-icon {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+}
 
 .menu-label {
-  position: relative;
-  z-index: 1;
   flex: 1;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 28rpx;
-  color: var(--color-text);
-  margin-left: 24rpx;
+  font-family: 'Chalkboard SE', 'Comic Sans MS', 'Segoe Script', cursive;
+  font-size: 26rpx;
+  color: #2D2D2D;
+  line-height: 1.2;
 }
 
 .menu-arrow {
-  position: absolute;
-  z-index: 1;
-  left: 590rpx;
-  top: 36rpx;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 36rpx;
-  color: var(--color-text-secondary);
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
 }
-
-/* ===== 装饰 ===== */
-.deco {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.deco-wave   { top: 110rpx; right: 70rpx;  width: 40rpx; height: 12rpx; }
-.deco-circle { top: 500rpx; left: 80rpx;  width: 16rpx; height: 16rpx; }
-.deco-star   { top: 480rpx; right: 90rpx;  width: 20rpx; height: 20rpx; }
-.deco-dot    { top: 1120rpx; left: 100rpx; width: 10rpx; height: 10rpx; }
