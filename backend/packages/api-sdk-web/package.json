@@ -1,0 +1,33 @@
+{
+  "name": "@zhixiaoji/api-sdk-web",
+  "version": "0.11.9",
+  "private": false,
+  "description": "知晓记 Web 端 SDK - 专为 Vue3/Web 应用设计的 API 客户端",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "publish:local": "npm publish --registry http://localhost:4873/ --access public",
+    "version:patch": "npm version patch",
+    "version:minor": "npm version minor",
+    "version:major": "npm version major"
+  },
+  "dependencies": {
+    "@zhixiaoji/api-sdk-core": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "zhixiaoji",
+    "web",
+    "vue3",
+    "sdk"
+  ],
+  "author": "知晓记团队",
+  "license": "MIT"
+}

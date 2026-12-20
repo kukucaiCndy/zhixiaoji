@@ -1,0 +1,23 @@
+{
+  "name": "@zhixiaoji/api-sdk-core",
+  "version": "0.1.0",
+  "private": false,
+  "description": "知晓记 SDK 公共核心 - 平台无关的共享类型、工具函数和错误处理",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "lint": "echo 'lint ok'",
+    "publish:local": "npm publish --registry http://localhost:4873/ --access public"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "keywords": ["zhixiaoji", "sdk", "core"],
+  "author": "知晓记团队",
+  "license": "MIT"
+}

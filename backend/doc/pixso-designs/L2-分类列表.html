@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1.0">
+<title>L2-分类列表页</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background: #F8FAFC;
+  width: 375px;
+  min-height: 812px;
+  margin: 0 auto;
+  color: #1E293B;
+}
+
+.navbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #E2E8F0;
+}
+.navbar-back {
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  color: #4F46E5;
+  margin-right: 12px;
+}
+.navbar-title {
+  font-size: 17px;
+  font-weight: 600;
+  flex: 1;
+}
+
+/* 分类信息头 */
+.category-header {
+  margin: 16px;
+  background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+  border-radius: 16px;
+  padding: 24px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.category-header-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-right: 16px;
+}
+.category-header-info { flex: 1; }
+.category-header-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.category-header-desc {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+.category-header-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* 进度环 */
+.progress-ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.2);
+  stroke-width: 4;
+}
+.progress-ring-fill {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 知识章节列表 */
+.section-header {
+  padding: 0 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.section-count {
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+.chapter-list {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chapter-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+}
+.chapter-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+.chapter-icon.python { background: #EEF2FF; }
+.chapter-icon.cpp { background: #ECFEFF; }
+.chapter-icon.algo { background: #FEF3C7; }
+.chapter-icon.java { background: #FFF7ED; }
+.chapter-info { flex: 1; min-width: 0; }
+.chapter-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+.chapter-meta {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-bottom: 8px;
+}
+.chapter-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #F1F5F9;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.chapter-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4F46E5, #06B6D4);
+}
+.chapter-badge {
+  flex-shrink: 0;
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+.badge-completed {
+  background: #DCFCE7;
+  color: #10B981;
+}
+.badge-learning {
+  background: #EEF2FF;
+  color: #4F46E5;
+}
+.badge-locked {
+  background: #F1F5F9;
+  color: #94A3B8;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <span class="navbar-back">‹</span>
+  <span class="navbar-title">编程</span>
+</div>
+
+<!-- 分类信息头 -->
+<div class="category-header">
+  <div class="category-header-icon">💻</div>
+  <div class="category-header-info">
+    <div class="category-header-name">编程</div>
+    <div class="category-header-desc">掌握编程语言，开启编程之旅</div>
+    <div class="category-header-stats">
+      <span>4个知识章节</span>
+      <span>42章节</span>
+      <span>150小结</span>
+    </div>
+  </div>
+  <div class="progress-ring">
+    <svg width="64" height="64" viewBox="0 0 64 64">
+      <circle class="progress-ring-bg" cx="32" cy="32" r="28"/>
+      <circle class="progress-ring-fill" cx="32" cy="32" r="28"
+        stroke-dasharray="175.9" stroke-dashoffset="61.6"/>
+    </svg>
+    <div class="progress-text">65%</div>
+  </div>
+</div>
+
+<!-- 知识章节列表 -->
+<div class="section-header">
+  <span class="section-title">知识章节</span>
+  <span class="section-count">共4个</span>
+</div>
+
+<div class="chapter-list">
+  <div class="chapter-card">
+    <div class="chapter-icon python">🐍</div>
+    <div class="chapter-info">
+      <div class="chapter-name">Python基础</div>
+      <div class="chapter-meta">12章节 · 48小结</div>
+      <div class="chapter-progress-bar">
+        <div class="chapter-progress-fill" style="width:60%"></div>
+      </div>
+    </div>
+    <span class="chapter-badge badge-learning">学习中</span>
+  </div>
+
+  <div class="chapter-card">
+    <div class="chapter-icon cpp">⚡</div>
+    <div class="chapter-info">
+      <div class="chapter-name">C++入门</div>
+      <div class="chapter-meta">10章节 · 35小结</div>
+      <div class="chapter-progress-bar">
+        <div class="chapter-progress-fill" style="width:40%"></div>
+      </div>
+    </div>
+    <span class="chapter-badge badge-learning">学习中</span>
+  </div>
+
+  <div class="chapter-card">
+    <div class="chapter-icon algo">🔧</div>
+    <div class="chapter-info">
+      <div class="chapter-name">算法入门</div>
+      <div class="chapter-meta">8章节 · 28小结</div>
+      <div class="chapter-progress-bar">
+        <div class="chapter-progress-fill" style="width:20%"></div>
+      </div>
+    </div>
+    <span class="chapter-badge badge-learning">学习中</span>
+  </div>
+
+  <div class="chapter-card">
+    <div class="chapter-icon java">☕</div>
+    <div class="chapter-info">
+      <div class="chapter-name">Java进阶</div>
+      <div class="chapter-meta">12章节 · 39小结</div>
+      <div class="chapter-progress-bar">
+        <div class="chapter-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <span class="chapter-badge badge-locked">未解锁</span>
+  </div>
+</div>
+
+</body>
+</html>

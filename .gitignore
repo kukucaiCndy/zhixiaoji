@@ -36,3 +36,9 @@ miniprogram_npm/
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
+
+# 密钥与证书
+*.pem
+*.key

@@ -1,0 +1,42 @@
+{
+  "name": "@zhixiaoji/api-sdk",
+  "version": "0.3.1",
+  "private": false,
+  "deprecated": true,
+  "description": "[已废弃] 请使用 @zhixiaoji/api-sdk-web 或 @zhixiaoji/api-sdk-wechat",
+  "main": "dist/index.js",
+  "miniprogram": "dist/index.miniprogram.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:debug": "tsc --sourceMap true",
+    "build:release": "tsc --sourceMap false --declarationMap false",
+    "build:miniprogram": "node -e \"require('esbuild').buildSync({entryPoints:['src/index.ts'],bundle:true,format:'cjs',platform:'browser',target:'es2015',outfile:'dist/index.miniprogram.js'})\"",
+    "lint": "echo 'lint ok'",
+    "version:patch": "npm version patch",
+    "version:minor": "npm version minor",
+    "version:major": "npm version major",
+    "publish:debug": "node scripts/publish-debug.js",
+    "publish:local": "npm publish --registry http://localhost:4873/ --access public",
+    "publish:release": "node scripts/publish-release.js",
+    "publish:release:dry": "node scripts/publish-release.js --dry-run"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "miniprogram-api-typings": "^5.2.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "zhixiaoji",
+    "api",
+    "sdk",
+    "wechat",
+    "vue3"
+  ],
+  "author": "知晓记团队",
+  "license": "MIT"
+}

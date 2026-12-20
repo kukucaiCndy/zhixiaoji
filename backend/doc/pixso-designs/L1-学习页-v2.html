@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1.0">
+<title>L1-学习页（方块图标版）</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background: #F8FAFC;
+  width: 375px;
+  min-height: 812px;
+  margin: 0 auto;
+  color: #1E293B;
+}
+
+/* 顶部导航 */
+.navbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #E2E8F0;
+}
+.navbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 12px 16px;
+  background: #fff;
+}
+.search-input {
+  width: 100%;
+  height: 36px;
+  background: #F1F5F9;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #94A3B8;
+}
+.search-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  opacity: 0.4;
+}
+
+/* 用户概览卡片 */
+.user-card {
+  margin: 0 16px 16px;
+  background: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+}
+.user-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.user-info {
+  flex: 1;
+  margin-left: 12px;
+}
+.user-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.user-level {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+.user-streak {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+.streak-fire { font-size: 20px; margin-right: 4px; }
+.user-stats {
+  display: flex;
+  gap: 24px;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+.stat-label {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+/* 分类方块网格 */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 16px 12px;
+  color: #1E293B;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+.category-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.category-card:active { transform: scale(0.96); }
+.category-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.category-icon.programming { background: #EEF2FF; }
+.category-icon.computer { background: #ECFEFF; }
+.category-icon.hardware { background: #FEF3C7; }
+.category-icon.software { background: #DCFCE7; }
+.category-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+.category-desc {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-bottom: 10px;
+}
+.category-progress {
+  width: 100%;
+  height: 4px;
+  background: #F1F5F9;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.category-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4F46E5, #06B6D4);
+}
+
+/* 续学入口 */
+.continue-section {
+  padding: 0 16px 16px;
+}
+.continue-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.continue-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #EEF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: 12px;
+}
+.continue-info { flex: 1; }
+.continue-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E293B;
+}
+.continue-subtitle {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+.continue-arrow {
+  width: 20px;
+  height: 20px;
+  opacity: 0.3;
+}
+
+/* 底部导航 */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  width: 375px;
+  height: 50px;
+  background: #fff;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  color: #94A3B8;
+}
+.tab-item.active { color: #4F46E5; }
+.tab-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 2px;
+  background: currentColor;
+  border-radius: 4px;
+  opacity: 0.6;
+}
+.tab-item.active .tab-icon { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<div class="navbar">
+  <span class="navbar-title">学习</span>
+</div>
+
+<!-- 搜索栏 -->
+<div class="search-bar">
+  <div class="search-input">
+    <span class="search-icon">🔍</span>
+    搜索知识卡片
+  </div>
+</div>
+
+<!-- 用户概览 -->
+<div class="user-card">
+  <div class="user-card-top">
+    <div style="display:flex;align-items:center;">
+      <div class="user-avatar">😊</div>
+      <div class="user-info">
+        <div class="user-name">小明同学</div>
+        <div class="user-level">Lv.12 编程学徒</div>
+      </div>
+    </div>
+    <div class="user-streak">
+      <span class="streak-fire">🔥</span> 15天
+    </div>
+  </div>
+  <div class="user-stats">
+    <div class="stat-item">
+      <span class="stat-value">128</span>
+      <span class="stat-label">已学卡片</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">86%</span>
+      <span class="stat-label">正确率</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">2560</span>
+      <span class="stat-label">积分</span>
+    </div>
+  </div>
+</div>
+
+<!-- 分类方块 -->
+<div class="section-title">知识分类</div>
+<div class="category-grid">
+  <div class="category-card">
+    <div class="category-icon programming">💻</div>
+    <div class="category-name">编程</div>
+    <div class="category-desc">Python · C++ · Java</div>
+    <div class="category-progress">
+      <div class="category-progress-fill" style="width: 65%;"></div>
+    </div>
+  </div>
+  <div class="category-card">
+    <div class="category-icon computer">🖥️</div>
+    <div class="category-name">计算机</div>
+    <div class="category-desc">网络 · 数据库 · 系统</div>
+    <div class="category-progress">
+      <div class="category-progress-fill" style="width: 40%;"></div>
+    </div>
+  </div>
+  <div class="category-card">
+    <div class="category-icon hardware">🔌</div>
+    <div class="category-name">硬件</div>
+    <div class="category-desc">CPU · 内存 · 存储</div>
+    <div class="category-progress">
+      <div class="category-progress-fill" style="width: 25%;"></div>
+    </div>
+  </div>
+  <div class="category-card">
+    <div class="category-icon software">📦</div>
+    <div class="category-name">软件基础</div>
+    <div class="category-desc">数据结构 · 算法 · 设计模式</div>
+    <div class="category-progress">
+      <div class="category-progress-fill" style="width: 50%;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 续学入口 -->
+<div class="section-title">继续学习</div>
+<div class="continue-section">
+  <div class="continue-card">
+    <div class="continue-icon">🐍</div>
+    <div class="continue-info">
+      <div class="continue-title">Python基础 · 变量与数据类型</div>
+      <div class="continue-subtitle">已完成 60% · 继续学习第3章</div>
+    </div>
+    <div class="continue-arrow">→</div>
+  </div>
+</div>
+
+<!-- 底部导航 -->
+<div class="tabbar">
+  <div class="tab-item">
+    <div class="tab-icon"></div>首页
+  </div>
+  <div class="tab-item active">
+    <div class="tab-icon"></div>学习
+  </div>
+  <div class="tab-item">
+    <div class="tab-icon"></div>笔记
+  </div>
+  <div class="tab-item">
+    <div class="tab-icon"></div>我的
+  </div>
+</div>
+
+</body>
+</html>

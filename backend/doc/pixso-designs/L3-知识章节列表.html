@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1.0">
+<title>L3-知识章节列表页</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background: #F8FAFC;
+  width: 375px;
+  min-height: 812px;
+  margin: 0 auto;
+  color: #1E293B;
+}
+
+.navbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #E2E8F0;
+}
+.navbar-back {
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  color: #4F46E5;
+  margin-right: 12px;
+}
+.navbar-title {
+  font-size: 17px;
+  font-weight: 600;
+  flex: 1;
+}
+
+/* 知识章节信息头 */
+.kc-header {
+  margin: 16px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+}
+.kc-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #EEF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-right: 16px;
+}
+.kc-info { flex: 1; }
+.kc-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+.kc-meta {
+  font-size: 13px;
+  color: #94A3B8;
+  margin-bottom: 8px;
+}
+.kc-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kc-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #F1F5F9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kc-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4F46E5, #06B6D4);
+}
+.kc-progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4F46E5;
+}
+
+/* 路径导航 */
+.breadcrumb {
+  padding: 0 16px 12px;
+  font-size: 12px;
+  color: #94A3B8;
+}
+.breadcrumb span { color: #4F46E5; }
+
+/* 章节列表 */
+.section-list {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+.section-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+}
+.section-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+.section-number.completed {
+  background: #DCFCE7;
+  color: #10B981;
+}
+.section-number.learning {
+  background: #EEF2FF;
+  color: #4F46E5;
+}
+.section-number.locked {
+  background: #F1F5F9;
+  color: #94A3B8;
+}
+.section-info { flex: 1; min-width: 0; }
+.section-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+.section-meta {
+  font-size: 12px;
+  color: #94A3B8;
+}
+.section-status {
+  flex-shrink: 0;
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.status-completed { color: #10B981; }
+.status-learning { color: #4F46E5; }
+.status-locked { color: #94A3B8; }
+
+/* 未解锁提示 */
+.locked-tip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #F59E0B;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <span class="navbar-back">‹</span>
+  <span class="navbar-title">Python基础</span>
+</div>
+
+<!-- 知识章节信息头 -->
+<div class="kc-header">
+  <div class="kc-icon">🐍</div>
+  <div class="kc-info">
+    <div class="kc-name">Python基础</div>
+    <div class="kc-meta">12章节 · 48小结 · 编程分类</div>
+    <div class="kc-progress">
+      <div class="kc-progress-bar">
+        <div class="kc-progress-fill" style="width:60%"></div>
+      </div>
+      <span class="kc-progress-text">60%</span>
+    </div>
+  </div>
+</div>
+
+<!-- 路径导航 -->
+<div class="breadcrumb">
+  编程 &gt; <span>Python基础</span>
+</div>
+
+<!-- 章节列表 -->
+<div class="section-list">
+  <!-- 第1章 - 已完成 -->
+  <div class="section-card">
+    <div class="section-number completed">1</div>
+    <div class="section-info">
+      <div class="section-name">变量与数据类型</div>
+      <div class="section-meta">4小结 · 已完成</div>
+    </div>
+    <span class="section-status status-completed">✅ 已完成</span>
+  </div>
+
+  <!-- 第2章 - 学习中 -->
+  <div class="section-card">
+    <div class="section-number learning">2</div>
+    <div class="section-info">
+      <div class="section-name">控制流</div>
+      <div class="section-meta">5小结 · 进度60%</div>
+    </div>
+    <span class="section-status status-learning">🔄 学习中</span>
+  </div>
+
+  <!-- 第3章 - 学习中 -->
+  <div class="section-card">
+    <div class="section-number learning">3</div>
+    <div class="section-info">
+      <div class="section-name">函数与模块</div>
+      <div class="section-meta">6小结 · 进度30%</div>
+    </div>
+    <span class="section-status status-learning">🔄 学习中</span>
+  </div>
+
+  <!-- 第4章 - 未解锁 -->
+  <div class="section-card">
+    <div class="section-number locked">4</div>
+    <div class="section-info">
+      <div class="section-name">面向对象编程</div>
+      <div class="section-meta">5小结 · 需解锁</div>
+      <div class="locked-tip">🔒 完成前3章或消耗50积分解锁</div>
+    </div>
+    <span class="section-status status-locked">🔒 未解锁</span>
+  </div>
+
+  <!-- 第5章 - 未解锁 -->
+  <div class="section-card">
+    <div class="section-number locked">5</div>
+    <div class="section-info">
+      <div class="section-name">文件操作</div>
+      <div class="section-meta">4小结 · 需解锁</div>
+    </div>
+    <span class="section-status status-locked">🔒 未解锁</span>
+  </div>
+</div>
+
+</body>
+</html>

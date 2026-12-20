@@ -1,0 +1,20 @@
+// 从 @zhixiaoji/api-sdk-core 重导出共享知识体系类型
+export type {
+  Category,
+  CategoryDetail,
+  CategoryQueryParams,
+  SubjectSummary,
+  Subject,
+  SubjectDetail,
+  SubjectQueryParams,
+  ChapterSummary,
+  Chapter,
+  ChapterDetail,
+  ChapterQueryParams,
+  LessonSummary,
+  Lesson,
+  LessonQueryParams,
+  StudyStats,
+  StudyProgressItem,
+  RecommendationItem,
+} from '@zhixiaoji/api-sdk-core';
